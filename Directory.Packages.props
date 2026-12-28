@@ -13,6 +13,8 @@
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
     <PackageVersion Include="Qdrant.Client" Version="1.21.0" />
     <PackageVersion Include="Tabula" Version="1.0.1" />
+    <!-- Contains Tesseract for Windows and macOS. Linux needs it installed separately. -->
+    <PackageVersion Include="TesseractOCR" Version="5.5.11" />
   </ItemGroup>
   <ItemGroup Label="Tests">
     <PackageVersion Include="xunit.v3" Version="4.0.4" />

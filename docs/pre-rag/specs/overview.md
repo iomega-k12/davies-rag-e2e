@@ -31,7 +31,7 @@ Every slice improves one or more of these steps. The shape stays the same.
 | [2: Keyword and hybrid search](slice-2-hybrid-search.md) | Search by exact words, and both methods together | Built |
 | [3: Categories and access control](slice-3-access-control.md) | EU and financial documents, who can see what, and filtering by product or category | Built |
 | [4: Tables](slice-4-tables.md) | Finding figures inside tables, and six more documents | Built |
-| [5: Scanned PDF](slice-5-scanned-pdf.md) | Reading text from images | Outline |
+| [5: Scanned PDF](slice-5-scanned-pdf.md) | Reading text from images | Built |
 | [6: Scheduled container](slice-6-scheduled-container.md) | Running everything automatically | Outline |
 
 An outline becomes a full specification just before its slice is built.
@@ -58,7 +58,7 @@ An outline becomes a full specification just before its slice is built.
 | Hybrid search | Combining semantic and keyword results |
 | Reciprocal Rank Fusion (RRF) | Merging result lists by position instead of score |
 | Table-aware chunking | Storing each table row together with its column names |
-| OCR | Reading text from an image |
+| OCR | Optical character recognition: reading text from an image |
 
 ## More detail
 

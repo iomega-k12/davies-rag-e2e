@@ -56,5 +56,5 @@ public class TableChunkerTests
     }
 
     private static List<Chunk> Split(TextLine[] lines, params ParsedTable[] tables) =>
-        HeadingChunker.Split(new ParsedDocument(lines, 2, tables));
+        HeadingChunker.Split(new ParsedDocument(lines, 2, tables, []));
 }

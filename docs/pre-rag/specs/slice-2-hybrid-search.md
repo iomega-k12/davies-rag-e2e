@@ -115,7 +115,7 @@ Start with the sample, which shows the three queries together. From slice 3 on, 
 
 ## Expected output
 
-Step 3, with the document title left out here. Slice 3 added `--user`. Scores may differ slightly, and the weaker matches come from the policies added in slice 4.
+Step 3, with the document title left out here. Slice 3 added `--user`. Scores may differ slightly, and the the 2009 policy on scanned page 3 was added in slice 5.
 
 ```text
 User:     US business user
@@ -124,20 +124,22 @@ Question: My toilet overflowed because the sewer backed up
 ===== Semantic =====
   score 0.331 | page 8 | 4.2 Water damage
   score 0.261 | page 12 | 5.1 General exclusions
+  score 0.253 | page 3 | Scanned page 3
 
 ===== Keyword =====
-  score 8.682 | page 21 | 9.4 Optional cover you can add
-  score 4.322 | page 8 | 4.2 Water damage
+  score 8.111 | page 21 | 9.4 Optional cover you can add
+  score 5.093 | page 3 | Scanned page 3
+  score 4.370 | page 8 | 4.2 Water damage
   ...
 
 ===== Hybrid =====
-  score 0.0331 | page 8 | 4.2 Water damage
+  score 0.0328 | page 8 | 4.2 Water damage
+  score 0.0325 | page 3 | Scanned page 3
   score 0.0167 | page 21 | 9.4 Optional cover you can add
-  score 0.0164 | page 12 | 5.1 General exclusions
   ...
 ```
 
-The customer needs both 4.2 (water damage) and 9.4 (the optional water backup cover). Semantic search misses 9.4. Hybrid shows both at the top.
+The customer needs both 4.2 (water damage) and 9.4 (the optional water backup cover). Semantic search misses 9.4. Hybrid shows both in the top 3.
 
 ## Acceptance checks
 
@@ -146,7 +148,7 @@ Add `--user us` to each search.
 | Check | How |
 |---|---|
 | Keyword search finds an exact code | `--mode keyword` with `HO-110`, `HO-120` or `HO-130`: 9.4 is first |
-| Semantic search copes with different words | `--mode all "Where will my family sleep while the house is being rebuilt?"`: 3.5 is first in semantic, third in keyword |
+| Semantic search copes with different words | `--mode all "Where will my family sleep while the house is being rebuilt?"`: 3.5 is first in semantic, fifth in keyword |
 | Hybrid makes up for a weak list | `--mode all "How long do I have to report a loss?"`: 8.1 is not in the keyword top 5, but first in hybrid |
 | Slice 1's questions still work | The expected section is first in hybrid for all five |
 | No duplicates | Run `ingest` twice. The number of points stays the same |
@@ -155,7 +157,7 @@ Add `--user us` to each search.
 ## Common questions
 
 **Is hybrid search always better?**
-No. It is a safe default, but some questions do better with one method. Search for just `HO-120`: keyword puts the right section first, and hybrid puts it third. A code alone has little meaning, so the semantic list is mostly noise, and hybrid trusts both lists equally. Ask "What does HO-120 cover?" and hybrid has it first again. For a code on its own, use `--mode keyword`.
+No. It is a safe default, but some questions do better with one method. Search for just `HO-120`: keyword puts the right section first, and hybrid puts it fourth. A code alone has little meaning, so the semantic list is mostly noise, and hybrid trusts both lists equally. Ask "What does HO-120 cover?" and hybrid has it first again. For a code on its own, use `--mode keyword`.
 
 **Why does `HO-120` also find chunks about `HO-100`?**
 The index splits at the hyphen, into "ho" and "120". Every code contains "ho", so those chunks match weakly. "120" is rarer, so the right ones rank higher.

@@ -20,7 +20,7 @@ Add an EU policy and a restricted financial report, and make sure each user find
 | EU travel policy, `TR-100` | `eu-policies` | No | Yes | Yes |
 | Annual report 2025 | `financial` | No | No | Yes |
 
-Slice 4 added two more documents to each folder. The same rules apply to them, and the results below include them.
+Slices 4 and 5 added seven more documents to these folders. The same rules apply to them, and the results below include them.
 
 The users are simulated. They are `us`, `eu` and `exec`, defined in `users.json`.
 
@@ -131,7 +131,7 @@ Stored  financial/annual-report.pdf: 21 pages, 34 chunks
 ...
 Stored  us-policies/us-home.pdf: 21 pages, 35 chunks
 ...
-Done: 9 stored, 0 skipped
+Done: 10 stored, 0 skipped
 ```
 
 The other steps:
@@ -141,7 +141,7 @@ The other steps:
 | Deductible, `us` | US home policy, 7.1 ($1,000) |
 | Deductible, `eu` | EU home policy, 9.1 |
 | Deductible, `exec` | Policies of both regions, with US home 7.1 first |
-| Prices, `exec` | Annual report, 10.2 Planned price changes |
+| Prices, `exec` | Annual report, 10.2 Planned price changes, is second. The scanned 2009 policy is first, because it mentions prices and costs |
 | Prices, `us` | Only US policy sections. None answers the question |
 | `exec --product travel` | Only the two travel policies |
 | `exec --category financial` | Only the three financial reports |
@@ -151,7 +151,7 @@ The sample, shortened:
 
 ```text
 ===== Safe: rules inside the search (5 results) =====
-  0.386 | Northwind Mutual Home Insurance Policy | 3.1 The dwelling
+  0.461 | Northwind Mutual Home Insurance Policy (2009 edition) | Scanned page 1
   ...
 ===== Unsafe: search first, remove afterwards =====
   0.594 | REMOVE | Northwind Mutual Annual Report 2025 | 10.2 Planned price changes

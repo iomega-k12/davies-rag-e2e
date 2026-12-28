@@ -6,6 +6,7 @@ public sealed class ProjectPaths(string root)
     public string EnvFile => Path.Combine(root, ".env");
     public string Data => Path.Combine(root, "data");
     public string Content => Path.Combine(Data, "content");
+    public string OcrLanguages => Path.Combine(Data, "tessdata");
 
     /// <summary>Looks for the solution file in the current folder, then in each folder above it.</summary>
     public static ProjectPaths Find()

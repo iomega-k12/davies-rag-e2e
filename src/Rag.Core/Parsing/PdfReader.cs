@@ -19,15 +19,18 @@ public static class PdfReader
         using var pdf = PdfDocument.Open(path, TableReader.Options);
         var lines = new List<TextLine>();
         var tables = new List<ParsedTable>();
+        var imagePages = new List<int>();
         foreach (var page in pdf.GetPages())
         {
             // PdfPig's default word finder can miss the space after a single digit, so "1 Events" becomes "1Events".
             var words = page.GetWords(NearestNeighbourWordExtractor.Instance)
                 .Where(word => !string.IsNullOrWhiteSpace(word.Text) && WordLines.Baseline(word) > FooterHeight)
                 .ToList();
+            if (words.Count == 0 && page.GetImages().Any())
+                imagePages.Add(page.Number);
             AddPage(lines, tables, page.Number, words, findTables ? TableReader.Read(pdf, page.Number, words) : []);
         }
-        return new ParsedDocument(lines, pdf.NumberOfPages, tables);
+        return new ParsedDocument(lines, pdf.NumberOfPages, tables, imagePages);
     }
 
     private static void AddPage(

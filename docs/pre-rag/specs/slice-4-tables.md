@@ -85,7 +85,7 @@ Start with `TableChunker.cs`, then `TableReader.cs`.
 
 ## Steps to run
 
-1. Start Qdrant and store all the documents. This takes about 20 seconds:
+1. Start Qdrant and store all the documents. This takes about 30 seconds:
 
    ```powershell
    docker compose up -d
@@ -124,10 +124,13 @@ Stored  financial/annual-report.pdf: 21 pages, 34 chunks
 Stored  financial/claims-report.pdf: 17 pages, 45 chunks
 Stored  financial/segment-results.pdf: 18 pages, 44 chunks
 Stored  us-policies/us-auto.pdf: 18 pages, 46 chunks
+...
 Stored  us-policies/us-home.pdf: 21 pages, 35 chunks
 Stored  us-policies/us-travel.pdf: 18 pages, 45 chunks
-Done: 9 stored, 0 skipped
+Done: 10 stored, 0 skipped
 ```
+
+The tenth document is the scanned policy from slice 5.
 
 Step 3:
 

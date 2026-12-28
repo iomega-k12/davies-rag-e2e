@@ -5,6 +5,7 @@
     <PackageReference Include="PDFsharp-MigraDoc" />
     <PackageReference Include="Qdrant.Client" />
     <PackageReference Include="Tabula" />
+    <PackageReference Include="TesseractOCR" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Rag.Tests" />

@@ -71,7 +71,7 @@ public class HeadingChunkerTests
         Assert.Equal("1 About\n\nAdd cover HO-110 at any time.", Assert.Single(chunks).Text);
     }
 
-    private static List<Chunk> Split(params TextLine[] lines) => HeadingChunker.Split(new ParsedDocument(lines, 1, []));
+    private static List<Chunk> Split(params TextLine[] lines) => HeadingChunker.Split(new ParsedDocument(lines, 1, [], []));
 
     private static TextLine Heading(string text, int page) => new(text, page, 14, true, true);
     private static TextLine Body(string text, int page) => new(text, page, 10.5, false, true);

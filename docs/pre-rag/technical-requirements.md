@@ -26,6 +26,7 @@ New to these terms? See the glossary in the [overview](specs/overview.md).
 | TR-15 | One fact sheet per policy goes into every LLM request, so sections don't contradict each other |
 | TR-16 | The outline, the cached text, the PDFs and their JSON files are kept in Git |
 | TR-17 | Amounts, percentages and codes in a text must exist in its fact sheet or tables. `generate` rejects a text with any other |
+| TR-18 | The scanned policy was made once from `data\content\us-home-2009\original.txt`. `generate` doesn't create it |
 
 Products covered by the policies:
 
@@ -40,10 +41,10 @@ Products covered by the policies:
 
 | ID | Requirement |
 |---|---|
-| TR-20 | PdfPig reads text, Tabula extracts tables and Tesseract reads scanned pages |
+| TR-20 | PdfPig reads text, Tabula extracts tables and Tesseract reads scanned PDFs. A PDF counts as scanned when it has images and no text. If only some pages have no text, `ingest` reports them as not read |
 | TR-21 | Policy documents are split by heading. Sections over 400 words are split again between paragraphs |
 | TR-22 | Tables in policies and reports get their own chunks. Each row is one line with its column names. Tables over two pages are joined, and long ones are split between rows |
-| TR-23 | Scanned documents are split by fixed size with overlap |
+| TR-23 | Scanned documents are split into pieces of 250 words, with 40 words of overlap. Each piece starts with the document's title, which is left out of the embedding |
 | TR-24 | Tables need visible borders and at most two header rows |
 
 ## Storage and metadata
@@ -92,7 +93,9 @@ Each chunk stores:
 | Risk | When it is checked |
 |---|---|
 | Tabula may misread tables, and there is no fallback. Checked in slice 4 with two header rows and tables over two pages: every cell was right. Merged rows and tables without borders aren't supported | Slice 4, then with real documents |
-| Tesseract may need extra native libraries in a Linux container | Slices 5 and 6 |
+| The TesseractOCR package has no Linux files, so the container must install Tesseract itself | Slice 6 |
+| OCR can misread a figure without any warning. In the sample scan, one of the time limits was misread | With real documents |
+| Old and current policies answer the same question differently. The title is the only label | Slice 6 and Stage B |
 | MigraDoc 6.2.4 gets no more free updates. One vulnerable dependency has already been replaced | Every slice, through NuGet's build warnings |
 | BM25 scores from different collections are only roughly comparable, which affects executives | Slice 6 |
 | For a code typed on its own, such as `HO-120`, hybrid search can rank the right section below others | Slice 6 |
