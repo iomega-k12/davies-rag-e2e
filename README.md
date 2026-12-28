@@ -1,0 +1,152 @@
+# Enterprise RAG: search company documents safely
+
+A step-by-step .NET project that turns insurance PDFs into content you can search with a question in plain English. Each user finds only what they are allowed to see.
+
+It is written for people who know C# but are new to RAG (Retrieval-Augmented Generation). It is a proof of concept for one machine, not a finished product.
+
+## What it does
+
+- Reads PDFs with text, tables or scanned pages
+- Searches by meaning, by exact words (BM25), or both together
+- Keeps US policies, EU policies and financial reports apart, for each user
+- Processes only new and changed PDFs, by hand or on a schedule in a container
+- Measures its own search quality, speed and access control
+
+```mermaid
+flowchart LR
+    A[PDF] --> B[Read text, tables<br/>or scanned pages]
+    B --> C[Split into chunks]
+    C --> D[Create embeddings]
+    D --> E[(Qdrant)]
+    Q[Question and user] --> G[Search what<br/>the user may see]
+    E --> G
+    G --> H[Best 5 chunks]
+```
+
+**Status:** Stage A, the search, is complete. Stage B, an assistant that writes answers from the results, hasn't been started.
+
+All 10 sample documents are synthetic. The insurer "Northwind Mutual" and everything in its documents are fictional.
+
+## Quick start
+
+You need:
+
+- Windows. The project is built and tested on Windows 11
+- The [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), version 10.0.302 or later
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- An Azure OpenAI resource with two deployments: `text-embedding-3-small`, and a chat model such as `gpt-5.4-mini`. The chat model is used only when new sample texts are written
+
+Run these commands from the repository's root folder.
+
+1. Create your settings file, then fill in your values. Git ignores it:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+2. Start Qdrant, the vector database:
+
+   ```powershell
+   docker compose up -d
+   ```
+
+3. Store the sample documents. This calls Azure and takes about 30 seconds:
+
+   ```powershell
+   dotnet run --project src\Rag.Cli -- ingest
+   ```
+
+4. Ask a question:
+
+   ```powershell
+   dotnet run --project src\Rag.Cli -- search --user us "Is flood damage covered?"
+   ```
+
+If something doesn't work, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+
+## See access control work
+
+Ask the same question as two different users:
+
+```powershell
+dotnet run --project src\Rag.Cli -- search --user exec "What was the net profit in 2025?"
+dotnet run --project src\Rag.Cli -- search --user us "What was the net profit in 2025?"
+```
+
+The executive finds the annual report. The US business user never does.
+
+| User | Financial reports | US policies | EU policies |
+|---|---|---|---|
+| `us` | No | Yes | No |
+| `eu` | No | No | Yes |
+| `exec` | Yes | Yes | Yes |
+
+The users are simulated. There is no sign-in, so don't use this project with real documents as it is.
+
+## Commands
+
+Start each one with `dotnet run --project src\Rag.Cli --`.
+
+| Command | What it does |
+|---|---|
+| `ingest` | Stores new and changed PDFs, and hides deleted ones |
+| `ingest --force` | Processes every PDF again |
+| `search --user us\|eu\|exec "question"` | Shows the best 5 chunks. Options: `--mode`, `--product`, `--category` |
+| `evaluate` | Measures quality, speed and access with 35 test questions |
+| `purge` | Counts the hidden chunks. `purge --yes` deletes them for good |
+| `schedule` | Runs `ingest` now and then every day, until you stop it |
+| `generate` | Writes the sample documents. Finished ones are reused |
+
+To run the pipeline every day in a container:
+
+```powershell
+docker compose --profile pipeline up -d --build
+```
+
+## How good is it?
+
+Measured with `evaluate` on the 10 sample documents:
+
+| Target | Result |
+|---|---|
+| The right chunk is in the top 5 for at least 90% of 30 questions | 27 of 30, exactly 90% |
+| 95% of searches finish within 2 seconds | 0.35 seconds |
+| No restricted results | None among 1,326 results |
+
+The questions it misses use other words than the document. [Slice 6](docs/pre-rag/specs/slice-6-scheduled-container.md#how-good-is-the-search) explains them.
+
+## Learn it step by step
+
+The project was built in slices. Each one adds a feature, explains the choices behind it, and ends with something you can run. Start with the [overview](docs/pre-rag/specs/overview.md), which also has a glossary.
+
+| Slice | You learn | Sample to run |
+|---|---|---|
+| [0: Foundation](docs/pre-rag/specs/slice-0-foundation.md) | Chunks, embeddings and vectors | `samples\00-mini-rag.cs` |
+| [1: First end-to-end path](docs/pre-rag/specs/slice-1-first-path.md) | Splitting by heading | `samples\01-chunking.cs` |
+| [2: Keyword and hybrid search](docs/pre-rag/specs/slice-2-hybrid-search.md) | BM25 and merging result lists | `samples\02-hybrid-search.cs` |
+| [3: Access control](docs/pre-rag/specs/slice-3-access-control.md) | Filtering safely | `samples\03-access-control.cs` |
+| [4: Tables](docs/pre-rag/specs/slice-4-tables.md) | Keeping rows and columns together | `samples\04-tables.cs` |
+| [5: Scanned PDF](docs/pre-rag/specs/slice-5-scanned-pdf.md) | OCR and its mistakes | `samples\05-ocr.cs` |
+| [6: Scheduled container](docs/pre-rag/specs/slice-6-scheduled-container.md) | Processing only changes, and measuring search | The commands above |
+
+Run a sample with `dotnet run samples\00-mini-rag.cs`.
+
+## Where things are
+
+| Folder | Contents |
+|---|---|
+| `src\Rag.Core` | The library: reading, splitting, storing and searching |
+| `src\Rag.Cli` | The console app, the simulated users and the access rules |
+| `tests\Rag.Tests` | Tests. They need neither Azure nor Qdrant |
+| `samples` | One single-file demo for each of slices 0 to 5 |
+| `data` | The PDFs, their texts, the test questions and the OCR language file |
+| `docs\pre-rag` | [Business](docs/pre-rag/business-requirements.md), [technical](docs/pre-rag/technical-requirements.md) and [non-functional](docs/pre-rag/non-functional-requirements.md) requirements, and the specifications |
+| `docs\prompts` | The questions and decisions behind each slice |
+
+## Contributing and security
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change something, and the [code of conduct](CODE_OF_CONDUCT.md). Report security problems [privately](SECURITY.md), not in an issue. Changes are listed in the [changelog](CHANGELOG.md).
+
+## Licence
+
+The code, documents and sample data are under the [MIT licence](LICENSE). The English language file for OCR in `data\tessdata` has its own [Apache 2.0 licence](data/tessdata/LICENSE). Packages keep the licences of their authors.

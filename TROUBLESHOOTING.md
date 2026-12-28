@@ -1,0 +1,75 @@
+# Troubleshooting
+
+Find the message you see, or the closest one.
+
+## Settings and Azure
+
+| Message | What to do |
+|---|---|
+| `No settings found` | Copy `.env.example` to `.env` and fill in your values |
+| `Missing in .env: ...` | Fill in the settings it names. A value that still contains `<` counts as missing |
+| `AZURE_OPENAI_ENDPOINT in .env isn't a valid address` | Use the full address, as in `.env.example`: it starts with `https://` and ends with `/openai/v1/` |
+| `Azure rejected the key` | Copy the key again. Check that the key and the endpoint belong to the same resource |
+| `Azure can't find the deployment` | Use the deployment's name, which can differ from the model's name. Check that the endpoint ends with `/openai/v1/` |
+| `Azure is receiving too many requests` | Wait a minute. If it happens often, raise the limit of the deployment in Azure |
+| `Can't reach Azure` | Check your connection, VPN or proxy, and the endpoint |
+
+## Docker and Qdrant
+
+| Message | What to do |
+|---|---|
+| `Can't reach Qdrant` | Run `docker compose up -d`. Then check `QDRANT_HOST` and `QDRANT_PORT`, if you set them |
+| Docker can't connect, or mentions a missing pipe or daemon | Start Docker Desktop and wait until it is ready |
+| `port is already allocated` | Another program uses port 6333 or 6334. `docker ps` shows whether it is another Qdrant |
+| Compose can't find `.env` | Create it first. The pipeline container needs it |
+
+## Storing documents
+
+| Message or problem | What to do |
+|---|---|
+| `Unchanged`, but you changed the code that splits documents | Run `ingest --force`, then `purge --yes`. The app compares PDFs, not code |
+| `The folder '...' isn't listed in folders.json` | Move the PDF to a known folder, or add its folder to `src\Rag.Cli\folders.json` |
+| `File not found: ....json` | Every PDF needs a JSON file with the same name and at least a title. Copy one from the same folder |
+| `No PDFs found in ... Nothing was changed.` | The `data` folder is missing or empty. Restore it with Git |
+| `Not read, only an image: page ...` | That page is a picture in a normal PDF. OCR runs only when the whole PDF has no text |
+| `Tesseract can't start` | Outside Windows, install the libraries listed in the `Dockerfile`, or use the container |
+| A file is in use or can't be opened | Close the PDF in other programs and try again |
+
+## Searching
+
+| Message or problem | What to do |
+|---|---|
+| `Nothing is stored yet` or `The keyword index is missing` | Run `ingest` |
+| `No relevant results` | The documents may not contain the answer, or this user may not see it. Try `--user exec` to find out |
+| A code such as `HO-120` isn't first | Add `--mode keyword`, or ask a full question |
+| Old amounts appear | Read the title. The 2009 edition of the home policy is stored on purpose |
+| The help appears instead of results | Put the options before the question, and the question in quotes. `--user` is required |
+
+## The container
+
+| Problem | What to do |
+|---|---|
+| It didn't start with `docker compose up -d` | It starts only with `docker compose --profile pipeline up -d --build` |
+| It ignores changes to the code or `folders.json` | Run the same command again. `--build` makes a new image |
+| It ignores changes to `.env` | Run the same command again. A restart isn't enough |
+| It runs at the wrong hour | The default time zone is UTC. Set `PIPELINE_TIME_ZONE`, for example to `Europe/Berlin` |
+
+See what it is doing:
+
+```powershell
+docker compose logs -f pipeline
+```
+
+## Start again from nothing
+
+This deletes everything stored in Qdrant. Your PDFs stay, and `ingest` stores them again:
+
+```powershell
+docker compose --profile pipeline down -v
+docker compose up -d
+dotnet run --project src\Rag.Cli -- ingest
+```
+
+## Still stuck?
+
+Open an issue with the command you ran and the full message. Remove keys, endpoints and personal data first.
