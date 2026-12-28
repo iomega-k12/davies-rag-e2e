@@ -18,4 +18,8 @@ public class RankFusionTests
     [Fact]
     public void Empty_lists_give_an_empty_result() =>
         Assert.Empty(RankFusion.Merge<string, string>(item => item, [], []));
+
+    [Fact]
+    public void An_item_found_by_several_searches_appears_once_and_first() =>
+        Assert.Equal(["b", "a", "c"], RankFusion.Merge(item => item, ["a", "b"], ["b"], ["c", "b"]).Select(entry => entry.Item));
 }

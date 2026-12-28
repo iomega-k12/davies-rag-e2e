@@ -48,6 +48,8 @@ flowchart LR
 
 Phase 1 always sends 8 whole chunks (`AnswerPipeline.SourceCount`). A token limit replaces that fixed number here. Measure `evaluate answers` before and after, because fewer sources gave worse answers in phase 1.
 
+Keep both editions of a policy if both are among the candidates. In phase 2, the 2009 edition sometimes fell out of the 8 sources, and the answer then didn't mention it.
+
 1. Remove chunks that are contained in another one.
 2. Add whole chunks, best first, up to 3,000 tokens. Half a chunk could end before "except".
 3. If an important chunk doesn't fit, compress it: the model copies only the sentences that matter for the question.

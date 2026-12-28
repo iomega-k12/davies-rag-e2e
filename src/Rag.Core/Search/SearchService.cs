@@ -26,6 +26,7 @@ public sealed class SearchService(QdrantClient qdrant, Embedder embedder, Folder
         // A category the user may not see looks the same as one that doesn't exist.
         var folders = AccessRules.AllowedFolders(user, rules)
             .Where(folder => request.Category is null || folder.Category == request.Category)
+            .Where(folder => request.Categories is null || request.Categories.Contains(folder.Category))
             .ToList();
         if (folders.Count == 0)
             return [];
@@ -34,21 +35,26 @@ public sealed class SearchService(QdrantClient qdrant, Embedder embedder, Folder
         var filter = BuildFilter(user, request);
         var limit = request.Mode == SearchMode.Hybrid ? Math.Max(Candidates, request.Limit) : request.Limit;
 
-        IReadOnlyList<ScoredPoint> semantic = [], keyword = [];
+        string[] texts = [request.Question, .. request.MoreSearches ?? []];
+
+        // One list for each text and method, all at the same time.
+        var searches = new List<Task<IReadOnlyList<ScoredPoint>>>();
         if (request.Mode != SearchMode.Keyword)
         {
-            var vector = (await embedder.EmbedAsync([request.Question], cancel))[0];
-            semantic = await SearchAllAsync(collections, limit, collection => SemanticQuery(collection, vector, filter, limit), cancel);
+            foreach (var vector in await embedder.EmbedAsync(texts, cancel))
+                searches.Add(SearchAllAsync(collections, limit, collection => SemanticQuery(collection, vector, filter, limit), cancel));
         }
         if (request.Mode != SearchMode.Semantic)
-            keyword = await SearchAllAsync(collections, limit, collection => KeywordQuery(collection, request.Question, filter, limit), cancel);
-
-        var ranked = request.Mode switch
         {
-            SearchMode.Semantic => semantic.Select(match => (Item: match, match.Score)),
-            SearchMode.Keyword => keyword.Select(match => (Item: match, match.Score)),
-            _ => RankFusion.Merge(match => match.Id, semantic, keyword),
-        };
+            foreach (var text in texts)
+                searches.Add(SearchAllAsync(collections, limit, collection => KeywordQuery(collection, text, filter, limit), cancel));
+        }
+        var lists = await Task.WhenAll(searches);
+
+        var ranked = lists is [var only]
+            ? only.Select(match => (Item: match, match.Score))
+            // The user's own words count double, so that the added versions can't push out what they found.
+            : RankFusion.Merge(match => match.Id, [.. lists, .. lists.Where((_, index) => index % texts.Length == 0)]);
         return [.. ranked.Take(request.Limit).Select(match => ToResult(match.Item, match.Score))];
     }
 

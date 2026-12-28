@@ -10,6 +10,7 @@ public sealed class ProjectPaths(string root)
     public string Data => Path.Combine(root, "data");
     public string Content => Path.Combine(Data, "content");
     public string TestQuestions => Path.Combine(Data, "evaluation", "questions.json");
+    public string RoutingQuestions => Path.Combine(Data, "evaluation", "routing.json");
     public string OcrLanguages => Path.Combine(Data, "tessdata");
 
     /// <summary>Looks for the solution file in the current folder, then in each folder above it.</summary>

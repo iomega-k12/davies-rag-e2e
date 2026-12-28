@@ -1,28 +1,31 @@
-using System.Diagnostics;
+using Microsoft.Extensions.AI;
 using Rag.Core.Access;
 using Rag.Core.Prompts;
+using Rag.Core.Routing;
 using Rag.Core.Search;
 
 namespace Rag.Core.Answering;
 
 /// <summary>Everything before and after the model writes. Later phases add their steps here.</summary>
-public sealed class AnswerPipeline(IDocumentSearch search)
+/// <param name="planner">Without one, the question is searched as it is.</param>
+public sealed class AnswerPipeline(IDocumentSearch search, QueryPlanner? planner = null)
 {
     /// <summary>More than the 5 results that search shows to people. A model reads them faster, and misses less.</summary>
     /// <remarks>Measured with evaluate answers: 5 sources gave 26 to 27 right answers of 30, and 8 gave 28.</remarks>
     public const int SourceCount = 8;
 
+    private readonly PlannedSearch _search = new(search, planner);
     private readonly PromptTemplate _template = PromptTemplate.Load("answer");
 
     /// <summary>Finds the sources and fills the prompt. The number of results in the request isn't used.</summary>
+    /// <param name="history">The chat before this question. Only the planner reads it: it makes the question complete.</param>
     public async Task<PreparedAnswer> PrepareAsync(
-        UserAccess user, SearchRequest request, IProgress<PipelineStep>? progress = null, CancellationToken cancel = default)
+        UserAccess user, SearchRequest request, IReadOnlyList<ChatMessage>? history = null,
+        IProgress<PipelineStep>? progress = null, CancellationToken cancel = default)
     {
-        var clock = Stopwatch.StartNew();
-        var results = await search.SearchAsync(user, request with { Limit = SourceCount }, cancel);
-        progress?.Report(new PipelineStep("Search", $"{results.Count} sources", clock.Elapsed));
+        var (question, results) = await _search.RunAsync(user, request with { Limit = SourceCount }, history ?? [], progress, cancel);
 
-        var sources = QuestionScope.Narrow(request.Question, [.. results.Select((chunk, index) => new Source(index + 1, chunk))]);
+        var sources = QuestionScope.Narrow(question, [.. results.Select((chunk, index) => new Source(index + 1, chunk))]);
 
         // Without sources, the model could only guess. So it isn't asked.
         if (sources.Count == 0)
@@ -32,7 +35,7 @@ public sealed class AnswerPipeline(IDocumentSearch search)
         var prompt = _template.Fill(new Dictionary<string, string>
         {
             ["sources"] = SourceFormatter.Format(sources),
-            ["question"] = request.Question,
+            ["question"] = question,
             ["editions"] = editions?.Note ?? "",
         });
         return new PreparedAnswer(sources, prompt) { Editions = editions };

@@ -14,8 +14,11 @@ const string Help = """
       purge --yes         Delete the hidden chunks for good.
       evaluate            Measure the search: quality, speed and access.
       evaluate answers    Measure the written answers. This calls the LLM for each of the 35 test questions.
+      evaluate routing    Measure how questions are understood and where they are searched. This calls the LLM too.
       ask --user us|eu|exec "question"
                           Write an answer with its sources, from documents the user may see.
+      ask --user us|eu|exec
+                          The same as a chat, with follow-up questions such as "What about travel?".
       search --user us|eu|exec "question"
                           Show the chunks that best match a question, among those the user may see.
 
@@ -42,6 +45,7 @@ try
         ["purge", "--yes"] => await WithQdrantAsync((_, _, rules, qdrant) => PurgeCommand.RunAsync(rules, qdrant, confirmed: true)),
         ["evaluate"] => await WithQdrantAsync(EvaluateCommand.RunAsync),
         ["evaluate", "answers"] => await WithQdrantAsync(EvaluateAnswersCommand.RunAsync),
+        ["evaluate", "routing"] => await WithQdrantAsync(EvaluateRoutingCommand.RunAsync),
         ["ask", .. var words] when AskOptions.Parse(words) is { } options => await WithQdrantAsync(
             (_, settings, rules, qdrant) => AskCommand.RunAsync(settings, rules, qdrant, options)),
         ["search", .. var words] when SearchOptions.Parse(words) is { } options => await WithQdrantAsync(

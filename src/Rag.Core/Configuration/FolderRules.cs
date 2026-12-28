@@ -1,7 +1,9 @@
 namespace Rag.Core.Configuration;
 
 /// <summary>What a folder says about the PDFs inside it. This is the only place that grants access.</summary>
-public sealed record FolderRule(string Collection, string Category, string Region, string[] AllowedRoles);
+/// <param name="Description">Tells the planner what the folder is about. It has no effect on access.</param>
+/// <param name="Products">The products that its documents are about. Empty if they cover all of them.</param>
+public sealed record FolderRule(string Collection, string Category, string Region, string[] AllowedRoles, string Description, string[] Products);
 
 /// <summary>The known folders. A PDF in any other folder is rejected.</summary>
 public sealed class FolderRules(IReadOnlyDictionary<string, FolderRule> rules)

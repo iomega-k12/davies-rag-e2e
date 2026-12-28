@@ -81,7 +81,7 @@ public class AnswerServiceTests
     {
         var steps = new StepList();
 
-        await Service(new FakeChatClient(Reply("Yes [7]."), Reply("Fire is covered [2].")), TwoChunks).AskAsync(User, Question, steps, cancel: Cancel);
+        await Service(new FakeChatClient(Reply("Yes [7]."), Reply("Fire is covered [2].")), TwoChunks).AskAsync(User, Question, progress: steps, cancel: Cancel);
 
         Assert.Equal(["Search", "Write", "Write again"], steps.Select(step => step.Name));
         Assert.Equal("rejected: unknown source", steps[1].Detail);

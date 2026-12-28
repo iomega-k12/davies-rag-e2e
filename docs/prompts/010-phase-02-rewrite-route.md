@@ -1,6 +1,6 @@
 # 010: Phase 2, Query rewriting and routing
 
-**Adds:** follow-up questions and choosing where to search | **Branch:** `phase-02-rewrite-route` | **Outcome:** not built yet
+**Adds:** follow-up questions and choosing where to search | **Branch:** `phase-02-rewrite-route` | **Outcome:** built
 
 Specification: [phase-02-rewrite-route.md](../rag-post-rag/specs/phase-02-rewrite-route.md)
 
@@ -65,12 +65,32 @@ Commit only when I ask.
 
 ## Questions and decisions
 
-Filled in while building.
+The specification had no open points, so no questions were asked. These details changed while building:
+
+| Planned | Built | Reason |
+|---|---|---|
+| The original question is always searched too | A follow-up is searched only in its complete form | "What about travel?" by itself finds random parts of the travel policy |
+| The plan has a category filter | It has only sources | A source is a category, so the two were the same |
+| Names are checked after rewriting | Codes, amounts and years are. For names, there is only an instruction | Code can't tell reliably what a name is |
 
 ## Found while building
 
-Filled in while building.
+| Finding | Action |
+|---|---|
+| 3 of 30 replies contained the description of the JSON fields instead of a plan | Azure enforces the fields with strict mode. This also covers the answers of phase 1 |
+| "And the year before?" rightly became 2024, but the check rejected it as invented | A year next to a known one is allowed |
+| The evaluation looked good, but "What about travel?" failed in a real chat. Real answers are longer than those in the test questions | The model first says whether the question needs the chat. Then 35 of 35 tries with real answers were right |
+| The added searches pushed the 2009 edition out of the sources for one question, in 5 of 5 tries | The user's own words count double. Now it is missing in 2 of 5 |
+| Phase 1 once gave the price of another endorsement for HO-93 | Noted as a test for phase 4 |
 
 ## Checks
 
-Filled in while building.
+| Check | Result |
+|---|---|
+| Build and automated tests | 0 warnings, 203 of 203 passed |
+| `evaluate routing`, run twice | Right source 20 of 20, only the right one 17 of 20, follow-ups 10 of 10 |
+| Planned search, run twice | 28 and 29 of 30 in the top 5. Target 27 |
+| `evaluate answers`, run twice | 30 of 30, and all 5 without an answer declined |
+| Forbidden sources | 0 chosen and 0 found, also when the question asked for them |
+| `evaluate` from Stage A | Unchanged: 27 of 30, no restricted results |
+| Acceptance checks and both samples | Done, see the [specification](../rag-post-rag/specs/phase-02-rewrite-route.md#acceptance-checks) |

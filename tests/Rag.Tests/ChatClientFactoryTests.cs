@@ -5,6 +5,7 @@ using System.Text;
 using Microsoft.Extensions.AI;
 using Rag.Core.Configuration;
 using Rag.Core.Models;
+using Rag.Core.Routing;
 
 namespace Rag.Tests;
 
@@ -47,6 +48,17 @@ public class ChatClientFactoryTests
         Assert.Equal(1 + AzureClientOptions.MoreAttempts, network.Calls);
     }
 
+    [Fact]
+    public async Task Azure_is_told_to_enforce_the_fields()
+    {
+        var network = new FakeNetwork(HttpStatusCode.OK);
+
+        await Client(network).GetResponseAsync<QueryPlanDraft>("Hello", JsonReply.Options, cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.Contains("\"strict\":true", network.LastRequest);
+        Assert.Contains("\"additionalProperties\":false", network.LastRequest);
+    }
+
     private static IChatClient Client(FakeNetwork network)
     {
         var file = Path.GetTempFileName();
@@ -73,9 +85,11 @@ public class ChatClientFactoryTests
             """;
 
         public int Calls { get; private set; }
+        public string LastRequest { get; private set; } = "";
 
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
+            LastRequest = string.Concat((await request.Content!.ReadAsStringAsync(cancellationToken)).Where(letter => !char.IsWhiteSpace(letter)));
             var status = answers[Calls++];
             var response = new HttpResponseMessage(status)
             {
@@ -83,7 +97,7 @@ public class ChatClientFactoryTests
             };
             // Azure can say how long to wait. This also keeps the tests fast.
             response.Headers.Add("retry-after-ms", "1");
-            return Task.FromResult(response);
+            return response;
         }
     }
 }

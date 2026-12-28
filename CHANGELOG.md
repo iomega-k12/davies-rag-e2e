@@ -5,6 +5,9 @@ The project has no numbered releases yet. Each entry is one slice, newest first.
 ## Unreleased
 
 ### Added
+- Phase 2: `ask` without a question starts a chat, and follow-up questions are understood
+- A planner that adds searches in insurance language, and searches only where the answer can be
+- `evaluate routing`, with 34 questions
 - Phase 1: `ask` writes an answer with its sources, or declines. `--show-prompt` shows the complete prompt
 - Answers for both editions of the US home policy, with the values of the old edition checked in code
 - `evaluate answers`, and a sample that compares answers with and without documents

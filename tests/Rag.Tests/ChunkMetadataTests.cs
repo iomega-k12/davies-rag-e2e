@@ -8,7 +8,7 @@ namespace Rag.Tests;
 
 public class ChunkMetadataTests
 {
-    private static readonly FolderRule Rule = new("us_policies", "us_policy", "US", ["business_user", "executive"]);
+    private static readonly FolderRule Rule = new("us_policies", "us_policy", "US", ["business_user", "executive"], "US policies", ["home"]);
 
     [Fact]
     public void Stores_all_17_fields()

@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.Extensions.AI;
 using Rag.Core.Access;
+using Rag.Core.Models;
 using Rag.Core.Search;
 
 namespace Rag.Core.Answering;
@@ -10,15 +11,13 @@ public sealed class AnswerService(AnswerPipeline pipeline, IChatClient model)
 {
     private const int Attempts = 2;
 
-    /// <summary>A little thinking before writing. Without it, the model often applied an EU value to a question about the US.</summary>
-    private static readonly ChatOptions Options = new() { Reasoning = new ReasoningOptions { Effort = ReasoningEffort.Low } };
-
+    /// <param name="history">The chat before this question, so that a follow-up can be understood.</param>
     /// <param name="onPrepared">Gets the sources and the prompt before the model is called, to show or measure them.</param>
     public async Task<Answer> AskAsync(
-        UserAccess user, SearchRequest request, IProgress<PipelineStep>? progress = null,
+        UserAccess user, SearchRequest request, IReadOnlyList<ChatMessage>? history = null, IProgress<PipelineStep>? progress = null,
         Action<PreparedAnswer>? onPrepared = null, CancellationToken cancel = default)
     {
-        var prepared = await pipeline.PrepareAsync(user, request, progress, cancel);
+        var prepared = await pipeline.PrepareAsync(user, request, history, progress, cancel);
         onPrepared?.Invoke(prepared);
         if (prepared.Finished is { } finished)
             return finished;
@@ -27,7 +26,7 @@ public sealed class AnswerService(AnswerPipeline pipeline, IChatClient model)
         for (var attempt = 1; ; attempt++)
         {
             var clock = Stopwatch.StartNew();
-            var response = await model.GetResponseAsync<AnswerDraft>(messages, Options, cancellationToken: cancel);
+            var response = await model.GetResponseAsync<AnswerDraft>(messages, JsonReply.Options, cancellationToken: cancel);
             var readable = response.TryGetResult(out var draft) && draft is { Answer: not null };
             var result = readable
                 ? await pipeline.CheckAsync(prepared, draft!, cancel)

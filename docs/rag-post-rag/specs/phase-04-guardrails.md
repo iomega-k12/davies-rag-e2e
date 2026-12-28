@@ -48,7 +48,7 @@ Asking for something the user may not see is **not** an attack. The search simpl
 
 ### Hallucination check
 
-Phase 1 already checks the numbers of an old policy edition (`PolicyEditions`). This check covers the whole answer.
+Phase 1 already checks the numbers of an old policy edition (`PolicyEditions`), but only that each number is in the source. It once let through "HO-93 costs $35 for each year". $35 is the price of HO-91 in the same source, and HO-93 costs 2% of its value. This check covers the whole claim, so use that example as a test.
 
 1. **Figures, in code:** every amount, percentage, date and code in the answer must be in a cited source. `FigureChecker` from Stage A already does this for generated documents.
 2. **Claims, with the model:** the answer is split into claims. For each one, the model names the source that supports it, or says "none".

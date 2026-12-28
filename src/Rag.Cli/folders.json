@@ -3,18 +3,24 @@
     "collection": "us_policies",
     "category": "us_policy",
     "region": "US",
-    "allowed_roles": ["business_user", "executive"]
+    "allowed_roles": ["business_user", "executive"],
+    "description": "Insurance policies for customers in the US: cover, limits, deductibles, exclusions, optional cover, claims and contacts. Amounts in dollars.",
+    "products": ["home", "auto", "travel"]
   },
   "eu-policies": {
     "collection": "eu_policies",
     "category": "eu_policy",
     "region": "EU",
-    "allowed_roles": ["business_user", "executive"]
+    "allowed_roles": ["business_user", "executive"],
+    "description": "Insurance policies for customers in Europe: cover, limits, deductibles, exclusions, optional cover, no-claims classes, claims and contacts. Amounts in euros.",
+    "products": ["home", "auto", "travel"]
   },
   "financial": {
     "collection": "financial",
     "category": "financial",
     "region": "Global",
-    "allowed_roles": ["executive"]
+    "allowed_roles": ["executive"],
+    "description": "Reports about the company itself, not about cover: profit, premiums, solvency, combined ratios, results by segment, claims statistics, fraud, reserves, planned price changes and plans.",
+    "products": []
   }
 }

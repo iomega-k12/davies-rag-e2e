@@ -13,10 +13,13 @@ public class AskOptionsTests
         Assert.False(AskOptions.Parse(["--user", "us", "Flood?"])!.ShowPrompt);
     }
 
+    [Fact]
+    public void Without_a_question_it_is_a_chat() =>
+        Assert.Equal(new AskOptions("us", "", "home"), AskOptions.Parse(["--user", "us", "--product", "home"]));
+
     [Theory]
     [InlineData]
     [InlineData("Flood?")]                                            // no user
-    [InlineData("--user", "us")]                                      // no question
     [InlineData("--user", "--show-prompt", "Flood?")]                 // forgotten value
     [InlineData("--show-prompt", "--show-prompt", "--user", "us", "Flood?")]
     [InlineData("--user", "us", "--mode", "all", "Flood?")]           // only for search
