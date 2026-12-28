@@ -1,0 +1,17 @@
+name: enterprise-rag
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    restart: unless-stopped
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    # Reachable from this machine only, because the local server has no API key.
+    ports:
+      - "127.0.0.1:6333:6333" # REST and dashboard
+      - "127.0.0.1:6334:6334" # gRPC, used by the .NET client
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  qdrant_data:

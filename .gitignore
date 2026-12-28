@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# .NET
+bin/
+obj/
+*.user
+TestResults/
+
+# IDEs
+.vs/
+.idea/
+
+# Created by the slice 0 demo on every run
+data/00-mini-rag.pdf

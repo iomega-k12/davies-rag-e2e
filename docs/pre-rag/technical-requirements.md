@@ -1,0 +1,79 @@
+# Technical requirements: Stage A (Pre-RAG)
+
+**Status:** agreed 2026-12-28, except the items marked *proposed*, which are open for review.
+
+New to these terms? See the glossary in the [overview](specs/overview.md).
+
+## Platform
+
+| ID | Requirement |
+|---|---|
+| TR-01 | .NET 10 and C# 14 |
+| TR-02 | A shared library, a console app and xUnit tests, so Stage B can reuse the library |
+| TR-03 | Single-file demos in `samples`, at least one for each of slices 0 to 5 |
+| TR-04 | Qdrant and the pipeline run as containers with Docker Compose |
+| TR-05 | Settings come from `.env`, which is never committed |
+
+## Sample documents
+
+| ID | Requirement |
+|---|---|
+| TR-10 | 10 PDFs: simple, moderate and complex for each of the three categories, plus one scanned US policy |
+| TR-11 | `gpt-5.4-mini` writes the text. It is cached in `data\content`, and a reset option creates it again |
+| TR-12 | Table figures come from fixed data, so tests have known answers |
+| TR-13 | MigraDoc writes the PDFs, pinned to version 6.2.4 for its MIT licence |
+
+## Parsing and chunking
+
+| ID | Requirement |
+|---|---|
+| TR-20 | PdfPig reads text, Tabula extracts tables and Tesseract reads scanned pages |
+| TR-21 | Policy documents are split by heading |
+| TR-22 | Financial reports, and tables inside policies, use table-aware chunking |
+| TR-23 | Scanned documents are split by fixed size with overlap |
+
+## Storage and metadata
+
+| ID | Requirement |
+|---|---|
+| TR-30 | One Qdrant server with three collections: `financial`, `us_policies`, `eu_policies` |
+| TR-31 | Embeddings use `text-embedding-3-small` with 1536 dimensions |
+| TR-32 | Category, region and roles come from the PDF's folder and access rules in configuration. PDFs in unknown folders are rejected |
+| TR-33 | *Proposed:* file hashes are stored in Qdrant to detect changes, so no second database is needed |
+
+Each chunk stores:
+
+| Group | Fields |
+|---|---|
+| Source | `document_id`, `title`, `source_file`, `page`, `section` |
+| Access | `category`, `region`, `allowed_roles` |
+| Version | `file_hash`, `version`, `is_active`, `ingested_at` |
+| Chunk | `chunk_strategy`, `chunk_index`, `text` |
+
+## Search
+
+| ID | Requirement |
+|---|---|
+| TR-40 | Semantic search |
+| TR-41 | Keyword search with BM25, using Qdrant's full-text index (Qdrant 1.20 or later) |
+| TR-42 | Hybrid search that merges both result lists with Reciprocal Rank Fusion |
+| TR-43 | *Proposed:* the search library always applies the access rules and `is_active = true`. Callers can't switch them off |
+
+## Pipeline
+
+| ID | Requirement |
+|---|---|
+| TR-50 | Runs on a cron schedule inside the app, daily by default |
+| TR-51 | Processes only new or changed files |
+| TR-52 | Marks chunks of deleted files and old versions as inactive |
+| TR-53 | Provides a manual command to purge inactive chunks |
+| TR-54 | When a file fails, logs it, continues and reports it at the end |
+
+## Known risks
+
+| Risk | When it is checked |
+|---|---|
+| Tabula may misread merged cells, and there is no fallback | Slice 4 |
+| Tesseract may need extra native libraries in a Linux container | Slices 5 and 6 |
+| MigraDoc 6.2.4 gets no more free updates. One vulnerable dependency has already been replaced | Every slice, through NuGet's build warnings |
+| Inactive chunks may still influence BM25 scores until they are purged | Slice 6 |
