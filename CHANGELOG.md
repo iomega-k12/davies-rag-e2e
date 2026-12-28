@@ -5,6 +5,9 @@ The project has no numbered releases yet. Each entry is one slice, newest first.
 ## Unreleased
 
 ### Added
+- Phase 1: `ask` writes an answer with its sources, or declines. `--show-prompt` shows the complete prompt
+- Answers for both editions of the US home policy, with the values of the old edition checked in code
+- `evaluate answers`, and a sample that compares answers with and without documents
 - Stage B: requirements, architecture, and a specification and prompt for each of the 10 phases
 - Slash commands and scripts that switch to a finished phase for a demo
 - Mockups for the user interface

@@ -1,7 +1,7 @@
 using System.ClientModel;
-using OpenAI;
 using OpenAI.Embeddings;
 using Rag.Core.Configuration;
+using Rag.Core.Models;
 
 namespace Rag.Core.Embeddings;
 
@@ -11,11 +11,11 @@ public sealed class Embedder(Settings settings)
     private readonly EmbeddingClient _client = new(
         settings.EmbeddingDeployment,
         new ApiKeyCredential(settings.ApiKey),
-        new OpenAIClientOptions { Endpoint = settings.Endpoint });
+        AzureClientOptions.Create(settings));
 
-    public async Task<IReadOnlyList<float[]>> EmbedAsync(IReadOnlyList<string> texts)
+    public async Task<IReadOnlyList<float[]>> EmbedAsync(IReadOnlyList<string> texts, CancellationToken cancel = default)
     {
-        OpenAIEmbeddingCollection result = await _client.GenerateEmbeddingsAsync(texts);
+        OpenAIEmbeddingCollection result = await _client.GenerateEmbeddingsAsync(texts, cancellationToken: cancel);
         return [.. result.Select(embedding => embedding.ToFloats().ToArray())];
     }
 }

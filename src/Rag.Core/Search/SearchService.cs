@@ -8,7 +8,7 @@ using Rag.Core.Storage;
 namespace Rag.Core.Search;
 
 /// <summary>Finds the chunks that best match a question, among those the user may see.</summary>
-public sealed class SearchService(QdrantClient qdrant, Embedder embedder, FolderRules rules)
+public sealed class SearchService(QdrantClient qdrant, Embedder embedder, FolderRules rules) : IDocumentSearch
 {
     /// <summary>Weaker semantic matches are left out. Without this, even an unrelated question returns the closest chunks.</summary>
     /// <remarks>
@@ -21,7 +21,7 @@ public sealed class SearchService(QdrantClient qdrant, Embedder embedder, Folder
     private const int Candidates = 20;
 
     /// <summary>The caller says who is asking, not where to search. There is no way to search without a user.</summary>
-    public async Task<IReadOnlyList<SearchResult>> SearchAsync(UserAccess user, SearchRequest request)
+    public async Task<IReadOnlyList<SearchResult>> SearchAsync(UserAccess user, SearchRequest request, CancellationToken cancel = default)
     {
         // A category the user may not see looks the same as one that doesn't exist.
         var folders = AccessRules.AllowedFolders(user, rules)
@@ -30,18 +30,18 @@ public sealed class SearchService(QdrantClient qdrant, Embedder embedder, Folder
         if (folders.Count == 0)
             return [];
 
-        var collections = await FindCollectionsAsync(folders, needsKeywords: request.Mode != SearchMode.Semantic);
+        var collections = await FindCollectionsAsync(folders, needsKeywords: request.Mode != SearchMode.Semantic, cancel);
         var filter = BuildFilter(user, request);
         var limit = request.Mode == SearchMode.Hybrid ? Math.Max(Candidates, request.Limit) : request.Limit;
 
         IReadOnlyList<ScoredPoint> semantic = [], keyword = [];
         if (request.Mode != SearchMode.Keyword)
         {
-            var vector = (await embedder.EmbedAsync([request.Question]))[0];
-            semantic = await SearchAllAsync(collections, limit, collection => SemanticQuery(collection, vector, filter, limit));
+            var vector = (await embedder.EmbedAsync([request.Question], cancel))[0];
+            semantic = await SearchAllAsync(collections, limit, collection => SemanticQuery(collection, vector, filter, limit), cancel);
         }
         if (request.Mode != SearchMode.Semantic)
-            keyword = await SearchAllAsync(collections, limit, collection => KeywordQuery(collection, request.Question, filter, limit));
+            keyword = await SearchAllAsync(collections, limit, collection => KeywordQuery(collection, request.Question, filter, limit), cancel);
 
         var ranked = request.Mode switch
         {
@@ -89,19 +89,19 @@ public sealed class SearchService(QdrantClient qdrant, Embedder embedder, Folder
     /// because how rare a word is gets counted in each collection separately.
     /// </remarks>
     private async Task<IReadOnlyList<ScoredPoint>> SearchAllAsync(
-        IReadOnlyList<string> collections, int limit, Func<string, QueryPoints> query)
+        IReadOnlyList<string> collections, int limit, Func<string, QueryPoints> query, CancellationToken cancel)
     {
-        var lists = await Task.WhenAll(collections.Select(collection => qdrant.QueryAsync(query(collection))));
+        var lists = await Task.WhenAll(collections.Select(collection => qdrant.QueryAsync(query(collection), cancel)));
         return [.. lists.SelectMany(matches => matches).OrderByDescending(match => match.Score).Take(limit)];
     }
 
     /// <summary>Skips collections that hold nothing yet.</summary>
-    private async Task<IReadOnlyList<string>> FindCollectionsAsync(IEnumerable<FolderRule> folders, bool needsKeywords)
+    private async Task<IReadOnlyList<string>> FindCollectionsAsync(IEnumerable<FolderRule> folders, bool needsKeywords, CancellationToken cancel)
     {
         var found = new List<string>();
         foreach (var collection in folders.Select(folder => folder.Collection).Distinct())
         {
-            if (!await qdrant.CollectionExistsAsync(collection))
+            if (!await qdrant.CollectionExistsAsync(collection, cancel))
                 continue;
             if (needsKeywords && !await KeywordIndex.ExistsAsync(qdrant, collection))
                 throw new RagException("The keyword index is missing. Run ingest to add it.");
@@ -117,5 +117,6 @@ public sealed class SearchService(QdrantClient qdrant, Embedder embedder, Folder
         match.Payload["section"].StringValue,
         match.Payload["text"].StringValue,
         match.Payload["chunk_strategy"].StringValue,
-        match.Payload["source_file"].StringValue);
+        match.Payload["source_file"].StringValue,
+        match.Payload["region"].StringValue);
 }

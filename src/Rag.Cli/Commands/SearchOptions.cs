@@ -10,17 +10,10 @@ internal sealed record SearchOptions(
     /// <returns>Null if an option is unknown or repeated, or if there is no user or question.</returns>
     public static SearchOptions? Parse(string[] words)
     {
-        var values = new Dictionary<string, string>();
-        while (words is [['-', '-', ..] name, ..])
-        {
-            if (name is not ("--user" or "--mode" or "--product" or "--category")
-                || words is not [_, { Length: > 0 } value, ..]
-                || value.StartsWith("--", StringComparison.Ordinal)
-                || !values.TryAdd(name, value.ToLowerInvariant()))
-                return null;
-            words = words[2..];
-        }
+        if (CommandWords.Read(words, ["--user", "--mode", "--product", "--category"], switches: []) is not { Question.Length: > 0 } read)
+            return null;
 
+        var values = read.Values;
         IReadOnlyList<SearchMode>? modes = values.GetValueOrDefault("--mode", "hybrid") switch
         {
             "semantic" => [SearchMode.Semantic],
@@ -30,9 +23,8 @@ internal sealed record SearchOptions(
             _ => null,
         };
 
-        var question = string.Join(' ', words).Trim();
-        return modes is null || question.Length == 0 || !values.TryGetValue("--user", out var user)
+        return modes is null || !values.TryGetValue("--user", out var user)
             ? null
-            : new SearchOptions(user, question, modes, values.GetValueOrDefault("--product"), values.GetValueOrDefault("--category"));
+            : new SearchOptions(user, read.Question, modes, values.GetValueOrDefault("--product"), values.GetValueOrDefault("--category"));
     }
 }

@@ -6,7 +6,7 @@ namespace Rag.Tests;
 
 public class EvaluationTests
 {
-    private static readonly AnsweredQuestion Question = new("Ring stolen?", "us", "us-policies/us-home.pdf", ["$1,500", "jewelry"]);
+    private static readonly AnsweredQuestion Question = new("Ring stolen?", "us", "us-policies/us-home.pdf", ["$1,500", "jewelry"], ["$1,500"]);
 
     [Fact]
     public void The_rank_is_the_place_of_the_first_right_chunk()
@@ -59,12 +59,13 @@ public class EvaluationTests
         Assert.All(questions.WithAnswer, question =>
         {
             Assert.NotEmpty(question.AnswerContains);
+            Assert.NotEmpty(question.AnswerMustSay);
             Assert.True(questions.MaySee(question.User, question.Document));
             Assert.True(File.Exists(Path.Combine(ProjectPaths.Find().Data, question.Document)));
         });
     }
 
-    private static SearchResult Result(string sourceFile, string text) => new(0.5f, "Title", 1, "1.1", text, "heading", sourceFile);
+    private static SearchResult Result(string sourceFile, string text) => new(0.5f, "Title", 1, "1.1", text, "heading", sourceFile, "US");
 
     private static EvaluationReport Report(int found) => new(
         [.. Enumerable.Range(1, 30).Select(i => new AnswerRank(Question, SearchMode.Hybrid, i <= found ? 5 : null, null))],

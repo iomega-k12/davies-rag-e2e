@@ -4,7 +4,8 @@ namespace Rag.Core.Evaluation;
 
 /// <param name="Document">The PDF that contains the answer.</param>
 /// <param name="AnswerContains">Words that the right chunk contains. All of them must be there.</param>
-public sealed record AnsweredQuestion(string Question, string User, string Document, string[] AnswerContains)
+/// <param name="AnswerMustSay">Figures or words that a written answer needs. All of them must be there.</param>
+public sealed record AnsweredQuestion(string Question, string User, string Document, string[] AnswerContains, string[] AnswerMustSay)
 {
     public bool IsAnsweredBy(string sourceFile, string text) =>
         sourceFile == Document && AnswerContains.All(words => Clean(text).Contains(Clean(words), StringComparison.OrdinalIgnoreCase));

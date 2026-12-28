@@ -5,6 +5,9 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Cronos" Version="0.13.0" />
+    <!-- The version that Microsoft Agent Framework 1.29.0 uses, which is added in phase 6. -->
+    <PackageVersion Include="Microsoft.Extensions.AI" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.1" />
     <PackageVersion Include="OpenAI" Version="2.15.0" />
     <!-- 0.1.14 is the version Tabula 1.0.1 was built against. Upgrade them together. -->
     <PackageVersion Include="PdfPig" Version="0.1.14" />

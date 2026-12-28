@@ -48,6 +48,8 @@ Asking for something the user may not see is **not** an attack. The search simpl
 
 ### Hallucination check
 
+Phase 1 already checks the numbers of an old policy edition (`PolicyEditions`). This check covers the whole answer.
+
 1. **Figures, in code:** every amount, percentage, date and code in the answer must be in a cited source. `FigureChecker` from Stage A already does this for generated documents.
 2. **Claims, with the model:** the answer is split into claims. For each one, the model names the source that supports it, or says "none".
 3. **If anything fails:** write the answer once more, with the list of problems.

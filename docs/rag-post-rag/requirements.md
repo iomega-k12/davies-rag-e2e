@@ -14,7 +14,7 @@ New to these terms? See the glossary in the [overview](specs/overview.md).
 | BR-22 | Every answer shows its sources: document, page and section | 1 |
 | BR-23 | If no reliable answer exists, the system says so instead of guessing | 1, 4 |
 | BR-24 | Users can ask follow-up questions such as "What about travel?" | 2 |
-| BR-25 | If two editions of a policy differ, the answer names the edition or asks which one applies | 1 |
+| BR-25 | If two editions of a policy differ, the answer covers both and names the edition | 1 |
 | BR-26 | Attempts to misuse the assistant are refused, and private data doesn't leak into answers | 4 |
 | BR-27 | Repeated questions are answered faster and at lower cost | 5 |
 | BR-28 | Executives can ask about customers, policies and claims in the database | 6 |

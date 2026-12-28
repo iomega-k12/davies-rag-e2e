@@ -1,5 +1,4 @@
 using Qdrant.Client;
-using Rag.Core;
 using Rag.Core.Chunking;
 using Rag.Core.Configuration;
 using Rag.Core.Embeddings;
@@ -14,10 +13,7 @@ internal static class SearchCommand
 
     public static async Task<int> RunAsync(Settings settings, FolderRules rules, QdrantClient qdrant, SearchOptions options)
     {
-        var users = SimulatedUsers.Load();
-        var user = users.GetValueOrDefault(options.User)
-            ?? throw new RagException($"Unknown user. Choose one of: {string.Join(", ", users.Keys)}.");
-
+        var user = SimulatedUsers.Get(options.User);
         await qdrant.HealthAsync();
         var search = new SearchService(qdrant, new Embedder(settings), rules);
 

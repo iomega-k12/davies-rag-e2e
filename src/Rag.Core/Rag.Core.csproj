@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <PackageReference Include="Cronos" />
+    <PackageReference Include="Microsoft.Extensions.AI" />
+    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
     <PackageReference Include="OpenAI" />
     <PackageReference Include="PdfPig" />
     <PackageReference Include="PDFsharp-MigraDoc" />
@@ -10,5 +12,8 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Rag.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Prompts\*.md" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,24 @@
+using Rag.Cli.Commands;
+
+namespace Rag.Tests;
+
+public class AskOptionsTests
+{
+    [Fact]
+    public void Options_can_be_in_any_order()
+    {
+        var options = AskOptions.Parse(["--show-prompt", "--product", "Home", "--user", "us", "Is", "flood", "covered?"])!;
+
+        Assert.Equal(new AskOptions("us", "Is flood covered?", "home", null, ShowPrompt: true), options);
+        Assert.False(AskOptions.Parse(["--user", "us", "Flood?"])!.ShowPrompt);
+    }
+
+    [Theory]
+    [InlineData]
+    [InlineData("Flood?")]                                            // no user
+    [InlineData("--user", "us")]                                      // no question
+    [InlineData("--user", "--show-prompt", "Flood?")]                 // forgotten value
+    [InlineData("--show-prompt", "--show-prompt", "--user", "us", "Flood?")]
+    [InlineData("--user", "us", "--mode", "all", "Flood?")]           // only for search
+    public void Anything_else_shows_the_help(params string[] words) => Assert.Null(AskOptions.Parse(words));
+}

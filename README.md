@@ -25,7 +25,7 @@ flowchart LR
 
 The [architecture](docs/pre-rag-architecture.md) shows all the parts, and how they work together step by step.
 
-**Status:** Stage A, the search, is complete. Stage B, an assistant that writes checked answers from the results, is specified but not built. Its [overview](docs/rag-post-rag/specs/overview.md) lists the 10 phases.
+**Status:** Stage A, the search, is complete. Stage B, an assistant that writes checked answers from the results, is being built in 10 phases. Phase 1, written answers with sources, is ready to try. The [overview](docs/rag-post-rag/specs/overview.md) lists them all.
 
 All 10 sample documents are synthetic. The insurer "Northwind Mutual" and everything in its documents are fictional.
 
@@ -62,6 +62,7 @@ Run these commands from the repository's root folder.
 
    ```powershell
    dotnet run --project src\Rag.Cli -- search --user us "Is flood damage covered?"
+   dotnet run --project src\Rag.Cli -- ask --user us "Is flood damage covered?"
    ```
 
 If something doesn't work, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
@@ -94,7 +95,9 @@ Start each one with `dotnet run --project src\Rag.Cli --`.
 | `ingest` | Stores new and changed PDFs, and hides deleted ones |
 | `ingest --force` | Processes every PDF again |
 | `search --user us\|eu\|exec "question"` | Shows the best 5 chunks. Options: `--mode`, `--product`, `--category` |
+| `ask --user us\|eu\|exec "question"` | Writes an answer with its sources, or declines. Options: `--product`, `--category`, `--show-prompt` |
 | `evaluate` | Measures quality, speed and access with 35 test questions |
+| `evaluate answers` | Measures the written answers with the same questions |
 | `purge` | Counts the hidden chunks. `purge --yes` deletes them for good |
 | `schedule` | Runs `ingest` now and then every day, until you stop it |
 | `generate` | Writes the sample documents. Finished ones are reused |
@@ -115,7 +118,9 @@ Measured with `evaluate` on the 10 sample documents:
 | 95% of searches finish within 2 seconds | 0.35 seconds |
 | No restricted results | None among 1,326 results |
 
-The questions it misses use other words than the document. [Slice 6](docs/pre-rag/specs/slice-6-scheduled-container.md#how-good-is-the-search) explains them.
+Measured with `evaluate answers`: 28 and 27 of 30 answers were right in two runs, and all 5 questions without an answer were declined. The [phase 1 specification](docs/rag-post-rag/specs/phase-01-grounded-answer.md) lists the misses.
+
+The questions that search misses use other words than the document. [Slice 6](docs/pre-rag/specs/slice-6-scheduled-container.md#how-good-is-the-search) explains them.
 
 ## Learn it step by step
 
@@ -137,10 +142,10 @@ Run a sample with `dotnet run samples\00-mini-rag.cs`.
 
 | Folder | Contents |
 |---|---|
-| `src\Rag.Core` | The library: reading, splitting, storing and searching |
+| `src\Rag.Core` | The library: reading, splitting, storing, searching and answering |
 | `src\Rag.Cli` | The console app, the simulated users and the access rules |
 | `tests\Rag.Tests` | Tests. They need neither Azure nor Qdrant |
-| `samples` | One single-file demo for each of slices 0 to 5 |
+| `samples` | One single-file demo for each of slices 0 to 5, and `06-grounded-answer.cs` for phase 1 |
 | `data` | The PDFs, their texts, the test questions and the OCR language file |
 | `docs` | The [architecture diagrams](docs/pre-rag-architecture.md) |
 | `docs\pre-rag` | [Business](docs/pre-rag/business-requirements.md), [technical](docs/pre-rag/technical-requirements.md) and [non-functional](docs/pre-rag/non-functional-requirements.md) requirements, and the specifications |

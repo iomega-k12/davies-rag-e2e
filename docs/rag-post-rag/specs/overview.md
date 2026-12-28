@@ -17,7 +17,7 @@ Stage A finds pieces of text. Stage B gives them to a language model to write an
 | Phase | What it adds | Branch | Status |
 |---|---|---|---|
 | 0 | Specifications, prompts and demo switching | `master` | Built |
-| [1: Grounded answers](phase-01-grounded-answer.md) | Written answers with sources | `phase-01-grounded-answer` | Planned |
+| [1: Grounded answers](phase-01-grounded-answer.md) | Written answers with sources | `phase-01-grounded-answer` | Built |
 | [2: Rewriting and routing](phase-02-rewrite-route.md) | Follow-up questions, and choosing where to search | `phase-02-rewrite-route` | Planned |
 | [3: Reranking and context](phase-03-rerank-context.md) | Better order, and fitting long results | `phase-03-rerank-context` | Planned |
 | [4: Guardrails](phase-04-guardrails.md) | Safe questions and checked answers | `phase-04-guardrails` | Planned |

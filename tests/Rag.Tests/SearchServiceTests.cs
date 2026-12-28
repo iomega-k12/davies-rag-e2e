@@ -42,6 +42,6 @@ public class SearchServiceTests
     {
         var parameters = typeof(SearchService).GetMethod(nameof(SearchService.SearchAsync))!.GetParameters();
 
-        Assert.Equal([typeof(UserAccess), typeof(SearchRequest)], parameters.Select(parameter => parameter.ParameterType));
+        Assert.Equal([typeof(UserAccess), typeof(SearchRequest), typeof(CancellationToken)], parameters.Select(parameter => parameter.ParameterType));
     }
 }
