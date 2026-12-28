@@ -1,0 +1,6 @@
+namespace Rag.Core.Chunking;
+
+/// <param name="Index">Position in the document, starting at 1.</param>
+/// <param name="Page">The page where the chunk's text starts.</param>
+/// <param name="Text">The headings followed by the text, so the chunk makes sense without the rest of the document.</param>
+public sealed record Chunk(int Index, int Page, string Section, string Text);

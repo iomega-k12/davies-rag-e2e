@@ -1,0 +1,51 @@
+using Rag.Core;
+using Rag.Core.Configuration;
+
+namespace Rag.Tests;
+
+public sealed class SettingsTests : IDisposable
+{
+    private const string Azure = """
+        AZURE_OPENAI_ENDPOINT=https://example.com/openai/v1/
+        AZURE_OPENAI_API_KEY=test-key
+        AZURE_OPENAI_CHAT_DEPLOYMENT=chat
+        AZURE_OPENAI_EMBEDDING_DEPLOYMENT=embedding
+        """;
+
+    private readonly string _file = Path.GetTempFileName();
+
+    [Fact]
+    public void Qdrant_settings_are_optional()
+    {
+        var settings = Load(Azure);
+
+        Assert.Equal("127.0.0.1", settings.QdrantHost);
+        Assert.Equal(6334, settings.QdrantPort);
+    }
+
+    [Fact]
+    public void Qdrant_settings_can_be_changed()
+    {
+        var settings = Load($"{Azure}\nQDRANT_HOST=qdrant\nQDRANT_PORT=7000");
+
+        Assert.Equal("qdrant", settings.QdrantHost);
+        Assert.Equal(7000, settings.QdrantPort);
+    }
+
+    [Fact]
+    public void An_invalid_port_is_reported_by_name_only()
+    {
+        var error = Assert.Throws<RagException>(() => Load($"{Azure}\nQDRANT_PORT=wrong"));
+
+        Assert.Contains("QDRANT_PORT", error.Message);
+        Assert.DoesNotContain("wrong", error.Message);
+    }
+
+    public void Dispose() => File.Delete(_file);
+
+    private Settings Load(string content)
+    {
+        File.WriteAllText(_file, content);
+        return Settings.Load(_file);
+    }
+}

@@ -20,7 +20,7 @@ Stage A prepares the data: it turns PDFs into content that can be searched safel
 
 | ID | Requirement | Slice |
 |---|---|---|
-| BR-01 | Users can search policy documents and financial reports with a question in plain English | 1 |
+| BR-01 | Users can search policy documents and financial reports with a question in plain English | 1 for the first policy, all documents by 5 |
 | BR-02 | Users can find a document by its meaning, by exact words, or by both together | 2 |
 | BR-03 | Only executives can see financial reports | 3 |
 | BR-04 | US business users see only US policies, and EU business users see only EU policies | 3 |
@@ -30,6 +30,7 @@ Stage A prepares the data: it turns PDFs into content that can be searched safel
 | BR-08 | New and changed documents become searchable without manual work | 6 |
 | BR-09 | Removed or replaced documents stop appearing in results, but are kept until someone purges them | 6 |
 | BR-10 | Each search result shows which document and page it came from | 1 |
+| BR-11 | Users can narrow a search to one insurance product | 3 |
 
 ## Access rules
 

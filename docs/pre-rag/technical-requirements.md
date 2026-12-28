@@ -1,6 +1,6 @@
 # Technical requirements: Stage A (Pre-RAG)
 
-**Status:** agreed 2026-12-28, except the items marked *proposed*, which are open for review.
+**Status:** agreed 2026-12-28
 
 New to these terms? See the glossary in the [overview](specs/overview.md).
 
@@ -23,13 +23,24 @@ New to these terms? See the glossary in the [overview](specs/overview.md).
 | TR-12 | Table figures come from fixed data, so tests have known answers |
 | TR-13 | MigraDoc writes the PDFs, pinned to version 6.2.4 for its MIT licence |
 | TR-14 | Realistic length: about 20 pages for each text PDF and 6 for the scanned one, about 186 pages in total |
+| TR-15 | One fact sheet per policy goes into every LLM request, so sections don't contradict each other |
+| TR-16 | The outline, the cached text, the PDFs and their JSON files are kept in Git |
+
+Products covered by the policies:
+
+| Level | US | EU |
+|---|---|---|
+| Simple | Home | Travel |
+| Moderate | Auto | Home |
+| Complex | Travel | Auto |
+| Scanned | Home (older policy) | None |
 
 ## Parsing and chunking
 
 | ID | Requirement |
 |---|---|
 | TR-20 | PdfPig reads text, Tabula extracts tables and Tesseract reads scanned pages |
-| TR-21 | Policy documents are split by heading |
+| TR-21 | Policy documents are split by heading. Sections over 400 words are split again between paragraphs |
 | TR-22 | Financial reports, and tables inside policies, use table-aware chunking |
 | TR-23 | Scanned documents are split by fixed size with overlap |
 
@@ -40,13 +51,15 @@ New to these terms? See the glossary in the [overview](specs/overview.md).
 | TR-30 | One Qdrant server with three collections: `financial`, `us_policies`, `eu_policies` |
 | TR-31 | Embeddings use `text-embedding-3-small` with 1536 dimensions |
 | TR-32 | Category, region and roles come from the PDF's folder and access rules in configuration. PDFs in unknown folders are rejected |
-| TR-33 | *Proposed:* file hashes are stored in Qdrant to detect changes, so no second database is needed |
+| TR-33 | File hashes are stored in Qdrant to detect changes, so no second database is needed |
+| TR-34 | A JSON file beside each PDF gives its title and product. It can never grant access |
 
 Each chunk stores:
 
 | Group | Fields |
 |---|---|
 | Source | `document_id`, `title`, `source_file`, `page`, `section` |
+| Product | `product_type`, `product_code` (empty for documents without a product) |
 | Access | `category`, `region`, `allowed_roles` |
 | Version | `file_hash`, `version`, `is_active`, `ingested_at` |
 | Chunk | `chunk_strategy`, `chunk_index`, `text` |
@@ -58,7 +71,9 @@ Each chunk stores:
 | TR-40 | Semantic search |
 | TR-41 | Keyword search with BM25, using Qdrant's full-text index (Qdrant 1.20 or later) |
 | TR-42 | Hybrid search that merges both result lists with Reciprocal Rank Fusion |
-| TR-43 | *Proposed:* the search library always applies the access rules and `is_active = true`. Callers can't switch them off |
+| TR-43 | The search library always applies `is_active = true` (from slice 1) and the access rules (from slice 3). Callers can't switch them off |
+| TR-44 | An optional product filter. It can only narrow the results, never widen them (slice 3) |
+| TR-45 | Semantic matches that score below 0.25 are left out. The value is checked in slice 6 |
 
 ## Pipeline
 

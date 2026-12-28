@@ -19,6 +19,8 @@ Search by meaning, by exact words, or by both, and compare the results side by s
 | Qdrant's full-text index with BM25 scoring | Works on the text already stored, with no extra vectors |
 | Reciprocal Rank Fusion for hybrid search | Uses positions, not scores. BM25 and cosine scores can't be compared directly |
 
+The minimum score from slice 1 (0.25) applies to semantic scores only. BM25 and hybrid scores use other scales, so how to handle weak matches there must be decided when this slice is specified.
+
 ## Files involved
 
 `src\Rag.Core`, `src\Rag.Cli`, `tests\Rag.Tests`, a new demo in `samples`

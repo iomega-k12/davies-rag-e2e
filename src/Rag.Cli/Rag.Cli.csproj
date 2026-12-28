@@ -5,4 +5,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Rag.Core\Rag.Core.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Update="folders.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

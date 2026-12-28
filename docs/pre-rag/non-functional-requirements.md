@@ -1,6 +1,6 @@
 # Non-functional requirements: Stage A (Pre-RAG)
 
-**Status:** agreed 2026-12-28, except the items marked *proposed*, which are open for review. These are targets for a PoC on one machine. They are measured in slice 6, and access control is also tested from slice 3.
+**Status:** agreed 2026-12-28. These are targets for a PoC on one machine. They are measured in slice 6, and access control is also tested from slice 3.
 
 ## Targets
 
@@ -17,10 +17,10 @@
 | ID | Area | Rule |
 |---|---|---|
 | NFR-10 | Secrets | Keys are kept in `.env` only and never appear in Git, logs or images |
-| NFR-11 | Network | *Proposed:* Qdrant accepts connections from the local machine only |
+| NFR-11 | Network | Qdrant accepts connections from the local machine only |
 | NFR-12 | Failures | One bad file never stops a run |
 | NFR-13 | Monitoring | Structured console logs and a summary for each run |
-| NFR-14 | Licensing | *Proposed:* free, permissive licences only, unless agreed otherwise |
+| NFR-14 | Licensing | Free, permissive licences only, unless agreed otherwise |
 | NFR-15 | Cost | LLM text is cached, and unchanged files are not embedded again |
 
 ## Needed before production

@@ -4,11 +4,12 @@
 
 ## Goal
 
-Add EU policies and financial reports, and make sure each user finds only what they are allowed to see.
+Add EU policies and financial reports, and make sure each user finds only what they are allowed to see. Then narrow a search to one product.
 
 ## What you will learn
 
 - Filtering a search with metadata
+- The difference between a filter for convenience and a filter for security
 - Why access rules belong in the search code, not in the user interface
 
 ## Design and reasons
@@ -16,6 +17,8 @@ Add EU policies and financial reports, and make sure each user finds only what t
 | Choice | Reason |
 |---|---|
 | The new EU and financial PDFs are about 20 pages each | Realistic, like the US policy from slice 1 |
+| The simple EU policy covers travel, not home | With US home and EU travel, there are two products to filter between |
+| The product filter is optional | It narrows the results. It never replaces the access rules |
 | Three collections | Restricted documents are kept apart from the rest |
 | Access comes from the PDF's folder | One simple rule. Files in unknown folders are rejected |
 | The search library always applies the rules | A caller can't forget them |
@@ -31,6 +34,8 @@ The rules are in the [business requirements](../business-requirements.md#access-
 
 - No simulated user gets a restricted result with any search type
 - The same question gives different results for different users
+- An executive can limit a search to home or travel policies
+- A product filter never shows a user something they may not see
 - A PDF in an unknown folder is rejected
 
 ## Common questions

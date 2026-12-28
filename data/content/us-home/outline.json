@@ -1,0 +1,124 @@
+{
+  "title": "Northwind Mutual Home Insurance Policy",
+  "insurer": "Northwind Mutual",
+  "product_type": "home",
+  "product_code": "HO-100",
+  "folder": "us-policies",
+  "facts": [
+    "The policy period is 12 months.",
+    "Dwelling limit: $350,000 for each event.",
+    "Other structures limit: $35,000 for each event.",
+    "Personal property limit: $175,000 for each event.",
+    "Additional living expenses limit: $70,000 for each event.",
+    "Personal liability limit: $300,000 for each event.",
+    "Medical payments limit: $5,000 for each person.",
+    "Standard deductible: $1,000 for each claim.",
+    "Windstorm and hail deductible: $2,500 for each claim. It replaces the standard deductible.",
+    "Theft of jewelry and watches limit: $1,500 for each event.",
+    "Cash limit: $200 for each event.",
+    "Mold cleanup limit: $10,000 for each policy period.",
+    "Leaks that continued for more than 14 days before they were reported are not covered.",
+    "A home is vacant when nobody has lived in it for more than 60 days in a row.",
+    "You must report a loss within 30 days.",
+    "You must send proof of loss within 60 days of our request.",
+    "We reply within 10 business days of receiving claim documents.",
+    "We pay within 30 days of agreeing the amount.",
+    "In an appraisal, each side chooses an appraiser within 20 days.",
+    "Legal action against us must start within 2 years of the loss.",
+    "After you cancel, we refund the unused premium within 21 days.",
+    "We give 15 days of written notice before cancelling for non-payment.",
+    "We give 45 days of written notice if we decide not to renew.",
+    "Optional cover HO-110, water backup: limit $10,000 for each event.",
+    "Optional cover HO-120, scheduled jewelry: each item is covered for its appraised value, with no deductible.",
+    "Optional cover HO-130, home business equipment: limit $15,000 for each event.",
+    "Claims phone line: 1-800-555-0142, open 24 hours a day."
+  ],
+  "chapters": [
+    {
+      "number": "1",
+      "title": "About this policy",
+      "sections": [
+        { "number": "1.1", "title": "The agreement between us", "words": 230, "brief": "What the policy is, what we promise, what the customer promises, and which documents form the contract.", "must_mention": ["HO-100"] },
+        { "number": "1.2", "title": "When the policy applies", "words": 220, "brief": "The policy period, when cover starts and ends, and that the loss must happen during the period.", "must_mention": ["12 months"] },
+        { "number": "1.3", "title": "Who is insured", "words": 230, "brief": "The named customer, relatives living in the home, students away at school, and who is not insured, such as tenants.", "must_mention": [] }
+      ]
+    },
+    {
+      "number": "2",
+      "title": "Words with special meanings",
+      "sections": [
+        { "number": "2.1", "title": "Property terms", "words": 260, "brief": "Define dwelling, other structures, personal property and vacant. Use a list.", "must_mention": ["60 days"] },
+        { "number": "2.2", "title": "Claim terms", "words": 260, "brief": "Define event, deductible, limit, proof of loss, actual cash value and replacement cost. Use a list.", "must_mention": [] }
+      ]
+    },
+    {
+      "number": "3",
+      "title": "Your home and belongings",
+      "sections": [
+        { "number": "3.1", "title": "The dwelling", "words": 270, "brief": "Cover for the house, attached structures, built-in fixtures and building materials on site, with the limit.", "must_mention": ["$350,000"] },
+        { "number": "3.2", "title": "Other structures", "words": 230, "brief": "Cover for detached garages, sheds and fences, with the limit. Structures rented to others or used for business are not covered.", "must_mention": ["$35,000"] },
+        { "number": "3.3", "title": "Personal property", "words": 280, "brief": "Cover for belongings at home and away from home, with the overall limit.", "must_mention": ["$175,000"] },
+        { "number": "3.4", "title": "Special limits for valuables", "words": 240, "brief": "Lower limits for cash and for theft of jewelry and watches, why they exist, and that optional cover is available.", "must_mention": ["$200", "$1,500"] },
+        { "number": "3.5", "title": "Additional living expenses", "words": 260, "brief": "Hotel, rent and extra food costs when the home can't be lived in after a covered loss, with the limit and the records to keep.", "must_mention": ["$70,000"] }
+      ]
+    },
+    {
+      "number": "4",
+      "title": "Events we cover",
+      "sections": [
+        { "number": "4.1", "title": "Fire, smoke and lightning", "words": 250, "brief": "What is covered, including damage caused by putting out a fire. Slow damage from smoke or soot is not covered.", "must_mention": [] },
+        { "number": "4.2", "title": "Water damage", "words": 290, "brief": "Sudden and accidental water damage such as a burst pipe. Leaks that continued too long are not covered. Flood is not covered.", "must_mention": ["14 days", "flood"] },
+        { "number": "4.3", "title": "Windstorm and hail", "words": 260, "brief": "Damage by wind and hail. Rain damage inside is covered only if the storm first opened the roof or a wall. Mention the separate deductible.", "must_mention": ["$2,500"] },
+        { "number": "4.4", "title": "Theft and vandalism", "words": 270, "brief": "Theft at home and away, damage by burglars, police reports, and no cover when the home is vacant.", "must_mention": ["60 days"] },
+        { "number": "4.5", "title": "Falling objects, ice and snow", "words": 230, "brief": "Trees, aircraft parts, and the weight of ice and snow on the building. Fences and pavements damaged by ice are not covered.", "must_mention": [] }
+      ]
+    },
+    {
+      "number": "5",
+      "title": "What we don't cover",
+      "sections": [
+        { "number": "5.1", "title": "General exclusions", "words": 720, "brief": "The complete list of general exclusions, each explained in its own short paragraph with an everyday example: flood and surface water, earthquake and ground movement, war, nuclear hazard, intentional damage, neglect, power failure away from the home, government action, and faulty design or building work. At least 650 words.", "must_mention": ["flood", "earthquake"] },
+        { "number": "5.2", "title": "Wear, pests and maintenance", "words": 250, "brief": "Aging, rust, rot, insects, rodents and lack of maintenance. Explain the difference between a sudden event and slow damage.", "must_mention": [] },
+        { "number": "5.3", "title": "Mold", "words": 240, "brief": "Mold is covered only when it results from a covered water loss, and only up to the limit for the policy period.", "must_mention": ["$10,000"] },
+        { "number": "5.4", "title": "Vacant homes", "words": 230, "brief": "When a home counts as vacant, which losses are then not covered (theft, vandalism and frozen pipes), and why the customer should tell us.", "must_mention": ["60 days"] }
+      ]
+    },
+    {
+      "number": "6",
+      "title": "Liability to other people",
+      "sections": [
+        { "number": "6.1", "title": "Personal liability", "words": 290, "brief": "Cover when the customer is legally responsible for injury or property damage, including legal defense, with the limit.", "must_mention": ["$300,000"] },
+        { "number": "6.2", "title": "Medical payments to visitors", "words": 230, "brief": "Reasonable medical costs for visitors hurt at the home, whoever is at fault. Household members are not covered.", "must_mention": ["$5,000"] },
+        { "number": "6.3", "title": "Liability we don't cover", "words": 260, "brief": "Business activity, vehicles, intentional injury, and damage to property the customer owns.", "must_mention": [] }
+      ]
+    },
+    {
+      "number": "7",
+      "title": "What you pay",
+      "sections": [
+        { "number": "7.1", "title": "Your deductible", "words": 280, "brief": "How the standard deductible works, the separate windstorm and hail deductible, that only one applies to a claim, and a short worked example using only the deductible amounts.", "must_mention": ["$1,000", "$2,500"] },
+        { "number": "7.2", "title": "Your premium", "words": 230, "brief": "Paying the premium, what can change it at renewal, and what happens if a payment is missed.", "must_mention": ["15 days"] }
+      ]
+    },
+    {
+      "number": "8",
+      "title": "Making a claim",
+      "sections": [
+        { "number": "8.1", "title": "What to do after a loss", "words": 300, "brief": "Numbered steps: stay safe, prevent more damage, call the police for theft, report the loss in time, photograph the damage and keep damaged items. Give the claims phone line.", "must_mention": ["30 days", "1-800-555-0142"] },
+        { "number": "8.2", "title": "Documents we need", "words": 270, "brief": "Photographs, a list of damaged items, repair estimates, receipts, police report number for theft, and the signed proof of loss with its time limit.", "must_mention": ["60 days"] },
+        { "number": "8.3", "title": "How we settle claims", "words": 290, "brief": "How soon we reply, how we value buildings and belongings, how the deductible is taken off, and when we pay.", "must_mention": ["10 business days", "30 days"] },
+        { "number": "8.4", "title": "If we disagree", "words": 290, "brief": "Complaints first, then the appraisal process with two appraisers and an umpire, then legal action and its time limit.", "must_mention": ["20 days", "2 years"] }
+      ]
+    },
+    {
+      "number": "9",
+      "title": "Changing or ending the policy",
+      "sections": [
+        { "number": "9.1", "title": "Changes you must tell us about", "words": 240, "brief": "Renovation, renting out the home, starting a business at home, a new pool or dog, and leaving the home vacant.", "must_mention": [] },
+        { "number": "9.2", "title": "Cancelling the policy", "words": 270, "brief": "How the customer cancels and gets a refund, and when and how we can cancel.", "must_mention": ["21 days", "15 days"] },
+        { "number": "9.3", "title": "Renewal", "words": 220, "brief": "Automatic renewal offer, changes at renewal, and notice if we decide not to renew.", "must_mention": ["45 days"] },
+        { "number": "9.4", "title": "Optional cover you can add", "words": 290, "brief": "Describe the three optional covers in a list, with code, purpose and limit: HO-110 water backup, HO-120 scheduled jewelry, HO-130 home business equipment.", "must_mention": ["HO-110", "HO-120", "HO-130", "$10,000", "$15,000"] }
+      ]
+    }
+  ]
+}

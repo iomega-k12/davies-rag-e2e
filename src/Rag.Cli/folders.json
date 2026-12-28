@@ -1,0 +1,8 @@
+{
+  "us-policies": {
+    "collection": "us_policies",
+    "category": "us_policy",
+    "region": "US",
+    "allowed_roles": ["business_user", "executive"]
+  }
+}

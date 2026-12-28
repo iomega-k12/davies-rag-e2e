@@ -1,0 +1,14 @@
+namespace Rag.Core.Configuration;
+
+/// <summary>What a folder says about the PDFs inside it.</summary>
+public sealed record FolderRule(string Collection, string Category, string Region, string[] AllowedRoles);
+
+/// <summary>The known folders. A PDF in any other folder is rejected.</summary>
+public sealed class FolderRules(IReadOnlyDictionary<string, FolderRule> rules)
+{
+    public static FolderRules Load(string path) => new(JsonFile.Read<Dictionary<string, FolderRule>>(path));
+
+    public FolderRule Get(string folder) =>
+        rules.GetValueOrDefault(folder)
+        ?? throw new RagException($"The folder '{folder}' isn't listed in folders.json, so nobody has been given access to it.");
+}

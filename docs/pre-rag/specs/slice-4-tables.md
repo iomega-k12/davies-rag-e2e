@@ -18,6 +18,7 @@ Find figures inside tables without losing which row and column they belong to.
 | Tabula on top of PdfPig | PdfPig gives words and positions. Tabula rebuilds rows and columns |
 | Column headers repeated in every table chunk | A figure without its header has no meaning |
 | Moderate and complex PDFs are about 20 pages each | Complexity comes from the tables, not from the length |
+| US: auto (moderate) and travel (complex). EU: home (moderate) and auto (complex) | Both regions end up with the same three products |
 | Table figures from fixed data | Tests can compare results with known answers |
 
 ## Files involved

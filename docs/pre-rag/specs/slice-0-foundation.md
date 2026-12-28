@@ -89,7 +89,7 @@ Closest chunks to: Is flood damage covered?
 | No duplicates | Run the demo twice. Step 5 still shows 4 points |
 | Clear error messages | Stop Qdrant with `docker compose stop` and run the demo. It tells you how to start Qdrant |
 
-`dotnet test` reports zero tests and exit code 8 for now. The first tests arrive in slice 1.
+`dotnet test` had nothing to run in this slice. The tests were added in slice 1.
 
 ## Common questions
 

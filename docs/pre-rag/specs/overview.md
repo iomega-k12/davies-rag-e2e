@@ -27,9 +27,9 @@ Every slice improves one or more of these steps. The shape stays the same.
 | Slice | What it adds | Status |
 |---|---|---|
 | [0: Foundation](slice-0-foundation.md) | Repository, Qdrant and a mini demo of the whole workflow | Built |
-| [1: First end-to-end path](slice-1-first-path.md) | The proper version for one US policy | Outline |
+| [1: First end-to-end path](slice-1-first-path.md) | The proper version for one US policy | Built |
 | [2: Keyword and hybrid search](slice-2-hybrid-search.md) | Search by exact words, and both methods together | Outline |
-| [3: Categories and access control](slice-3-access-control.md) | EU and financial documents, and who can see what | Outline |
+| [3: Categories and access control](slice-3-access-control.md) | EU and financial documents, who can see what, and filtering by product | Outline |
 | [4: Tables](slice-4-tables.md) | Finding figures inside tables | Outline |
 | [5: Scanned PDF](slice-5-scanned-pdf.md) | Reading text from images | Outline |
 | [6: Scheduled container](slice-6-scheduled-container.md) | Running everything automatically | Outline |
@@ -48,6 +48,8 @@ An outline becomes a full specification just before its slice is built.
 | Collection | A named group of vectors in Qdrant, similar to a table |
 | Point | One entry in a collection: an ID, a vector and a payload |
 | Payload | The data stored with a vector, such as the chunk's text and page number |
+| Metadata | Facts about a chunk, such as its page, product and who may see it. Stored in the payload |
+| Fact sheet | The fixed amounts and time limits every section of a sample policy must agree with |
 | Cosine similarity | A score for how close two vectors are. Higher means closer in meaning |
 | Semantic search | Finding text by meaning |
 | BM25 | A standard way to rank text by matching words. Rare words count more |

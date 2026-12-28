@@ -1,0 +1,61 @@
+using Rag.Core;
+using Rag.Core.Generation;
+
+namespace Rag.Tests;
+
+public sealed class PolicyWriterTests : IDisposable
+{
+    private readonly string _folder = Directory.CreateTempSubdirectory("rag-tests-").FullName;
+
+    private static readonly PolicyOutline Outline = new(
+        "Sample policy", "Northwind Mutual", "home", "HO-100", "us-policies", ["The deductible is $1,000."],
+        [new PolicyChapter("1", "What you pay",
+        [
+            new PolicySection("1.1", "Your deductible", "How it works.", 50, ["$1,000"]),
+            new PolicySection("1.2", "Your premium", "How to pay.", 50, []),
+        ])]);
+
+    [Fact]
+    public async Task A_second_run_makes_no_calls()
+    {
+        var first = await Writer(new("You pay $1,000.")).WriteAsync(Outline);
+        var unused = new FakeTextGenerator("Different text with $1,000.");
+        var second = await Writer(unused).WriteAsync(Outline);
+
+        Assert.Equal(2, first.LlmCalls);
+        Assert.Equal(0, second.LlmCalls);
+        Assert.Equal(0, unused.Calls);
+        Assert.Equal("You pay $1,000.", second.Texts["1.1"]);
+    }
+
+    [Fact]
+    public async Task Reset_writes_everything_again()
+    {
+        await Writer(new("You pay $1,000.")).WriteAsync(Outline);
+        var writer = Writer(new("You now pay $1,000."));
+
+        writer.Reset(Outline);
+        var policy = await writer.WriteAsync(Outline);
+
+        Assert.Equal(2, policy.LlmCalls);
+        Assert.Equal("You now pay $1,000.", policy.Texts["1.1"]);
+    }
+
+    [Theory]
+    [InlineData("You pay $900.")]              // required fact is missing
+    [InlineData("# Heading\n\nYou pay $1,000.")] // formatting that isn't allowed
+    public async Task A_section_with_problems_is_retried_once_and_never_saved(string answer)
+    {
+        var generator = new FakeTextGenerator(answer);
+        var outline = Outline with { Chapters = [Outline.Chapters[0] with { Sections = [Outline.Chapters[0].Sections[0]] }] };
+
+        await Assert.ThrowsAsync<RagException>(() => Writer(generator).WriteAsync(outline));
+
+        Assert.Equal(2, generator.Calls);
+        Assert.Empty(Directory.GetFiles(_folder));
+    }
+
+    public void Dispose() => Directory.Delete(_folder, recursive: true);
+
+    private PolicyWriter Writer(FakeTextGenerator generator) => new(generator, _folder);
+}
