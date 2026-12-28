@@ -25,7 +25,7 @@ flowchart LR
 
 The [architecture](docs/pre-rag-architecture.md) shows all the parts, and how they work together step by step.
 
-**Status:** Stage A, the search, is complete. Stage B, an assistant that writes answers from the results, hasn't been started.
+**Status:** Stage A, the search, is complete. Stage B, an assistant that writes checked answers from the results, is specified but not built. Its [overview](docs/rag-post-rag/specs/overview.md) lists the 10 phases.
 
 All 10 sample documents are synthetic. The insurer "Northwind Mutual" and everything in its documents are fictional.
 
@@ -144,7 +144,11 @@ Run a sample with `dotnet run samples\00-mini-rag.cs`.
 | `data` | The PDFs, their texts, the test questions and the OCR language file |
 | `docs` | The [architecture diagrams](docs/pre-rag-architecture.md) |
 | `docs\pre-rag` | [Business](docs/pre-rag/business-requirements.md), [technical](docs/pre-rag/technical-requirements.md) and [non-functional](docs/pre-rag/non-functional-requirements.md) requirements, and the specifications |
-| `docs\prompts` | The questions and decisions behind each slice |
+| `docs\rag-post-rag` | Stage B: [requirements](docs/rag-post-rag/requirements.md), [architecture](docs/rag-post-rag/architecture.md) and a specification for each phase |
+| `docs\plans` | The [plan for Stage B](docs/plans/stage-b-plan.md) |
+| `docs\ui-mockups` | The designs for the Stage B user interface |
+| `docs\prompts` | The questions and decisions behind each slice, and the prompts for each Stage B phase |
+| `scripts\demo` | Switches to a finished phase for a demo. In Claude Code: `/phase-00` to `/phase-10` |
 
 ## Contributing and security
 

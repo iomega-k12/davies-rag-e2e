@@ -5,6 +5,9 @@ The project has no numbered releases yet. Each entry is one slice, newest first.
 ## Unreleased
 
 ### Added
+- Stage B: requirements, architecture, and a specification and prompt for each of the 10 phases
+- Slash commands and scripts that switch to a finished phase for a demo
+- Mockups for the user interface
 - README, MIT licence, contribution guide, code of conduct, security policy and troubleshooting guide
 
 ## Slice 6: Scheduled container (2026-12-28)

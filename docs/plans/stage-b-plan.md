@@ -6,11 +6,11 @@ Stage A stores and searches documents safely, but only returns chunks. Stage B t
 
 It is also teaching material. Each phase is built once and committed to its own branch. During a demo, a slash command only switches to a finished branch, so nobody waits for code to be written.
 
-**Status (28 December 2026):** planned, not started. No Stage B code, specifications, prompts or commands exist yet.
+**Status (29 December 2026):** phase 0 is written. No Stage B code exists yet.
 
-**To start:** ask the assistant to "read `docs\plans\stage-b-plan.md` and do phase 0". Phase 0 creates the 10 phase specifications, the 10 phase prompts, the slash commands and the switch script, then stops for review. Phase 1 code comes after that, with a review stop after every phase.
+**To continue:** use the build prompt in [009-phase-01-grounded-answer.md](../prompts/009-phase-01-grounded-answer.md). Every phase ends with a review stop. The details are in the [specifications](../rag-post-rag/specs/overview.md). If they differ from this plan, the specifications are right.
 
-**Check again at the start:** package and image versions, and the [Azure model retirement dates](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule), because they change.
+**Check again before each phase:** package and image versions, and the [Azure model retirement dates](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule), because they change.
 
 ## Decisions
 
@@ -39,7 +39,7 @@ flowchart LR
     UI[React UI] --> API[REST API]
     API --> Chat[ChatService] --> Agent[MAF agent]
     Agent --> Ctx[RAG context provider]
-    Agent --> Tools[Customer, weather, time, preference tools]
+    Agent --> Tools[Weather, time, preference tools]
     Ctx --> Pipe[Rag.Core answer pipeline]
     Pipe --> Q[(Qdrant: US, EU, financial)]
     Pipe --> S[(SQL Server: insurance)]
@@ -52,7 +52,7 @@ flowchart LR
 
 1. **Input guard:** rules, then the small model. A blocked question goes no further.
 2. **Rewrite:** makes a follow-up question complete, using recent chat turns.
-3. **Cache lookup:** a match returns the stored answer and its sources.
+3. **Cache lookup:** a first question is looked up without rewriting. A match returns the stored answer and its sources.
 4. **Plan and route:** picks collections, SQL and online search, only from what the user may use. It can set product and category filters.
 5. **Federated search:** all chosen sources run at the same time. One failed source doesn't stop the others, and the answer says it was missing.
 6. **Rerank,** then **check whether the results are enough.** If not, search again with a better question, at most 3 rounds. This loop makes it agentic.
@@ -139,7 +139,7 @@ The demo prompt comes first and the build prompt carries a clear "this starts a 
 | `tests\Rag.Tests\`, `tests\Rag.Api.Tests\` | Tests with fake models. They never call Azure, Serper or Open-Meteo |
 | `.claude\commands\` | The phase commands (new top-level folder, approved) |
 
-**Reused:** `SearchService`, `AccessRules`, `UserAccess`, `RankFusion`, `Settings`, `Embedder`, `FigureChecker`, `Evaluator`, `ErrorMessages` and `JsonLog` in `src`. From your SQL sample: the tools, `SqlGuard`, `SqlQueryTool` and the scripts. `ITextGenerator` gets typed results, streaming and cancellation.
+**Reused:** `SearchService`, `AccessRules`, `UserAccess`, `RankFusion`, `Settings`, `Embedder`, `FigureChecker`, `Evaluator`, `ErrorMessages` and `JsonLog` in `src`. From your SQL sample: the tools, `SqlGuard`, `SqlQueryTool` and the scripts. Model calls go through `IChatClient`, which the agent framework needs too.
 
 **New packages, versions checked when each phase starts:** Microsoft Agent Framework 1.29.0, EF Core 10 for SQL Server, SQL ScriptDom, NRedisStack, ONNX Runtime, ML Tokenizers, HTTP resilience, ASP.NET Core OpenAPI.
 
@@ -208,7 +208,7 @@ Failures tested on purpose: Azure, Redis, Serper, SQL Server and Qdrant down, a 
 | Demo without internet | Azure is still needed. Only repeated questions come partly from the cache |
 | Ten branches drift apart | Fixes only move forward, with tests on every branch |
 
-## Phase 0: files to create
+## Phase 0: files
 
 | File | Contents |
 |---|---|

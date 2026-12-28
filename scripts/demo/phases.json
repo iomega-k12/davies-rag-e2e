@@ -1,0 +1,13 @@
+[
+  { "number": 0,  "branch": "master",                      "title": "Preparation",                 "services": ["qdrant"],                                        "settings": [] },
+  { "number": 1,  "branch": "phase-01-grounded-answer",    "title": "Grounded answers",            "services": ["qdrant"],                                        "settings": [] },
+  { "number": 2,  "branch": "phase-02-rewrite-route",      "title": "Query rewriting and routing", "services": ["qdrant"],                                        "settings": [] },
+  { "number": 3,  "branch": "phase-03-rerank-context",     "title": "Reranking and context",       "services": ["qdrant"],                                        "settings": [] },
+  { "number": 4,  "branch": "phase-04-guardrails",         "title": "Guardrails",                  "services": ["qdrant"],                                        "settings": ["AZURE_OPENAI_GUARD_DEPLOYMENT"] },
+  { "number": 5,  "branch": "phase-05-semantic-cache",     "title": "Semantic cache",              "services": ["qdrant", "redis"],                               "settings": ["AZURE_OPENAI_GUARD_DEPLOYMENT"] },
+  { "number": 6,  "branch": "phase-06-sql-rag",            "title": "SQL database RAG",            "services": ["qdrant", "redis", "sqlserver"],                  "settings": ["AZURE_OPENAI_GUARD_DEPLOYMENT", "SQL_SA_PASSWORD", "SQL_READER_PASSWORD"] },
+  { "number": 7,  "branch": "phase-07-agentic-federation", "title": "Agentic federation",          "services": ["qdrant", "redis", "sqlserver"],                  "settings": ["AZURE_OPENAI_GUARD_DEPLOYMENT", "SQL_SA_PASSWORD", "SQL_READER_PASSWORD", "SERPER_API_KEY"] },
+  { "number": 8,  "branch": "phase-08-rest-api",           "title": "REST API",                    "services": ["qdrant", "redis", "sqlserver", "api"],           "settings": ["AZURE_OPENAI_GUARD_DEPLOYMENT", "SQL_SA_PASSWORD", "SQL_READER_PASSWORD", "SERPER_API_KEY", "SQL_APP_PASSWORD"] },
+  { "number": 9,  "branch": "phase-09-react-ui",           "title": "React UI",                    "services": ["qdrant", "redis", "sqlserver", "api", "ui"],     "settings": ["AZURE_OPENAI_GUARD_DEPLOYMENT", "SQL_SA_PASSWORD", "SQL_READER_PASSWORD", "SERPER_API_KEY", "SQL_APP_PASSWORD"] },
+  { "number": 10, "branch": "phase-10-full-stack",         "title": "Full stack",                  "services": ["qdrant", "redis", "sqlserver", "api", "ui"],     "settings": ["AZURE_OPENAI_GUARD_DEPLOYMENT", "SQL_SA_PASSWORD", "SQL_READER_PASSWORD", "SERPER_API_KEY", "SQL_APP_PASSWORD"] }
+]
