@@ -77,7 +77,7 @@ So agreement between the two methods counts for a lot. The score shows position 
 | `tests\Rag.Tests` | Tests for the filter, the index rules and the options. No Azure or Qdrant |
 | `samples\02-hybrid-search.cs` | The three Qdrant queries in one file |
 
-Start with `BuildQuery` in `SearchService.cs`.
+Start with the sample, which shows the three queries together. From slice 3 on, the merge itself is in `RankFusion.cs`, because an executive searches several collections and Qdrant can only merge within one.
 
 ## Steps to run
 
@@ -91,19 +91,19 @@ Start with `BuildQuery` in `SearchService.cs`.
 2. Search with the default, hybrid:
 
    ```powershell
-   dotnet run --project src\Rag.Cli -- search "What does HO-110 cover?"
+   dotnet run --project src\Rag.Cli -- search --user us "What does HO-110 cover?"
    ```
 
 3. Compare all three modes:
 
    ```powershell
-   dotnet run --project src\Rag.Cli -- search --mode all "My toilet overflowed because the sewer backed up"
+   dotnet run --project src\Rag.Cli -- search --user us --mode all "My toilet overflowed because the sewer backed up"
    ```
 
 4. Use one mode only: `semantic`, `keyword` or `hybrid`:
 
    ```powershell
-   dotnet run --project src\Rag.Cli -- search --mode keyword "HO-120"
+   dotnet run --project src\Rag.Cli -- search --user us --mode keyword "HO-120"
    ```
 
 5. Run the sample and the tests:
@@ -115,9 +115,10 @@ Start with `BuildQuery` in `SearchService.cs`.
 
 ## Expected output
 
-Step 3, with the document title left out here. Scores may differ slightly.
+Step 3, with the document title left out here. Slice 3 added `--user`. Scores may differ slightly.
 
 ```text
+User:     US business user
 Question: My toilet overflowed because the sewer backed up
 
 ===== Semantic =====
@@ -141,6 +142,8 @@ Question: My toilet overflowed because the sewer backed up
 The customer needs both 4.2 (water damage) and 9.4 (the optional water backup cover). Semantic search misses 9.4. Hybrid shows both at the top.
 
 ## Acceptance checks
+
+Add `--user us` to each search.
 
 | Check | How |
 |---|---|

@@ -1,4 +1,6 @@
 using Qdrant.Client;
+using Rag.Core;
+using Rag.Core.Access;
 using Rag.Core.Configuration;
 using Rag.Core.Embeddings;
 using Rag.Core.Search;
@@ -8,20 +10,23 @@ namespace Rag.Cli.Commands;
 /// <summary>Shows the chunks that best match a question.</summary>
 internal static class SearchCommand
 {
-    // The only folder so far. Slice 3 chooses the collections from the user's access.
-    private const string Folder = "us-policies";
     private const int WordsShown = 60;
 
     public static async Task<int> RunAsync(Settings settings, FolderRules rules, QdrantClient qdrant, SearchOptions options)
     {
-        await qdrant.HealthAsync();
-        var search = new SearchService(qdrant, new Embedder(settings));
-        var collection = rules.Get(Folder).Collection;
+        // Simulated users. In production, the sign-in decides who is asking.
+        var users = JsonFile.Read<Dictionary<string, UserAccess>>(Path.Combine(AppContext.BaseDirectory, "users.json"));
+        var user = users.GetValueOrDefault(options.User)
+            ?? throw new RagException($"Unknown user. Choose one of: {string.Join(", ", users.Keys)}.");
 
+        await qdrant.HealthAsync();
+        var search = new SearchService(qdrant, new Embedder(settings), rules);
+
+        Console.WriteLine($"User:     {user.Name}");
         Console.WriteLine($"Question: {options.Question}");
         foreach (var mode in options.Modes)
         {
-            var results = await search.SearchAsync(collection, options.Question, mode);
+            var results = await search.SearchAsync(user, new SearchRequest(options.Question, mode, options.Product, options.Category));
             // Several lists are easier to compare without the text.
             Show(mode, results, withText: options.Modes.Count == 1);
         }

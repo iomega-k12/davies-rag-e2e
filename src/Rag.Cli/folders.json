@@ -4,5 +4,17 @@
     "category": "us_policy",
     "region": "US",
     "allowed_roles": ["business_user", "executive"]
+  },
+  "eu-policies": {
+    "collection": "eu_policies",
+    "category": "eu_policy",
+    "region": "EU",
+    "allowed_roles": ["business_user", "executive"]
+  },
+  "financial": {
+    "collection": "financial",
+    "category": "financial",
+    "region": "Global",
+    "allowed_roles": ["executive"]
   }
 }

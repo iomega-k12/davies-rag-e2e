@@ -1,0 +1,5 @@
+{
+  "us": { "name": "US business user", "role": "business_user", "region": "US" },
+  "eu": { "name": "EU business user", "role": "business_user", "region": "EU" },
+  "exec": { "name": "Executive", "role": "executive", "region": "All" }
+}

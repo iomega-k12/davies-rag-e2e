@@ -3,17 +3,17 @@ using Rag.Core.Generation;
 
 namespace Rag.Tests;
 
-public sealed class PolicyWriterTests : IDisposable
+public sealed class DocumentWriterTests : IDisposable
 {
     private readonly string _folder = Directory.CreateTempSubdirectory("rag-tests-").FullName;
 
-    private static readonly PolicyOutline Outline = new(
-        "Sample policy", "Northwind Mutual", "home", "HO-100", "us-policies", ["The deductible is $1,000."],
-        [new PolicyChapter("1", "What you pay",
+    private static readonly DocumentOutline Outline = new(
+        "Sample policy", "Northwind Mutual", "home insurance policy", "Write plainly.", "Letter", "us-policies", ["The deductible is $1,000."],
+        [new OutlineChapter("1", "What you pay",
         [
-            new PolicySection("1.1", "Your deductible", "How it works.", 50, ["$1,000"]),
-            new PolicySection("1.2", "Your premium", "How to pay.", 50, []),
-        ])]);
+            new OutlineSection("1.1", "Your deductible", "How it works.", 50, ["$1,000"]),
+            new OutlineSection("1.2", "Your premium", "How to pay.", 50, []),
+        ])], "home", "HO-100");
 
     [Fact]
     public async Task A_second_run_makes_no_calls()
@@ -35,10 +35,10 @@ public sealed class PolicyWriterTests : IDisposable
         var writer = Writer(new("You now pay $1,000."));
 
         writer.Reset(Outline);
-        var policy = await writer.WriteAsync(Outline);
+        var document = await writer.WriteAsync(Outline);
 
-        Assert.Equal(2, policy.LlmCalls);
-        Assert.Equal("You now pay $1,000.", policy.Texts["1.1"]);
+        Assert.Equal(2, document.LlmCalls);
+        Assert.Equal("You now pay $1,000.", document.Texts["1.1"]);
     }
 
     [Theory]
@@ -57,5 +57,5 @@ public sealed class PolicyWriterTests : IDisposable
 
     public void Dispose() => Directory.Delete(_folder, recursive: true);
 
-    private PolicyWriter Writer(FakeTextGenerator generator) => new(generator, _folder);
+    private DocumentWriter Writer(FakeTextGenerator generator) => new(generator, _folder);
 }

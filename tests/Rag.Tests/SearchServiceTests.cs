@@ -1,61 +1,47 @@
 using Qdrant.Client.Grpc;
+using Rag.Core.Access;
 using Rag.Core.Search;
 
 namespace Rag.Tests;
 
 public class SearchServiceTests
 {
-    private static QueryPoints Query(SearchMode mode) =>
-        SearchService.BuildQuery("us_policies", "Is flood covered?", [0.1f, 0.2f], mode, limit: 5);
+    private static readonly UserAccess User = new("US business user", "business_user", "US");
 
-    [Theory]
-    [InlineData(SearchMode.Semantic)]
-    [InlineData(SearchMode.Keyword)]
-    [InlineData(SearchMode.Hybrid)]
-    public void Every_search_is_limited_to_active_chunks(SearchMode mode)
+    [Fact]
+    public void Filters_are_added_to_the_access_rules_and_never_replace_them()
     {
-        var query = Query(mode);
+        var required = AccessRules.RequiredFilter(User).Must;
+        var filter = SearchService.BuildFilter(User, new SearchRequest("Question", Product: "home", Category: "financial"));
 
-        // Hybrid runs two searches of its own, and each needs the filter too.
-        Assert.All([query.Filter, .. query.Prefetch.Select(prefetch => prefetch.Filter)], filter =>
-        {
-            var condition = Assert.Single(filter.Must).Field;
-            Assert.Equal("is_active", condition.Key);
-            Assert.True(condition.Match.Boolean);
-        });
+        // Every condition is in Must, so each one can only remove results.
+        Assert.Equal(required, filter.Must.Take(required.Count));
+        Assert.Equal(["product_type", "category"], filter.Must.Skip(required.Count).Select(condition => condition.Field.Key));
+        Assert.Empty(filter.Should);
+        Assert.Empty(filter.MustNot);
     }
 
     [Fact]
-    public void Semantic_search_leaves_out_weak_matches() =>
-        Assert.Equal(SearchService.MinimumScore, Query(SearchMode.Semantic).ScoreThreshold);
-
-    [Fact]
-    public void Keyword_search_has_no_minimum_score()
+    public void Both_kinds_of_query_carry_the_filter()
     {
-        var query = Query(SearchMode.Keyword);
+        var filter = AccessRules.RequiredFilter(User);
 
-        Assert.False(query.HasScoreThreshold);
-        Assert.Equal("text", query.Using);
+        Assert.Equal(filter, SearchService.SemanticQuery("us_policies", [0.1f], filter, 5).Filter);
+        Assert.Equal(filter, SearchService.KeywordQuery("us_policies", "flood", filter, 5).Filter);
     }
 
     [Fact]
-    public void Hybrid_search_leaves_out_weak_semantic_matches_before_merging()
+    public void Only_semantic_search_has_a_minimum_score()
     {
-        var query = Query(SearchMode.Hybrid);
-
-        Assert.Equal(2, query.Prefetch.Count);
-        Assert.Equal(SearchService.MinimumScore, query.Prefetch[0].ScoreThreshold);
-        Assert.False(query.Prefetch[1].HasScoreThreshold);
-        Assert.Equal("text", query.Prefetch[1].Using);
-        Assert.False(query.HasScoreThreshold);
-        Assert.Equal(SearchService.FusionK, query.Query.Rrf.K);
+        Assert.Equal(SearchService.MinimumScore, SearchService.SemanticQuery("us_policies", [0.1f], new Filter(), 5).ScoreThreshold);
+        Assert.False(SearchService.KeywordQuery("us_policies", "flood", new Filter(), 5).HasScoreThreshold);
     }
 
     [Fact]
-    public void Callers_cannot_pass_their_own_filter()
+    public void Callers_name_a_user_but_cannot_choose_a_collection_or_filter()
     {
         var parameters = typeof(SearchService).GetMethod(nameof(SearchService.SearchAsync))!.GetParameters();
 
-        Assert.Equal(["collection", "question", "mode", "limit"], parameters.Select(parameter => parameter.Name));
+        Assert.Equal([typeof(UserAccess), typeof(SearchRequest)], parameters.Select(parameter => parameter.ParameterType));
     }
 }

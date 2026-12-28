@@ -6,14 +6,14 @@ using PdfSharp.Fonts;
 namespace Rag.Core.Generation;
 
 /// <summary>Turns an outline and its texts into a PDF.</summary>
-public static partial class PolicyPdfBuilder
+public static partial class DocumentPdfBuilder
 {
     // MigraDoc shows an undefined style as green underlined text, so every style used is defined in AddStyles.
     private const string CoverTitle = "CoverTitle";
     private const string CoverText = "CoverText";
     private const string ListItem = "ListItem";
 
-    public static void Save(PolicyOutline outline, IReadOnlyDictionary<string, string> texts, string path)
+    public static void Save(DocumentOutline outline, IReadOnlyDictionary<string, string> texts, string path)
     {
         // Uses the fonts installed with Windows. Other systems need a font resolver.
         GlobalFontSettings.UseWindowsFontsUnderWindows = true;
@@ -71,25 +71,30 @@ public static partial class PolicyPdfBuilder
         document.Styles[StyleNames.Footer]!.Font.Size = 8;
     }
 
-    private static void AddCover(Document document, PolicyOutline outline)
+    private static void AddCover(Document document, DocumentOutline outline)
     {
         var page = document.AddSection();
         page.PageSetup = document.DefaultPageSetup.Clone();
-        page.PageSetup.PageFormat = PageFormat.Letter;
+
+        // The copied setup already has a width and height, which would win over PageFormat.
+        PageSetup.GetPageSize(Enum.Parse<PageFormat>(outline.PageFormat), out var width, out var height);
+        page.PageSetup.PageWidth = width;
+        page.PageSetup.PageHeight = height;
         page.PageSetup.BottomMargin = Unit.FromCentimeter(2.5);
         page.PageSetup.FooterDistance = Unit.FromCentimeter(1.2);
 
         var footer = page.Footers.Primary.AddParagraph();
-        footer.AddText($"{outline.ProductCode} | {outline.Title} | Page ");
+        footer.AddText(outline.ProductCode is null ? $"{outline.Title} | Page " : $"{outline.ProductCode} | {outline.Title} | Page ");
         footer.AddPageField();
 
         page.AddParagraph(outline.Title, CoverTitle);
         page.AddParagraph(outline.Insurer, CoverText);
-        page.AddParagraph($"Product code: {outline.ProductCode}", CoverText);
-        page.AddParagraph("This is a sample document. The insurer and the policy are fictional.", CoverText);
+        if (outline.ProductCode is not null)
+            page.AddParagraph($"Product code: {outline.ProductCode}", CoverText);
+        page.AddParagraph("This is a sample document. The insurer and everything in it are fictional.", CoverText);
     }
 
-    private static void AddChapters(Document document, PolicyOutline outline, IReadOnlyDictionary<string, string> texts)
+    private static void AddChapters(Document document, DocumentOutline outline, IReadOnlyDictionary<string, string> texts)
     {
         foreach (var chapter in outline.Chapters)
         {

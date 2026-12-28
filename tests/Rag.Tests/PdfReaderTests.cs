@@ -28,14 +28,14 @@ public sealed class PdfReaderTests : IDisposable
 
     private ParsedDocument ReadBack(Dictionary<string, string> texts)
     {
-        var outline = new PolicyOutline(
-            "Sample policy", "Northwind Mutual", "home", "HO-100", "us-policies", [],
+        var outline = new DocumentOutline(
+            "Sample policy", "Northwind Mutual", "home insurance policy", "Write plainly.", "Letter", "us-policies", [],
             [
-                new PolicyChapter("1", "Events", [new PolicySection("1.1", "Fire", "", 50, [])]),
-                new PolicyChapter("2", "Claims", [new PolicySection("2.1", "Steps", "", 50, [])]),
-            ]);
+                new OutlineChapter("1", "Events", [new OutlineSection("1.1", "Fire", "", 50, [])]),
+                new OutlineChapter("2", "Claims", [new OutlineSection("2.1", "Steps", "", 50, [])]),
+            ], "home", "HO-100");
         var path = Path.Combine(_folder, "sample.pdf");
-        PolicyPdfBuilder.Save(outline, texts, path);
+        DocumentPdfBuilder.Save(outline, texts, path);
         return PdfReader.Read(path);
     }
 }

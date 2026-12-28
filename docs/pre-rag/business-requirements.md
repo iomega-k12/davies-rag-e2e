@@ -30,7 +30,7 @@ Stage A prepares the data: it turns PDFs into content that can be searched safel
 | BR-08 | New and changed documents become searchable without manual work | 6 |
 | BR-09 | Removed or replaced documents stop appearing in results, but are kept until someone purges them | 6 |
 | BR-10 | Each search result shows which document and page it came from | 1 |
-| BR-11 | Users can narrow a search to one insurance product | 3 |
+| BR-11 | Users can narrow a search to one insurance product or document category | 3 |
 
 ## Access rules
 

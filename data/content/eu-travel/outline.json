@@ -1,0 +1,135 @@
+{
+  "title": "Northwind Mutual Travel Insurance Policy",
+  "insurer": "Northwind Mutual",
+  "kind": "European travel insurance policy",
+  "style": "Write plain, realistic policy wording. Call the insurer \"we\" and the customer \"you\". Give amounts in euros.",
+  "page_format": "A4",
+  "product_type": "travel",
+  "product_code": "TR-100",
+  "folder": "eu-policies",
+  "facts": [
+    "The policy period is 12 months and covers any number of trips.",
+    "Each trip may last up to 31 days in a row.",
+    "Travellers must be under 75 years old when the policy starts.",
+    "Emergency medical treatment limit: €3,000,000 for each person on each trip.",
+    "Emergency dental treatment limit: €300 for each person on each trip.",
+    "Cancellation limit: €5,000 for each person on each trip.",
+    "Cutting a trip short limit: €4,000 for each person on each trip.",
+    "Baggage limit: €2,000 for each person on each trip.",
+    "Single item limit: €400.",
+    "Valuables limit: €600 in total for each person on each trip.",
+    "Cash limit: €250 for each person on each trip.",
+    "Delayed baggage: up to €150 for essential items when baggage arrives more than 12 hours late.",
+    "Travel delay: €50 for every full 6 hours, up to €300.",
+    "Missed departure limit: €800 for each person on each trip.",
+    "Personal liability limit: €1,000,000 for each event.",
+    "Legal expenses limit: €15,000 for each event.",
+    "Standard deductible: €100 for each person on each claim. It does not apply to travel delay or delayed baggage.",
+    "A medical condition you already have is covered only if it has been stable for 12 months and we have agreed to it in writing.",
+    "You must call us before hospital treatment, or as soon as possible in an emergency.",
+    "Report theft or loss to the local police within 24 hours.",
+    "You must send your claim within 28 days of returning home.",
+    "We reply within 10 working days of receiving claim documents.",
+    "We pay within 14 days of agreeing the amount.",
+    "You may withdraw within 14 days of receiving the policy and get a full refund.",
+    "We give 60 days of written notice if we decide not to renew.",
+    "Optional cover TR-110, winter sports: limit €1,500 for equipment on each trip.",
+    "Optional cover TR-120, cruise: limit €1,000 for missed ports on each trip.",
+    "Optional cover TR-130, adventure activities: includes scuba diving to 30 metres.",
+    "Emergency assistance line: 00 800 555 0142, open 24 hours a day."
+  ],
+  "chapters": [
+    {
+      "number": "1",
+      "title": "About this policy",
+      "sections": [
+        { "number": "1.1", "title": "The agreement between us", "words": 230, "brief": "What the policy is, what we promise, what the customer promises, and which documents form the contract.", "must_mention": ["TR-100"] },
+        { "number": "1.2", "title": "When and where you are covered", "words": 250, "brief": "The policy period, the number of trips and maximum trip length, and that cover applies in Europe and worldwide except places with an official warning against travel.", "must_mention": ["12 months", "31 days"] },
+        { "number": "1.3", "title": "Who is insured", "words": 230, "brief": "The named travellers, the age limit, partners and children travelling with them, and the need to live in the European Union.", "must_mention": ["75"] }
+      ]
+    },
+    {
+      "number": "2",
+      "title": "Words with special meanings",
+      "sections": [
+        { "number": "2.1", "title": "Travel terms", "words": 260, "brief": "Define trip, home, travel companion, close relative and public transport. Use a list.", "must_mention": [] },
+        { "number": "2.2", "title": "Claim terms", "words": 260, "brief": "Define event, deductible, limit, valuables and medical emergency. Use a list.", "must_mention": [] }
+      ]
+    },
+    {
+      "number": "3",
+      "title": "Before you travel",
+      "sections": [
+        { "number": "3.1", "title": "Cancelling your trip", "words": 290, "brief": "Costs you can't get back when you must cancel for illness, injury, a death in the family, jury service or serious damage to your home, with the limit. Changing your mind is not covered.", "must_mention": ["€5,000"] },
+        { "number": "3.2", "title": "Medical conditions you already have", "words": 270, "brief": "When existing conditions are covered, how to tell us, and what happens if you don't.", "must_mention": ["12 months", "in writing"] },
+        { "number": "3.3", "title": "Missed departure", "words": 240, "brief": "Extra travel and hotel costs when public transport fails, or a car accident or breakdown makes you miss your departure, with the limit.", "must_mention": ["€800"] }
+      ]
+    },
+    {
+      "number": "4",
+      "title": "Medical help abroad",
+      "sections": [
+        { "number": "4.1", "title": "Emergency medical treatment", "words": 300, "brief": "Hospital, doctor, ambulance and medicine costs abroad, with the limit, and the need to call us first.", "must_mention": ["€3,000,000"] },
+        { "number": "4.2", "title": "Emergency dental treatment", "words": 220, "brief": "Pain relief only, with the limit. Planned or cosmetic dental work is not covered.", "must_mention": ["€300"] },
+        { "number": "4.3", "title": "Bringing you home", "words": 260, "brief": "Medical transport home when a doctor agrees, a companion who stays with you, and returning children or a body home.", "must_mention": ["00 800 555 0142"] },
+        { "number": "4.4", "title": "Cutting your trip short", "words": 260, "brief": "Unused costs and extra travel home after serious illness or a death in the family, with the limit.", "must_mention": ["€4,000"] }
+      ]
+    },
+    {
+      "number": "5",
+      "title": "Your belongings and money",
+      "sections": [
+        { "number": "5.1", "title": "Lost, stolen or damaged baggage", "words": 300, "brief": "Cover for baggage, the overall limit and the single item limit, and how wear lowers the amount paid.", "must_mention": ["€2,000", "€400"] },
+        { "number": "5.2", "title": "Delayed baggage", "words": 220, "brief": "Essential clothing and toiletries when baggage is late, with the waiting time and limit. Keep receipts.", "must_mention": ["€150", "12 hours"] },
+        { "number": "5.3", "title": "Valuables", "words": 240, "brief": "Jewellery, watches, cameras, phones and laptops, the total limit, and that they must stay with you or in a locked safe.", "must_mention": ["€600"] },
+        { "number": "5.4", "title": "Cash and travel documents", "words": 240, "brief": "Cover for stolen cash and the cost of replacing a passport while abroad, with the cash limit.", "must_mention": ["€250"] }
+      ]
+    },
+    {
+      "number": "6",
+      "title": "Delays and disruption",
+      "sections": [
+        { "number": "6.1", "title": "Travel delay", "words": 250, "brief": "What we pay for each full period of delay and the maximum, and which causes count, such as strikes, bad weather and technical faults.", "must_mention": ["€50", "6 hours", "€300"] },
+        { "number": "6.2", "title": "Problems with your travel provider", "words": 240, "brief": "What happens when an airline or tour operator cancels. The provider must refund first, and we cover only what they don't have to pay.", "must_mention": [] }
+      ]
+    },
+    {
+      "number": "7",
+      "title": "Liability and legal help",
+      "sections": [
+        { "number": "7.1", "title": "Personal liability", "words": 270, "brief": "When the customer injures someone or damages property on a trip, with the limit. Vehicles and business activity are not covered.", "must_mention": ["€1,000,000"] },
+        { "number": "7.2", "title": "Legal expenses", "words": 240, "brief": "Legal costs to claim compensation from someone who injured the customer, with the limit and our agreement needed first.", "must_mention": ["€15,000"] }
+      ]
+    },
+    {
+      "number": "8",
+      "title": "What we don't cover",
+      "sections": [
+        { "number": "8.1", "title": "General exclusions", "words": 720, "brief": "The complete list of general exclusions, each explained in its own short paragraph with an everyday example: war, nuclear hazard, places with an official travel warning, alcohol and drugs, illegal acts, self-inflicted injury, extreme sports, manual work abroad, and trips taken to get medical treatment. At least 650 words.", "must_mention": ["war", "alcohol"] },
+        { "number": "8.2", "title": "Sports and activities", "words": 260, "brief": "Everyday activities such as swimming, hiking and cycling are covered. Winter sports, scuba diving and climbing need optional cover.", "must_mention": [] },
+        { "number": "8.3", "title": "Baggage left unattended", "words": 230, "brief": "No cover for belongings left alone in public places or visible in a car, with examples.", "must_mention": [] }
+      ]
+    },
+    {
+      "number": "9",
+      "title": "Making a claim",
+      "sections": [
+        { "number": "9.1", "title": "What to do in an emergency", "words": 290, "brief": "Numbered steps: get to safety, call local emergency services, call our assistance line, report theft to the police in time, and keep all receipts.", "must_mention": ["00 800 555 0142", "24 hours"] },
+        { "number": "9.2", "title": "How to send your claim", "words": 270, "brief": "The time limit, and the documents needed: booking confirmation, receipts, medical reports, police report and proof of delay from the carrier.", "must_mention": ["28 days"] },
+        { "number": "9.3", "title": "Your deductible", "words": 250, "brief": "How the deductible works for each person and claim, and where it does not apply.", "must_mention": ["€100"] },
+        { "number": "9.4", "title": "How we settle claims", "words": 260, "brief": "How soon we reply and pay, and how we work out the amount.", "must_mention": ["10 working days", "14 days"] },
+        { "number": "9.5", "title": "If we disagree", "words": 250, "brief": "Complaint to us first, then an independent dispute service, then the courts.", "must_mention": [] }
+      ]
+    },
+    {
+      "number": "10",
+      "title": "Changing or ending the policy",
+      "sections": [
+        { "number": "10.1", "title": "Your right to withdraw", "words": 230, "brief": "The withdrawal period, the full refund, and that it no longer applies once a trip has started or a claim has been made.", "must_mention": ["14 days"] },
+        { "number": "10.2", "title": "Changes you must tell us about", "words": 230, "brief": "A new medical condition, a new address, longer trips and new travellers.", "must_mention": [] },
+        { "number": "10.3", "title": "Renewal", "words": 230, "brief": "Automatic renewal offer, changes at renewal, and notice if we decide not to renew.", "must_mention": ["60 days"] },
+        { "number": "10.4", "title": "Optional cover you can add", "words": 290, "brief": "Describe the three optional covers in a list, with code, purpose and limit: TR-110 winter sports, TR-120 cruise, TR-130 adventure activities.", "must_mention": ["TR-110", "TR-120", "TR-130", "€1,500", "€1,000", "30 metres"] }
+      ]
+    }
+  ]
+}

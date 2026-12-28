@@ -28,7 +28,7 @@ flowchart LR
 | `generate` | Writes missing sections with the LLM, then the PDF and its JSON file |
 | `generate --reset` | Writes every section again |
 | `ingest` | Reads the PDF, splits it, creates embeddings and stores them |
-| `search --mode semantic "question"` | Shows up to 5 of the closest chunks. Slice 2 added `--mode`, so this now selects the search built here |
+| `search --user us --mode semantic "question"` | Shows up to 5 of the closest chunks. Slice 2 added `--mode` and slice 3 added `--user`, so this now selects the search built here |
 
 `ingest` never looks at the section texts. Real documents arrive as PDFs, without their source.
 
@@ -69,7 +69,7 @@ flowchart LR
 
 The full list of fields is in the [technical requirements](../technical-requirements.md#storage-and-metadata).
 
-**There is no access control yet.** It arrives in slice 3, before the first restricted document.
+Access control was added in [slice 3](slice-3-access-control.md), together with the first restricted document. `generate` and `ingest` now also handle the documents added there.
 
 ## Files
 
@@ -116,7 +116,7 @@ Do the setup in [slice 0](slice-0-foundation.md#steps-to-run) first. `generate` 
 4. Ask something:
 
    ```powershell
-   dotnet run --project src\Rag.Cli -- search --mode semantic "What is the limit for stolen jewelry?"
+   dotnet run --project src\Rag.Cli -- search --user us --mode semantic "What is the limit for stolen jewelry?"
    ```
 
 5. Compare the two ways to split:
@@ -147,6 +147,7 @@ Done: 1 stored, 0 skipped
 ```
 
 ```text
+User:     US business user
 Question: What is the limit for stolen jewelry?
 
 ===== Semantic =====
@@ -164,7 +165,7 @@ There are 35 chunks for 32 sections: one for the cover, and section 5.1 is long 
 |---|---|
 | No LLM calls the second time | Run `generate`. It reports 0 calls |
 | No duplicates | Run `ingest` twice. The dashboard still shows 35 points |
-| The right section is found | Ask the questions below with `--mode semantic`, then open the PDF at the page shown |
+| The right section is found | Ask the questions below with `--user us --mode semantic`, then open the PDF at the page shown |
 | Chunks start at headings | Look at `text` in the `us_policies` collection in the [dashboard](http://localhost:6333/dashboard) |
 | Tests pass | `dotnet test` ends with exit code 0 |
 

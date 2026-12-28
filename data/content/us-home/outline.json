@@ -1,6 +1,9 @@
 {
   "title": "Northwind Mutual Home Insurance Policy",
   "insurer": "Northwind Mutual",
+  "kind": "US home insurance policy",
+  "style": "Write plain, realistic policy wording. Call the insurer \"we\" and the customer \"you\".",
+  "page_format": "Letter",
   "product_type": "home",
   "product_code": "HO-100",
   "folder": "us-policies",

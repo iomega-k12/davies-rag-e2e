@@ -1,0 +1,131 @@
+{
+  "title": "Northwind Mutual Annual Report 2025",
+  "insurer": "Northwind Mutual",
+  "kind": "annual report",
+  "style": "Write in the clear, factual style of a company annual report. Call the company \"we\". Give amounts in US dollars.",
+  "page_format": "Letter",
+  "folder": "financial",
+  "facts": [
+    "The financial year is 2025. Comparisons are with 2024.",
+    "Gross written premium: $2,400 million, up 6% from $2,264 million.",
+    "Premium by region: United States $1,560 million (65%), European Union $840 million (35%).",
+    "Premium by product: home $1,080 million, auto $960 million, travel $360 million.",
+    "EU travel insurance premium grew 12% to $210 million.",
+    "Net earned premium: $2,050 million.",
+    "Combined ratio: 96.4%, improved from 98.1%. It is the loss ratio of 66.2% plus the expense ratio of 30.2%.",
+    "Underwriting profit: $74 million.",
+    "Investment income: $118 million.",
+    "Profit before tax: $192 million. Tax: $42 million. Net profit: $150 million.",
+    "Policyholder surplus: $1,350 million at the end of the year, up from $1,200 million.",
+    "Solvency ratio: 212%. The board's minimum is 180%.",
+    "Claims paid: $1,310 million.",
+    "Claims reserves: $1,780 million. Reserves from earlier years were $22 million higher than needed and were released.",
+    "Catastrophe losses: $96 million. The largest event was a hailstorm in May that cost $38 million.",
+    "Water damage caused 34% of home claims costs, and wind and hail 21%.",
+    "Medical emergencies abroad caused 41% of travel claims costs.",
+    "Average time to settle a home claim: 18 days, down from 23 days.",
+    "Catastrophe reinsurance: we pay the first $40 million of each event, and reinsurers pay the next $500 million.",
+    "Investments: $3,900 million, made up of 78% bonds, 9% shares, 5% property and 8% cash.",
+    "Customer retention: 88%. Policies in force: 3.1 million.",
+    "Employees: 4,200.",
+    "Technology investment: $45 million, mainly for a new claims system.",
+    "Carbon emissions from our offices fell 11%. The target is a 40% reduction by 2030.",
+    "Outlook for 2026: premium growth of 4% to 5% and a combined ratio between 95% and 97%.",
+    "Confidential: US home insurance prices will rise by 7% on average from July 1, 2026. This has not been announced.",
+    "Confidential: we plan to close 2 US claims offices in 2026.",
+    "Confidential: we are considering selling pet insurance in the EU from 2027."
+  ],
+  "chapters": [
+    {
+      "number": "1",
+      "title": "The year in brief",
+      "sections": [
+        { "number": "1.1", "title": "Highlights", "words": 260, "brief": "The most important results of the year in a list: premium, combined ratio, net profit, surplus and solvency. Compare with 2024 only where the facts give a 2024 amount.", "must_mention": ["$2,400 million", "96.4%", "$150 million"] },
+        { "number": "1.2", "title": "Letter from the chair", "words": 290, "brief": "The chair thanks customers and staff, and sums up a better year despite storm losses.", "must_mention": ["$150 million"] },
+        { "number": "1.3", "title": "Chief executive's review", "words": 300, "brief": "Growth, better underwriting, faster claims and the priorities for next year.", "must_mention": ["6%", "18 days"] }
+      ]
+    },
+    {
+      "number": "2",
+      "title": "Who we are",
+      "sections": [
+        { "number": "2.1", "title": "Our business", "words": 250, "brief": "A mutual insurer owned by its policyholders, selling home, auto and travel insurance in the US and the EU.", "must_mention": ["3.1 million"] },
+        { "number": "2.2", "title": "Our strategy", "words": 270, "brief": "Three priorities: careful underwriting, faster claims and growth in EU travel.", "must_mention": ["12%"] },
+        { "number": "2.3", "title": "Our people", "words": 240, "brief": "Number of employees, training and safety at work.", "must_mention": ["4,200"] }
+      ]
+    },
+    {
+      "number": "3",
+      "title": "Financial results",
+      "sections": [
+        { "number": "3.1", "title": "Premium income", "words": 280, "brief": "Growth in gross written premium and the difference between written and earned premium.", "must_mention": ["$2,400 million", "$2,264 million", "$2,050 million"] },
+        { "number": "3.2", "title": "Underwriting result", "words": 290, "brief": "Explain the combined ratio, loss ratio and expense ratio, why they improved, and the underwriting profit.", "must_mention": ["96.4%", "66.2%", "30.2%", "$74 million"] },
+        { "number": "3.3", "title": "Investment income", "words": 250, "brief": "Income from investments and why it is steady.", "must_mention": ["$118 million"] },
+        { "number": "3.4", "title": "Profit and tax", "words": 250, "brief": "From underwriting and investments to profit before tax, tax and net profit.", "must_mention": ["$192 million", "$42 million", "$150 million"] }
+      ]
+    },
+    {
+      "number": "4",
+      "title": "Results by region",
+      "sections": [
+        { "number": "4.1", "title": "United States", "words": 280, "brief": "Premium share, the effect of storms, and competition in auto insurance.", "must_mention": ["$1,560 million", "65%"] },
+        { "number": "4.2", "title": "European Union", "words": 280, "brief": "Premium share and strong growth in travel insurance.", "must_mention": ["$840 million", "35%", "$210 million"] }
+      ]
+    },
+    {
+      "number": "5",
+      "title": "Results by product",
+      "sections": [
+        { "number": "5.1", "title": "Home insurance", "words": 290, "brief": "Premium, main causes of claims and faster settlement.", "must_mention": ["$1,080 million", "34%", "21%"] },
+        { "number": "5.2", "title": "Auto insurance", "words": 270, "brief": "Premium, higher repair costs and careful pricing.", "must_mention": ["$960 million"] },
+        { "number": "5.3", "title": "Travel insurance", "words": 280, "brief": "Premium, growth in the EU, and the main cause of claims costs.", "must_mention": ["$360 million", "12%", "41%"] }
+      ]
+    },
+    {
+      "number": "6",
+      "title": "Claims and reserves",
+      "sections": [
+        { "number": "6.1", "title": "Claims paid", "words": 260, "brief": "Total claims paid and the faster settlement of home claims.", "must_mention": ["$1,310 million", "18 days", "23 days"] },
+        { "number": "6.2", "title": "Catastrophe losses", "words": 270, "brief": "Total storm losses and the largest event, and how it was handled.", "must_mention": ["$96 million", "$38 million"] },
+        { "number": "6.3", "title": "Claims reserves", "words": 280, "brief": "What reserves are, their amount, and the release from earlier years.", "must_mention": ["$1,780 million", "$22 million"] }
+      ]
+    },
+    {
+      "number": "7",
+      "title": "Capital and investments",
+      "sections": [
+        { "number": "7.1", "title": "Policyholder surplus", "words": 250, "brief": "What the surplus is and why it grew by the net profit.", "must_mention": ["$1,350 million", "$1,200 million"] },
+        { "number": "7.2", "title": "Solvency", "words": 250, "brief": "The solvency ratio compared with the board's minimum.", "must_mention": ["212%", "180%"] },
+        { "number": "7.3", "title": "Reinsurance", "words": 270, "brief": "How catastrophe reinsurance limits the cost of one event, explained with the two amounts.", "must_mention": ["$40 million", "$500 million"] },
+        { "number": "7.4", "title": "Investment portfolio", "words": 260, "brief": "The mix of investments and why it is cautious.", "must_mention": ["$3,900 million", "78%"] }
+      ]
+    },
+    {
+      "number": "8",
+      "title": "Risk management",
+      "sections": [
+        { "number": "8.1", "title": "How we manage risk", "words": 720, "brief": "The complete list of main risks, each explained in its own short paragraph with what we do about it: underwriting risk, catastrophe risk, reserving risk, market risk, credit risk, liquidity risk, cyber risk, regulatory risk and climate risk. At least 650 words.", "must_mention": ["cyber", "climate"] },
+        { "number": "8.2", "title": "Technology and data protection", "words": 270, "brief": "Investment in the new claims system, access controls and staff training.", "must_mention": ["$45 million"] },
+        { "number": "8.3", "title": "Environment", "words": 240, "brief": "Office emissions, the reduction target and paperless claims.", "must_mention": ["11%", "40%", "2030"] }
+      ]
+    },
+    {
+      "number": "9",
+      "title": "Governance",
+      "sections": [
+        { "number": "9.1", "title": "The board", "words": 260, "brief": "The role of the board, its independent members and its audit, risk and pay committees. Don't name anyone.", "must_mention": [] },
+        { "number": "9.2", "title": "Internal control and audit", "words": 250, "brief": "Three lines of defence: business teams, risk and compliance, and internal audit.", "must_mention": [] },
+        { "number": "9.3", "title": "Executive pay", "words": 240, "brief": "Pay principles: fixed salary, and a bonus linked to combined ratio, customer retention and solvency. Give no amounts.", "must_mention": ["88%"] }
+      ]
+    },
+    {
+      "number": "10",
+      "title": "Looking ahead",
+      "sections": [
+        { "number": "10.1", "title": "Outlook for 2026", "words": 260, "brief": "Expected growth and combined ratio, and what could change them.", "must_mention": ["4% to 5%", "95%", "97%"] },
+        { "number": "10.2", "title": "Planned price changes", "words": 250, "brief": "The confidential price rise for US home insurance, the reasons, and that it must not be shared before the announcement.", "must_mention": ["7%", "July 1, 2026"] },
+        { "number": "10.3", "title": "Planned changes to our business", "words": 250, "brief": "The confidential plans to close claims offices and to consider pet insurance in the EU.", "must_mention": ["2 US claims offices", "pet insurance", "2027"] }
+      ]
+    }
+  ]
+}

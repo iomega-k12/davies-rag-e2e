@@ -1,10 +1,10 @@
-# Slice 3: Categories and access control
+# Slice 3: Access control and metadata filtering
 
-**Status:** outline. Steps to run and expected output are added just before this slice is built.
+**Status:** built
 
 ## Goal
 
-Add EU policies and financial reports, and make sure each user finds only what they are allowed to see. Then narrow a search to one product.
+Add an EU policy and a restricted financial report, and make sure each user finds only what they may see. Then narrow a search to one product or category.
 
 ## What you will learn
 
@@ -12,33 +12,194 @@ Add EU policies and financial reports, and make sure each user finds only what t
 - The difference between a filter for convenience and a filter for security
 - Why access rules belong in the search code, not in the user interface
 
+## Documents and users
+
+| Document | Folder | US user | EU user | Executive |
+|---|---|---|---|---|
+| US home policy, `HO-100` | `us-policies` | Yes | No | Yes |
+| EU travel policy, `TR-100` | `eu-policies` | No | Yes | Yes |
+| Annual report 2025 | `financial` | No | No | Yes |
+
+The users are simulated. They are `us`, `eu` and `exec`, defined in `users.json`.
+
+## How access works
+
+```mermaid
+flowchart LR
+    U[User: role and region] --> A[Layer 1: which collections?]
+    A --> S[Search only those]
+    S --> B[Layer 2: check every chunk]
+    B --> F[Optional filters]
+    F --> R[Top 5]
+```
+
+| Layer | What it does | What it protects against |
+|---|---|---|
+| 1. Collections | `folders.json` says which roles and region may see a folder. Other collections are never searched | Most mistakes |
+| 2. Chunks | Every query also requires `is_active`, `allowed_roles` and `region` to match | A document stored in the wrong collection |
+
+Qdrant applies layer 2 during the search, so restricted text never reaches the application.
+
+## Two kinds of filter
+
+| | Security | Convenience |
+|---|---|---|
+| Fields | `allowed_roles`, `region`, `is_active` | `product_type`, `category` |
+| Who decides | The user's role and region | The user, with `--product` and `--category` |
+| Can it be left out? | Never | Yes |
+
+All conditions must match, so a convenience filter can only remove results.
+
 ## Design and reasons
 
 | Choice | Reason |
 |---|---|
-| The new EU and financial PDFs are about 20 pages each | Realistic, like the US policy from slice 1 |
-| The simple EU policy covers travel, not home | With US home and EU travel, there are two products to filter between |
-| The product filter is optional | It narrows the results. It never replaces the access rules |
-| Three collections | Restricted documents are kept apart from the rest |
-| Access comes from the PDF's folder | One simple rule. Files in unknown folders are rejected |
-| The search library always applies the rules | A caller can't forget them |
-| Simulated users | You can test every role without setting up sign-in |
+| Search needs a user, and there is no default | A forgotten user must not mean somebody else's access |
+| A user's region must be stated. Executives have `All` | A forgotten setting should block access, not open it |
+| Callers pass a user, not a collection or filter | They can't choose the wrong one |
+| A category you may not see gives "No relevant results" | "Access denied" would confirm that something is there |
+| Executives get one merged list | An AI assistant will need one list in Stage B |
+| Merging is now in C#, in `RankFusion.cs` | Qdrant can't merge results from different collections. The formula is the same as in slice 2 |
+| Kind, style and page format are in each outline | The same code writes policies and reports |
 
-The rules are in the [business requirements](../business-requirements.md#access-rules).
+## Files
 
-## Files involved
+| Path | Purpose |
+|---|---|
+| `src\Rag.Core\Access\UserAccess.cs` | Who is asking |
+| `src\Rag.Core\Access\AccessRules.cs` | Both layers |
+| `src\Rag.Core\Search\SearchRequest.cs` | The question, mode and optional filters |
+| `src\Rag.Core\Search\SearchService.cs` | Searches the allowed collections |
+| `src\Rag.Core\Search\RankFusion.cs` | Merges two lists by position |
+| `src\Rag.Core\Generation` | The `Policy...` classes are now called `Document...` |
+| `src\Rag.Cli\folders.json`, `users.json` | Who may see what, and the simulated users |
+| `samples\03-access-control.cs` | Part 1: safe and unsafe access control. Part 2: the product filter |
+| `data\content\eu-travel`, `annual-report` | Outlines and texts of the new documents |
+| `data\eu-policies`, `data\financial` | Their PDFs and JSON files |
 
-`src\Rag.Core`, `src\Rag.Cli`, `tests\Rag.Tests`, a new demo in `samples`, `data\eu-policies`, `data\financial`
+Start with `AccessRules.cs`. It is the shortest and the most important.
+
+## Steps to run
+
+1. Start Qdrant and store all three documents:
+
+   ```powershell
+   docker compose up -d
+   dotnet run --project src\Rag.Cli -- ingest
+   ```
+
+2. Ask the same question as each user:
+
+   ```powershell
+   dotnet run --project src\Rag.Cli -- search --user us "What is my deductible?"
+   dotnet run --project src\Rag.Cli -- search --user eu "What is my deductible?"
+   dotnet run --project src\Rag.Cli -- search --user exec "What is my deductible?"
+   ```
+
+3. Ask for something confidential:
+
+   ```powershell
+   dotnet run --project src\Rag.Cli -- search --user exec "Will home insurance prices go up?"
+   dotnet run --project src\Rag.Cli -- search --user us "Will home insurance prices go up?"
+   ```
+
+4. Add filters:
+
+   ```powershell
+   dotnet run --project src\Rag.Cli -- search --user exec --product travel "What is my deductible?"
+   dotnet run --project src\Rag.Cli -- search --user exec --category financial "home claims"
+   dotnet run --project src\Rag.Cli -- search --user us --category financial "What was the net profit?"
+   ```
+
+5. Run the sample and the tests:
+
+   ```powershell
+   dotnet run samples\03-access-control.cs
+   dotnet test --solution EnterpriseRag.slnx
+   ```
+
+## Expected output
+
+Step 1:
+
+```text
+Stored  eu-policies/eu-travel.pdf: 20 pages, 35 chunks
+Stored  financial/annual-report.pdf: 21 pages, 34 chunks
+Stored  us-policies/us-home.pdf: 21 pages, 35 chunks
+Done: 3 stored, 0 skipped
+```
+
+The other steps:
+
+| Command | First result |
+|---|---|
+| Deductible, `us` | Home policy, 7.1 ($1,000) |
+| Deductible, `eu` | Travel policy, 9.3 (€100) |
+| Deductible, `exec` | Both: home 7.1, then travel 9.3 |
+| Prices, `exec` | Annual report, 10.2 Planned price changes |
+| Prices, `us` | Only home policy sections. None answers the question |
+| `exec --product travel` | Travel policy, 9.3 |
+| `exec --category financial` | Only the annual report |
+| `us --category financial` | No relevant results |
+
+The sample, shortened:
+
+```text
+===== Safe: rules inside the search (5 results) =====
+  0.386 | Northwind Mutual Home Insurance Policy | 3.1 The dwelling
+  ...
+===== Unsafe: search first, remove afterwards =====
+  0.594 | REMOVE | Northwind Mutual Annual Report 2025 | 10.2 Planned price changes
+  ...
+  Left for the user: 0 of 5
+  Already in memory, one mistake away from the user:
+  ...
+
+===== Executive, product: any =====
+  0.598 | Northwind Mutual Home Insurance Policy | 7.1 Your deductible
+  0.542 | Northwind Mutual Travel Insurance Policy | 9.3 Your deductible
+  ...
+===== Executive, product: travel =====
+  0.542 | Northwind Mutual Travel Insurance Policy | 9.3 Your deductible
+  ...
+===== US business user, product: travel =====
+  No relevant results
+```
 
 ## Acceptance checks
 
-- No simulated user gets a restricted result with any search type
-- The same question gives different results for different users
-- An executive can limit a search to home or travel policies
-- A product filter never shows a user something they may not see
-- A PDF in an unknown folder is rejected
+| Check | How |
+|---|---|
+| Nobody gets a restricted result | Ask any question as `us` and `eu` with `--mode all`. Only their own policy appears |
+| The same question gives different results | Step 2 |
+| Filters narrow the results | Step 4 |
+| Filters never widen access | The last command in step 4 finds nothing |
+| Search refuses to run without a user | Leave out `--user`. You get the help text |
+| A PDF in an unknown folder is rejected | Put a PDF in a new folder under `data` and run `ingest`. It is skipped |
+| Tests pass | `dotnet test` ends with exit code 0 |
 
 ## Common questions
 
 **Why not let the AI assistant decide what to show?**
 A model can be tricked or make mistakes. Text a user may not see should never reach it.
+
+**Why not search everything and remove restricted results afterwards?**
+Run the sample. All 5 results were restricted, so nothing was left for the user. The application was also already holding the confidential text, and one forgotten check would show it.
+
+**If the collections are separate, why check every chunk as well?**
+People make mistakes. While building this slice, a chunk of the annual report was put into `us_policies` on purpose. The US user still couldn't find it.
+
+**Can't I just type `--user exec`?**
+Yes. Users are simulated here. In production, the sign-in supplies the role and region, and the user can't change them.
+
+**The US user asked about price rises and got other sections. Is that a leak?**
+No. Search shows the closest text the user may see, even if it doesn't answer the question. Nothing hints that a better answer exists.
+
+**Why does a product filter hide the annual report?**
+The report covers the whole company, so it has no product. With `--product home`, only chunks marked as home are left. Use `--category financial` to search the report.
+
+**Are an executive's keyword scores comparable between documents?**
+Only roughly. BM25 counts how rare a word is within each collection. "Flood" is common in the home policy and rare in the annual report, so the same match scores differently.
+
+**Does everyone see the annual report's PDF in the repository?**
+Yes. This protects the search, not the files. Real source files need their own permissions.

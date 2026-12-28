@@ -7,12 +7,16 @@ using Rag.Core.Configuration;
 
 const string Help = """
     Commands:
-      generate            Write the sample policy and its PDF. Finished text is reused.
+      generate            Write the sample documents and their PDFs. Finished text is reused.
       generate --reset    Write all the text again. This calls the LLM for every section.
       ingest              Read the PDFs, split them into chunks and store them in Qdrant.
-      search "question"   Show the chunks that best match a question, by meaning and by words.
-      search --mode semantic|keyword|hybrid|all "question"
-                          Choose how to search. "all" shows the three lists together.
+      search --user us|eu|exec "question"
+                          Show the chunks that best match a question, among those the user may see.
+
+    Search options, before the question:
+      --mode semantic|keyword|hybrid|all              How to search. The default is hybrid.
+      --product home|travel                           Only one product.
+      --category us_policy|eu_policy|financial        Only one category.
     """;
 
 try

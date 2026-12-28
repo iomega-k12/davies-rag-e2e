@@ -3,15 +3,15 @@ using System.Text.RegularExpressions;
 namespace Rag.Core.Generation;
 
 /// <param name="Texts">The text of each section, by section number.</param>
-public sealed record WrittenPolicy(IReadOnlyDictionary<string, string> Texts, int LlmCalls);
+public sealed record WrittenDocument(IReadOnlyDictionary<string, string> Texts, int LlmCalls);
 
-/// <summary>Writes a policy section by section. Finished sections are kept in files, so you pay for each one once.</summary>
-public sealed partial class PolicyWriter(ITextGenerator generator, string contentFolder, Action<string>? log = null)
+/// <summary>Writes a document section by section. Finished sections are kept in files, so you pay for each one once.</summary>
+public sealed partial class DocumentWriter(ITextGenerator generator, string contentFolder, Action<string>? log = null)
 {
     private const int Attempts = 2;
     private const int SectionsAtOnce = 4;
 
-    public async Task<WrittenPolicy> WriteAsync(PolicyOutline outline)
+    public async Task<WrittenDocument> WriteAsync(DocumentOutline outline)
     {
         var missing = outline.Chapters
             .SelectMany(chapter => chapter.Sections, (chapter, section) => (Chapter: chapter, Section: section))
@@ -31,27 +31,28 @@ public sealed partial class PolicyWriter(ITextGenerator generator, string conten
         });
 
         var texts = outline.Sections.ToDictionary(section => section.Number, section => Normalise(File.ReadAllText(FileFor(section))));
-        return new WrittenPolicy(texts, calls);
+        return new WrittenDocument(texts, calls);
     }
 
     /// <summary>Deletes the written sections. The outline stays.</summary>
-    public void Reset(PolicyOutline outline)
+    public void Reset(DocumentOutline outline)
     {
         foreach (var section in outline.Sections)
             File.Delete(FileFor(section));
     }
 
-    private string FileFor(PolicySection section) => Path.Combine(contentFolder, $"{section.Number}.md");
+    private string FileFor(OutlineSection section) => Path.Combine(contentFolder, $"{section.Number}.md");
 
-    private async Task<(string Text, int Calls)> WriteSectionAsync(PolicyOutline outline, PolicyChapter chapter, PolicySection section)
+    private async Task<(string Text, int Calls)> WriteSectionAsync(DocumentOutline outline, OutlineChapter chapter, OutlineSection section)
     {
+        var instructions = BuildInstructions(outline);
         var request = BuildRequest(outline, chapter, section);
         List<string> problems = [];
 
         for (var attempt = 1; attempt <= Attempts; attempt++)
         {
             var correction = problems.Count == 0 ? "" : $"\n\nYour last answer had these problems. Fix them:\n{AsList(problems)}";
-            var text = Normalise(await generator.GenerateAsync(Instructions, request + correction));
+            var text = Normalise(await generator.GenerateAsync(instructions, request + correction));
 
             problems = FindProblems(section, text);
             if (problems.Count == 0)
@@ -61,9 +62,9 @@ public sealed partial class PolicyWriter(ITextGenerator generator, string conten
         throw new RagException($"Section {section.Number} wasn't saved. {string.Join(" ", problems)} Run generate again to retry.");
     }
 
-    private const string Instructions = """
-        You write sections of a sample US home insurance policy for a fictional insurer.
-        Write plain, realistic policy wording. Call the insurer "we" and the customer "you".
+    private static string BuildInstructions(DocumentOutline outline) => $"""
+        You write sections of a sample {outline.Kind} for a fictional insurer.
+        {outline.Style}
 
         Rules:
         - Return only the text of the section. Don't repeat its heading and don't add other headings.
@@ -76,8 +77,8 @@ public sealed partial class PolicyWriter(ITextGenerator generator, string conten
         - Don't name real companies, people, laws or states.
         """;
 
-    private static string BuildRequest(PolicyOutline outline, PolicyChapter chapter, PolicySection section) => $"""
-        Policy: {outline.Title} ({outline.ProductCode}) from {outline.Insurer}
+    private static string BuildRequest(DocumentOutline outline, OutlineChapter chapter, OutlineSection section) => $"""
+        Document: {outline.FullTitle} from {outline.Insurer}
 
         Facts:
         {AsList(outline.Facts)}
@@ -90,7 +91,7 @@ public sealed partial class PolicyWriter(ITextGenerator generator, string conten
         Exact words to include: {(section.MustMention.Length == 0 ? "none" : string.Join("; ", section.MustMention))}
         """;
 
-    private static List<string> FindProblems(PolicySection section, string text)
+    private static List<string> FindProblems(OutlineSection section, string text)
     {
         if (text.Length == 0)
             return ["The text is empty."];
