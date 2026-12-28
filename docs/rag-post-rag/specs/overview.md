@@ -19,7 +19,7 @@ Stage A finds pieces of text. Stage B gives them to a language model to write an
 | 0 | Specifications, prompts and demo switching | `master` | Built |
 | [1: Grounded answers](phase-01-grounded-answer.md) | Written answers with sources | `phase-01-grounded-answer` | Built |
 | [2: Rewriting and routing](phase-02-rewrite-route.md) | Follow-up questions, and choosing where to search | `phase-02-rewrite-route` | Built |
-| [3: Reranking and context](phase-03-rerank-context.md) | Better order, and fitting long results | `phase-03-rerank-context` | Planned |
+| [3: Reranking and context](phase-03-rerank-context.md) | Better order, and fitting long results | `phase-03-rerank-context` | Built |
 | [4: Guardrails](phase-04-guardrails.md) | Safe questions and checked answers | `phase-04-guardrails` | Planned |
 | [5: Semantic cache](phase-05-semantic-cache.md) | Reusing answers to similar questions | `phase-05-semantic-cache` | Planned |
 | [6: SQL database RAG](phase-06-sql-rag.md) | Answers from customer, policy and claim data | `phase-06-sql-rag` | Planned |
@@ -46,11 +46,12 @@ Phases 1 to 7 are used from the command line. One command grows with each phase 
 | `--show-prompt` | Print the complete prompt sent to the model | 1 |
 | `ask --user us` without a question | Start a chat with follow-up questions | 2 |
 | `--no-rerank` | Skip reranking, to compare | 3 |
+| `--show-ranking` | Print the order before and after reranking | 3 |
 | `--test-draft "text"` | Check this text instead of the model's first draft | 4 |
 | `--no-cache` | Neither read nor write the cache | 5 |
 | `--no-web` | Never search online | 7 |
 
-`evaluate` grows too: `evaluate answers`, `routing`, `guardrails`, `cache`, `sql` and `federation`. Without a word after it, it measures search, as in Stage A.
+`evaluate` grows too: `evaluate answers`, `routing`, `ranking`, `guardrails`, `cache`, `sql` and `federation`. Without a word after it, it measures search, as in Stage A.
 
 ## Glossary
 

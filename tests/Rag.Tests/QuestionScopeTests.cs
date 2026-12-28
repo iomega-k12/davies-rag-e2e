@@ -1,15 +1,16 @@
 using Rag.Core.Answering;
+using Rag.Core.Search;
 
 namespace Rag.Tests;
 
 public class QuestionScopeTests
 {
-    private static readonly Source[] Sources =
+    private static readonly SearchResult[] Chunks =
     [
-        new(1, FakeDocumentSearch.Chunk("Current", "Home Policy")),
-        new(2, FakeDocumentSearch.Chunk("Old", "Home Policy (2009 edition)")),
-        new(3, FakeDocumentSearch.Chunk("European", "Home Policy for Europe", "eu-policies/eu-home.pdf", "EU")),
-        new(4, FakeDocumentSearch.Chunk("Prices", "Annual report", "financial/annual-report.pdf", "Global")),
+        FakeDocumentSearch.Chunk("Current", "Home Policy"),
+        FakeDocumentSearch.Chunk("Old", "Home Policy (2009 edition)"),
+        FakeDocumentSearch.Chunk("European", "Home Policy for Europe", "eu-policies/eu-home.pdf", "EU"),
+        FakeDocumentSearch.Chunk("Prices", "Annual report", "financial/annual-report.pdf", "Global"),
     ];
 
     [Theory]
@@ -24,13 +25,13 @@ public class QuestionScopeTests
     [InlineData("What did the policy from 2009 pay?", "2,3,4")]
     [InlineData("My roof was built in 2009. Is it covered?", "1,2,3,4")]        // a date
     public void Only_sources_about_what_the_question_names_are_kept(string question, string expected) =>
-        Assert.Equal(expected, string.Join(',', QuestionScope.Narrow(question, Sources).Select(source => source.Number)));
+        Assert.Equal(expected, string.Join(',', QuestionScope.Narrow(question, Chunks).Select(chunk => Array.IndexOf(Chunks, chunk) + 1)));
 
     [Fact]
     public async Task If_nothing_is_left_the_model_is_not_called()
     {
         var model = new FakeChatClient();
-        var search = new FakeDocumentSearch(Sources[2].Chunk);
+        var search = new FakeDocumentSearch(Chunks[2]);
         var answer = await new AnswerService(new AnswerPipeline(search), model).AskAsync(
             new("EU business user", "business_user", "EU"), new("What does the US home policy say?"), cancel: TestContext.Current.CancellationToken);
 

@@ -1,9 +1,9 @@
-using System.Text.RegularExpressions;
+using Rag.Core.Context;
 
 namespace Rag.Core.Routing;
 
 /// <summary>Turns the model's draft into a plan that is safe to run. Whatever isn't allowed or doesn't exist is left out.</summary>
-internal static partial class PlanValidator
+internal static class PlanValidator
 {
     private const int MoreSearches = 2;
 
@@ -11,18 +11,18 @@ internal static partial class PlanValidator
     public static QueryPlan Check(
         QueryPlanDraft draft, string question, IReadOnlyList<string> history, IReadOnlyList<DocumentSource> allowed, string? userProduct)
     {
-        var known = Values(string.Join('\n', history.Append(question)));
+        var known = ExactValues.Find(string.Join('\n', history.Append(question)));
 
         // A first question is already complete, so nobody rewrites it.
         var rewritten = draft.Question?.Trim() ?? "";
         var complete = history.Count > 0 && rewritten.Length > 0
-            && Values(question).IsSubsetOf(Values(rewritten)) && Values(rewritten).All(IsKnown)
+            && ExactValues.Find(question).IsSubsetOf(ExactValues.Find(rewritten)) && ExactValues.Find(rewritten).All(IsKnown)
                 ? rewritten
                 : question;
 
         var searches = (draft.Searches ?? [])
             .Select(search => search?.Trim() ?? "")
-            .Where(search => search.Length > 0 && Values(search).All(IsKnown))
+            .Where(search => search.Length > 0 && ExactValues.Find(search).All(IsKnown))
             .Where(search => !search.Equals(complete, StringComparison.OrdinalIgnoreCase))
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .Take(MoreSearches);
@@ -43,11 +43,4 @@ internal static partial class PlanValidator
         bool IsKnown(string value) => known.Contains(value)
             || (value.Length == 4 && int.TryParse(value, out var year) && (known.Contains($"{year - 1}") || known.Contains($"{year + 1}")));
     }
-
-    /// <summary>Codes, amounts and dates. A rewrite must neither lose nor invent one.</summary>
-    private static HashSet<string> Values(string text) =>
-        Value.Matches(text).Select(match => match.Value).ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-    [GeneratedRegex(@"\b[a-z]{2,3}-\d+\b|\d+(?:[.,]\d+)*", RegexOptions.IgnoreCase)]
-    private static partial Regex Value { get; }
 }

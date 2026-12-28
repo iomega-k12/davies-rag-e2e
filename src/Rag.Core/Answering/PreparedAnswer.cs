@@ -1,4 +1,5 @@
 using Microsoft.Extensions.AI;
+using Rag.Core.Reranking;
 
 namespace Rag.Core.Answering;
 
@@ -6,6 +7,9 @@ namespace Rag.Core.Answering;
 /// <param name="Finished">Set if the question is already settled, for example because nothing was found.</param>
 public sealed record PreparedAnswer(IReadOnlyList<Source> Sources, IReadOnlyList<ChatMessage> Prompt, Answer? Finished = null)
 {
+    /// <summary>All candidates in their new order, to show what reranking changed. Empty without it.</summary>
+    public IReadOnlyList<RankedChunk> Ranking { get; init; } = [];
+
     /// <summary>Set if the sources hold two editions of a policy and the question names neither.</summary>
     internal PolicyEditions? Editions { get; init; }
 }

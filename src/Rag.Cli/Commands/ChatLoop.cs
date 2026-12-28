@@ -5,10 +5,9 @@ namespace Rag.Cli.Commands;
 /// <summary>Asks for one question after another. Follow-up questions such as "What about travel?" work here.</summary>
 internal static class ChatLoop
 {
-    public static async Task<int> RunAsync(QuestionRunner runner)
+    public static async Task<int> RunAsync(QuestionRunner runner, Conversation chat)
     {
         Console.WriteLine("\nAsk a question. An empty line ends the chat. The chat isn't saved.");
-        var chat = new Conversation();
         while (true)
         {
             Console.Write("\n> ");
@@ -18,7 +17,7 @@ internal static class ChatLoop
             try
             {
                 if (await runner.AskAsync(question, chat.Messages) is { } answer)
-                    chat.Add(question, answer);
+                    await chat.AddAsync(question, answer);
             }
             catch (Exception ex) when (ErrorMessages.For(ex) is { } message)
             {

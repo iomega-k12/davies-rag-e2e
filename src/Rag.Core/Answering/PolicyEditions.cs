@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Rag.Core.Context;
 
 namespace Rag.Core.Answering;
 
@@ -10,11 +11,11 @@ internal sealed partial record PolicyEditions(string Title, string Year, IReadOn
     /// <returns>Null if no policy appears in two editions.</returns>
     public static PolicyEditions? Find(IReadOnlyList<Source> sources) => (
         from source in sources
-        group source by (Title: Edition.Replace(source.Chunk.Title, ""), Folder: source.Chunk.SourceFile.Split('/')[0]) into policy
-        let old = policy.Where(source => Edition.IsMatch(source.Chunk.Title)).ToList()
+        group source by (PolicyTitle.Parse(source.Chunk.Title).Policy, source.Chunk.Region) into policy
+        let old = policy.Where(source => PolicyTitle.Parse(source.Chunk.Title).Year is not null).ToList()
         let current = policy.Except(old).ToList()
         where old.Count > 0 && current.Count > 0
-        select new PolicyEditions(policy.Key.Title, Edition.Match(old[0].Chunk.Title).Groups[1].Value, current, old)).FirstOrDefault();
+        select new PolicyEditions(policy.Key.Policy, PolicyTitle.Parse(old[0].Chunk.Title).Year!, current, old)).FirstOrDefault();
 
     /// <summary>For the prompt, beside the question.</summary>
     public string Note =>
@@ -41,9 +42,6 @@ internal sealed partial record PolicyEditions(string Title, string Year, IReadOn
     private static IEnumerable<string> Values(string text) => Number.Matches(text).Select(match => match.Value);
 
     private static string Numbers(IEnumerable<Source> sources) => string.Concat(sources.Select(source => $"[{source.Number}]"));
-
-    [GeneratedRegex(@" \((\d{4}) edition\)$")]
-    private static partial Regex Edition { get; }
 
     [GeneratedRegex(@"\d+(?:[.,]\d+)*")]
     private static partial Regex Number { get; }

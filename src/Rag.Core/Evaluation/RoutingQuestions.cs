@@ -5,7 +5,7 @@ namespace Rag.Core.Evaluation;
 /// <param name="Sources">The sources that hold the answer. All of them must be searched.</param>
 public sealed record RoutingQuestion(string Question, string User, string[] Sources);
 
-/// <param name="Before">The question and the answer that came before.</param>
+/// <param name="Before">The chat before it: question, answer, question, answer.</param>
 /// <param name="MustSay">Words that the complete question needs. "a|b" means that either is fine.</param>
 public sealed record FollowUpQuestion(string[] Before, string Question, string User, string[] Sources, string[] MustSay);
 

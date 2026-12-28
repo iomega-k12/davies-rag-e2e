@@ -29,8 +29,8 @@ public sealed class RoutingEvaluator(
         var followUps = await RunAllAsync(routing.FollowUps, async question =>
         {
             var plan = await PlanAsync(question.User, question.Question,
-                [new(ChatRole.User, question.Before[0]), new(ChatRole.Assistant, question.Before[1])]);
-            return new RoutedResult($"{question.Before[0]} > {question.Question}", question.Sources, plan, IsUnderstood(question, plan.Question));
+                [.. question.Before.Index().Select(message => new ChatMessage(message.Index % 2 == 0 ? ChatRole.User : ChatRole.Assistant, message.Item))]);
+            return new RoutedResult($"{question.Before[^2]} > {question.Question}", question.Sources, plan, IsUnderstood(question, plan.Question));
         });
 
         var planned = new PlannedSearch(search, planner);

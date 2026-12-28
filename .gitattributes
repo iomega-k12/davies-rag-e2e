@@ -1,2 +1,6 @@
 # Git must never change line endings inside a PDF, or its hash changes and the file may break.
 *.pdf binary
+
+# The reranker checks the hashes of its files, so they must stay exactly as they are.
+data/models/** -text
+*.onnx binary

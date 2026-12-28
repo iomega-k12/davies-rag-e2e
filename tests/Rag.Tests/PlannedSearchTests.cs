@@ -3,6 +3,7 @@ using Microsoft.Extensions.AI;
 using Rag.Core.Access;
 using Rag.Core.Answering;
 using Rag.Core.Configuration;
+using Rag.Core.Context;
 using Rag.Core.Routing;
 using Rag.Core.Search;
 
@@ -73,8 +74,8 @@ public class PlannedSearchTests
     [Fact]
     public async Task A_follow_up_is_answered_as_the_complete_question()
     {
-        var chat = new Conversation();
-        chat.Add("How do I cancel my home policy?", new Answer(true, "Write to us [3].", []));
+        var chat = new Conversation(new HistorySummarizer(new FakeChatClient()));
+        await chat.AddAsync("How do I cancel my home policy?", new Answer(true, "Write to us [3].", []), Cancel);
         var planning = new FakeChatClient(Plan("How do I cancel a travel policy?", ["us_policy"]));
         var pipeline = new AnswerPipeline(new RecordingSearch(1), new QueryPlanner(planning, Rules));
 
@@ -82,17 +83,6 @@ public class PlannedSearchTests
 
         Assert.Contains("Assistant: Write to us .", planning.Requests[0][1].Text);
         Assert.Contains("How do I cancel a travel policy?", prepared.Prompt[1].Text);
-    }
-
-    [Fact]
-    public void A_chat_keeps_the_last_three_questions_and_answers()
-    {
-        var chat = new Conversation();
-        for (var i = 1; i <= 5; i++)
-            chat.Add($"Question {i}", new Answer(true, $"Answer {i}", []));
-
-        Assert.Equal(6, chat.Messages.Count);
-        Assert.Equal((ChatRole.User, "Question 3"), (chat.Messages[0].Role, chat.Messages[0].Text));
     }
 
     private static CancellationToken Cancel => TestContext.Current.CancellationToken;

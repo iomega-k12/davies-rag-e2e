@@ -1,6 +1,6 @@
 # 011: Phase 3, Reranking and context
 
-**Adds:** a local reranker and a context that fits | **Branch:** `phase-03-rerank-context` | **Outcome:** not built yet
+**Adds:** a local reranker and a context that fits | **Branch:** `phase-03-rerank-context` | **Outcome:** built
 
 Specification: [phase-03-rerank-context.md](../rag-post-rag/specs/phase-03-rerank-context.md)
 
@@ -64,12 +64,37 @@ Commit only when I ask.
 
 ## Questions and decisions
 
-Filled in while building.
+| Question | Decision |
+|---|---|
+| Which model file? | The one from the original publisher, Apache 2.0. The planned copy by Xenova states no licence |
+| Where is it stored? | In Git, in `data\models\reranker` |
+
+These details changed while building:
+
+| Planned | Built | Reason |
+|---|---|---|
+| The model copies the important sentences, and code checks them | The model returns sentence numbers, and code copies them | Nothing can be reworded, so there is nothing to check |
+| `evaluate` shows reranking | `evaluate ranking` does | `evaluate` still measures Stage A, to compare |
+| Two packages | Three | Exact token counts need OpenAI's word list |
 
 ## Found while building
 
-Filled in while building.
+| Finding | Action |
+|---|---|
+| Reading title and heading too gives 29 in the top 3 instead of 27 | Both are part of the scored text |
+| The first version lost the 2009 dwelling limit, which phase 2 had right. The scan has no headings and gets low scores | The best 3 chunks of the old edition are kept, not only the best one |
+| In longer chats, "What about fire?" was often applied to an older question. Phase 2 had tested only chats with one question before | The previous question is shown separately, and longer chats were added to the test questions |
+| Git would have changed the line endings of the word list, and the hash check would then fail in a new clone | `.gitattributes` keeps the files as they are |
 
 ## Checks
 
-Filled in while building.
+| Check | Result |
+|---|---|
+| Build and automated tests | 0 warnings, 220 of 220 passed |
+| Reranker compared with the publisher's example | 8.28 and -4.53, against 8.61 and -4.32 for the full model |
+| `evaluate ranking`, run twice | 30 of 30 in the top 5. Target 29 |
+| `evaluate answers`, run twice | 30 and 29 of 30. All 5 without an answer declined. No restricted sources |
+| `evaluate routing`, run twice | Right source 20 of 20, follow-ups 14 of 14 |
+| `evaluate` from Stage A | Unchanged: 27 of 30, no restricted results |
+| Acceptance checks and the sample | Done, see the [specification](../rag-post-rag/specs/phase-03-rerank-context.md#acceptance-checks) |
+| The container of Stage A with the new packages | Not built again in this phase |

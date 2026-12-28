@@ -15,6 +15,7 @@ const string Help = """
       evaluate            Measure the search: quality, speed and access.
       evaluate answers    Measure the written answers. This calls the LLM for each of the 35 test questions.
       evaluate routing    Measure how questions are understood and where they are searched. This calls the LLM too.
+      evaluate ranking    Measure the order of the results before and after reranking.
       ask --user us|eu|exec "question"
                           Write an answer with its sources, from documents the user may see.
       ask --user us|eu|exec
@@ -27,6 +28,8 @@ const string Help = """
       --category us_policy|eu_policy|financial        Only one category.
       --mode semantic|keyword|hybrid|all              Search only. The default is hybrid.
       --show-prompt                                   Ask only. Show the text sent to the LLM.
+      --show-ranking                                  Ask only. Show the order before and after reranking.
+      --no-rerank                                     Ask only. Keep the order of the search, to compare.
     """;
 
 // Without this, some consoles print "?" instead of "€".
@@ -45,9 +48,10 @@ try
         ["purge", "--yes"] => await WithQdrantAsync((_, _, rules, qdrant) => PurgeCommand.RunAsync(rules, qdrant, confirmed: true)),
         ["evaluate"] => await WithQdrantAsync(EvaluateCommand.RunAsync),
         ["evaluate", "answers"] => await WithQdrantAsync(EvaluateAnswersCommand.RunAsync),
+        ["evaluate", "ranking"] => await WithQdrantAsync(EvaluateRankingCommand.RunAsync),
         ["evaluate", "routing"] => await WithQdrantAsync(EvaluateRoutingCommand.RunAsync),
         ["ask", .. var words] when AskOptions.Parse(words) is { } options => await WithQdrantAsync(
-            (_, settings, rules, qdrant) => AskCommand.RunAsync(settings, rules, qdrant, options)),
+            (paths, settings, rules, qdrant) => AskCommand.RunAsync(paths, settings, rules, qdrant, options)),
         ["search", .. var words] when SearchOptions.Parse(words) is { } options => await WithQdrantAsync(
             (_, settings, rules, qdrant) => SearchCommand.RunAsync(settings, rules, qdrant, options)),
         _ => ShowHelp(),

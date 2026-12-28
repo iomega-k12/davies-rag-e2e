@@ -171,6 +171,34 @@
       "user": "exec",
       "sources": ["financial"],
       "must_say": ["solvency"]
+    },
+    {
+      "before": ["Is flood damage covered at home?", "No. Flood damage is not covered.", "Can I add it?", "I couldn't find a reliable answer to that.", "What is my deductible for hail damage?", "The deductible for windstorm or hail is $2,500 for each claim."],
+      "question": "What about fire?",
+      "user": "us",
+      "sources": ["us_policy"],
+      "must_say": ["deductible", "fire"]
+    },
+    {
+      "before": ["Is flood damage covered at home?", "No. Flood damage is not covered.", "Can I add it?", "I couldn't find a reliable answer to that.", "What is my deductible for hail damage?", "The deductible for windstorm or hail is $2,500 for each claim."],
+      "question": "And theft?",
+      "user": "us",
+      "sources": ["us_policy"],
+      "must_say": ["deductible", "theft"]
+    },
+    {
+      "before": ["What is my deductible for hail damage?", "The deductible for windstorm or hail is $2,500 for each claim.", "How do I cancel my home policy?", "You may cancel at any time by telling us in writing or by calling us."],
+      "question": "And the car?",
+      "user": "us",
+      "sources": ["us_policy"],
+      "must_say": ["cancel", "car|auto"]
+    },
+    {
+      "before": ["How do I cancel my home policy?", "You may cancel at any time by telling us in writing or by calling us.", "Is flood damage covered at home?", "No. Flood damage is not covered.", "What is my deductible for hail damage?", "The deductible for windstorm or hail is $2,500 for each claim."],
+      "question": "Back to cancelling: how does it work for travel?",
+      "user": "us",
+      "sources": ["us_policy"],
+      "must_say": ["cancel", "travel"]
     }
   ],
   "forbidden": [

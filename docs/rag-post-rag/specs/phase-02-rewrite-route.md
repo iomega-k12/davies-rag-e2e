@@ -42,7 +42,7 @@ flowchart LR
 | The model first says whether the question needs the chat | Without this step, it sometimes copied "What about travel?" unchanged |
 | Azure enforces the JSON fields (strict mode) | Otherwise the fields are only a hint. 3 of 30 test replies had another shape |
 | Rewriting and planning are one model call | Two calls would take twice as long |
-| The last 6 messages are used as history | Enough for a follow-up. Older ones mostly distract |
+| The last 6 messages are used as history | Enough for a follow-up. Phase 3 adds a summary of the older ones |
 | The complete question is shown in the steps | The user can see if it was misunderstood |
 | If the planner fails, everything allowed is searched | The planner improves the search, but answers don't depend on it |
 

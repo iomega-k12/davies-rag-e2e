@@ -83,8 +83,8 @@ public class AnswerServiceTests
 
         await Service(new FakeChatClient(Reply("Yes [7]."), Reply("Fire is covered [2].")), TwoChunks).AskAsync(User, Question, progress: steps, cancel: Cancel);
 
-        Assert.Equal(["Search", "Write", "Write again"], steps.Select(step => step.Name));
-        Assert.Equal("rejected: unknown source", steps[1].Detail);
+        Assert.Equal(["Search", "Fit", "Write", "Write again"], steps.Select(step => step.Name));
+        Assert.Equal("rejected: unknown source", steps[2].Detail);
         Assert.DoesNotContain(steps, step => step.Detail.Contains("Fire"));
     }
 

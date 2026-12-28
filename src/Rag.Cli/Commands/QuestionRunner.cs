@@ -24,7 +24,7 @@ internal sealed class QuestionRunner(AnswerService service, UserAccess user, Ask
             Console.WriteLine("\nSteps");
             var answer = await service.AskAsync(
                 user, new SearchRequest(question, Product: options.Product, Category: options.Category), history,
-                new ConsoleProgress(), options.ShowPrompt ? ShowPrompt : null, stop.Token);
+                new ConsoleProgress(), ShowDetails, stop.Token);
             Show(answer);
             return answer;
         }
@@ -37,6 +37,24 @@ internal sealed class QuestionRunner(AnswerService service, UserAccess user, Ask
         {
             Console.CancelKeyPress -= Stop;
         }
+    }
+
+    private void ShowDetails(PreparedAnswer prepared)
+    {
+        if (options.ShowRanking)
+            ShowRanking(prepared);
+        if (options.ShowPrompt)
+            ShowPrompt(prepared);
+    }
+
+    private static void ShowRanking(PreparedAnswer prepared)
+    {
+        Console.WriteLine("\n  Now  Before  Score");
+        foreach (var (index, (before, chunk)) in prepared.Ranking.Take(10).Index())
+            Console.WriteLine($"  {index + 1,3}{before,8}{chunk.Score,7:0.0}  {chunk.Title}, page {chunk.Page}, {chunk.Section}");
+        if (prepared.Ranking.Count == 0)
+            Console.WriteLine("  Nothing was reranked.");
+        Console.WriteLine();
     }
 
     private static void ShowPrompt(PreparedAnswer prepared)

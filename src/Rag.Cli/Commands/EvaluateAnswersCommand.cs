@@ -1,6 +1,7 @@
 using Qdrant.Client;
 using Rag.Core.Configuration;
 using Rag.Core.Evaluation;
+using Rag.Core.Models;
 
 namespace Rag.Cli.Commands;
 
@@ -12,7 +13,7 @@ internal static class EvaluateAnswersCommand
         var questions = TestQuestions.Load(paths.TestQuestions);
         await qdrant.HealthAsync();
 
-        var service = AnswerServiceFactory.Create(settings, rules, qdrant);
+        var service = AnswerServiceFactory.Create(paths, settings, rules, qdrant, ChatClientFactory.Create(settings));
         var report = await new AnswerEvaluator(service, questions, SimulatedUsers.Load()).RunAsync();
 
         Console.WriteLine("Wrong or missing answers");

@@ -5,6 +5,9 @@ The project has no numbered releases yet. Each entry is one slice, newest first.
 ## Unreleased
 
 ### Added
+- Phase 3: a reranker that runs on this computer, with `--show-ranking` and `--no-rerank`
+- A limit of 3,000 tokens for the sources. Important text over it is shortened to whole sentences
+- A summary for long chats, and `evaluate ranking`
 - Phase 2: `ask` without a question starts a chat, and follow-up questions are understood
 - A planner that adds searches in insurance language, and searches only where the answer can be
 - `evaluate routing`, with 34 questions

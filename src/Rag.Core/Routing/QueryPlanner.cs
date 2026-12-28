@@ -25,10 +25,12 @@ public sealed class QueryPlanner(IChatClient model, FolderRules rules)
         if (allowed.Count == 0)
             return everything;
 
+        // A follow-up nearly always refers to the last question. Shown together, the model often picked an older one.
         var prompt = _template.Fill(new Dictionary<string, string>
         {
             ["sources"] = string.Join('\n', allowed.Select(Describe)),
-            ["history"] = history.Count == 0 ? "(none)" : string.Join('\n', history.Select(Describe)),
+            ["older"] = Join(history.SkipLast(2)),
+            ["previous"] = Join(history.TakeLast(2)),
             ["question"] = request.Question,
         });
         try
@@ -45,9 +47,12 @@ public sealed class QueryPlanner(IChatClient model, FolderRules rules)
         }
     }
 
+    private static string Join(IEnumerable<ChatMessage> messages) =>
+        string.Join('\n', messages.Select(Describe)) is { Length: > 0 } text ? text : "(none)";
+
     private static string Describe(DocumentSource source) =>
         $"- {source.Name}: {source.Description}" + (source.Products.Count > 0 ? $" Products: {string.Join(", ", source.Products)}." : "");
 
     private static string Describe(ChatMessage message) =>
-        $"{(message.Role == ChatRole.User ? "User" : "Assistant")}: {(message.Text.Length > MessageLength ? message.Text[..MessageLength] : message.Text).ReplaceLineEndings(" ")}";
+        $"{(message.Role == ChatRole.User ? "User" : message.Role == ChatRole.Assistant ? "Assistant" : "Earlier")}: {(message.Text.Length > MessageLength ? message.Text[..MessageLength] : message.Text).ReplaceLineEndings(" ")}";
 }
