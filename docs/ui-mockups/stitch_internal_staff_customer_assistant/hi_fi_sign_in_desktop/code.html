@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — Customer Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'rail-navy': '#1F3643',
+        'sage-bubble': '#6F8F54',
+        'accent-terracotta': '#E27A3F',
+        'light-primary': '#07212D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F3643',
+        'light-on-primary-container': '#879FAF',
+        'light-secondary': '#496730',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CAEEA9',
+        'light-on-secondary-container': '#4F6D36',
+        'light-tertiary': '#391300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5A2300',
+        'light-on-tertiary-container': '#E98044',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-warning': '#8F4E00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC1',
+        'light-on-warning-container': '#2E1500',
+        'light-success': '#2B6B28',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#AEF4A0',
+        'light-on-success-container': '#002202',
+        'light-background': '#FEF9F0',
+        'light-on-background': '#1D1C16',
+        'light-surface': '#FEF9F0',
+        'light-surface-dim': '#DED9D1',
+        'light-surface-bright': '#FEF9F0',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F3EA',
+        'light-surface-container': '#F2EDE5',
+        'light-surface-container-high': '#EDE8DF',
+        'light-surface-container-highest': '#E7E2D9',
+        'light-on-surface': '#1D1C16',
+        'light-surface-variant': '#DFE3E7',
+        'light-on-surface-variant': '#42474B',
+        'light-outline': '#73787C',
+        'light-outline-variant': '#C3C7CB',
+        'light-inverse-surface': '#32302B',
+        'light-inverse-on-surface': '#F5F0E7',
+        'light-inverse-primary': '#B2CADA',
+        'dark-primary': '#B2CADA',
+        'dark-on-primary': '#1C3340',
+        'dark-primary-container': '#1F3643',
+        'dark-on-primary-container': '#879FAF',
+        'dark-secondary': '#AED18F',
+        'dark-on-secondary': '#1C3706',
+        'dark-secondary-container': '#34511D',
+        'dark-on-secondary-container': '#A1C382',
+        'dark-tertiary': '#FFB691',
+        'dark-on-tertiary': '#552100',
+        'dark-tertiary-container': '#5A2300',
+        'dark-on-tertiary-container': '#E98044',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-warning': '#FFB779',
+        'dark-on-warning': '#4C2700',
+        'dark-warning-container': '#6C3A00',
+        'dark-on-warning-container': '#FFDCC1',
+        'dark-success': '#92D787',
+        'dark-on-success': '#003A05',
+        'dark-success-container': '#0F5212',
+        'dark-on-success-container': '#AEF4A0',
+        'dark-background': '#15130F',
+        'dark-on-background': '#E7E2D9',
+        'dark-surface': '#15130F',
+        'dark-surface-dim': '#15130F',
+        'dark-surface-bright': '#3B3933',
+        'dark-surface-container-lowest': '#0F0E0A',
+        'dark-surface-container-low': '#1D1C16',
+        'dark-surface-container': '#21201A',
+        'dark-surface-container-high': '#2C2A24',
+        'dark-surface-container-highest': '#36352F',
+        'dark-on-surface': '#E7E2D9',
+        'dark-surface-variant': '#42474B',
+        'dark-on-surface-variant': '#C3C7CB',
+        'dark-outline': '#8C9195',
+        'dark-outline-variant': '#42474B',
+        'dark-inverse-surface': '#E7E2D9',
+        'dark-inverse-on-surface': '#32302B',
+        'dark-inverse-primary': '#4B6170',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Slate Navy Brand Anchor -->
+    <aside class="lg:w-80 bg-rail-navy text-light-on-primary p-xl flex flex-col justify-between gap-xl shrink-0">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-sm">
+          <div class="w-10 h-10 rounded-full bg-light-on-primary/10 flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md text-light-on-primary" aria-hidden="true">support_agent</span>
+          </div>
+          <span class="font-headline text-title-md text-light-on-primary whitespace-nowrap" data-design-text-token="title-md">Customer Assistant</span>
+        </div>
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full bg-light-on-primary/10 hover:bg-light-on-primary/20 flex items-center justify-center text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-md">
+        <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance" data-design-text-token="display-lg">
+          Quick answers for support &amp; account teams.
+        </h1>
+        <p class="font-body text-body-md text-light-on-primary-container text-pretty" data-design-text-token="body-md">
+          Look up customer accounts, check local time and weather across five Indian cities, and keep your workspace preferences synced.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-xs pt-md border-t border-light-on-primary/15">
+        <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">SUPPORTED CITIES</span>
+        <p class="font-body text-body-sm text-light-on-primary/90 text-balance" data-design-text-token="body-sm">
+          Pune · Mumbai · Bangalore · Hyderabad · New Delhi
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Sign-In Area -->
+    <main class="flex-1 flex items-center justify-center p-lg lg:p-2xl">
+      <section aria-labelledby="signin-title" class="w-full max-w-md rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant p-xl shadow-sm flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h2 id="signin-title" class="font-headline text-headline-lg text-light-primary dark:text-dark-primary" data-design-text-token="headline-lg">
+            Sign in to workspace
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Enter your staff ID to continue. Unknown IDs create a new profile automatically.
+          </p>
+        </div>
+
+        <!-- Optional Unreachable Server Alert (toggleable demo) -->
+        <div id="server-alert" hidden role="alert" class="rounded-md bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container p-md flex items-start gap-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">wifi_off</span>
+          <div class="flex-1 flex flex-col gap-xs">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Cannot reach the server</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Check your connection and try signing in again.</span>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;server-alert&#39;).hidden = true" class="text-label-sm underline">Dismiss</button>
+        </div>
+
+        <form id="signin-form" class="flex flex-col gap-md" novalidate>
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Staff User ID</span>
+            <input id="staff-id-input" type="text" value="ananya.rao" placeholder="e.g. ananya.rao or emp_1042" aria-describedby="staff-id-hint" class="w-full rounded border border-light-outline bg-light-surface-container-lowest text-light-on-surface dark:border-dark-outline dark:bg-dark-surface-container-high dark:text-dark-on-surface px-md py-sm text-body-md placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            <span id="staff-id-hint" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              No password required for this preview.
+            </span>
+            <span id="staff-id-error" hidden role="alert" class="font-body text-body-sm text-light-error dark:text-dark-error inline-flex items-center gap-xs" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">error</span>
+              <span>Please enter a Staff User ID.</span>
+            </span>
+          </label>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-sm rounded px-md py-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-opacity duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue to chat</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <div class="flex items-center gap-md">
+          <div class="h-px flex-1 bg-light-outline-variant dark:bg-dark-outline-variant"></div>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">OR</span>
+          <div class="h-px flex-1 bg-light-outline-variant dark:bg-dark-outline-variant"></div>
+        </div>
+
+        <!-- Reserved Company SSO Slot -->
+        <button type="button" disabled aria-disabled="true" class="w-full inline-flex items-center justify-center gap-sm rounded px-md py-sm border border-dashed border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant opacity-80 cursor-not-allowed">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">corporate_fare</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Company SSO (coming soon)</span>
+        </button>
+
+        <div class="flex items-center justify-between pt-sm border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+          <button type="button" onclick="document.getElementById(&#39;server-alert&#39;).hidden = !document.getElementById(&#39;server-alert&#39;).hidden" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant underline hover:text-light-primary dark:hover:text-dark-primary">
+            Preview server-offline state
+          </button>
+          <span id="signin-status" class="font-label text-label-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="label-sm"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      document.documentElement.classList.toggle('dark');
+    });
+    document.getElementById('signin-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('staff-id-input');
+      var err = document.getElementById('staff-id-error');
+      var status = document.getElementById('signin-status');
+      if (!input.value.trim()) {
+        err.hidden = false;
+        input.setAttribute('aria-invalid', 'true');
+        status.textContent = '';
+      } else {
+        err.hidden = true;
+        input.removeAttribute('aria-invalid');
+        status.textContent = 'Signed in as ' + input.value.trim();
+      }
+    });
+  </script>
+
+
+</body></html>

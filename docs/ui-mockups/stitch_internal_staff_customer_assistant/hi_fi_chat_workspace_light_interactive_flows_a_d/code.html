@@ -1,0 +1,493 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Workspace — Customer Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'rail-navy': '#1F3643',
+        'sage-bubble': '#6F8F54',
+        'accent-terracotta': '#E27A3F',
+        'light-primary': '#07212D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F3643',
+        'light-on-primary-container': '#879FAF',
+        'light-secondary': '#496730',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CAEEA9',
+        'light-on-secondary-container': '#4F6D36',
+        'light-tertiary': '#391300',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5A2300',
+        'light-on-tertiary-container': '#E98044',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-warning': '#8F4E00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC1',
+        'light-on-warning-container': '#2E1500',
+        'light-success': '#2B6B28',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#AEF4A0',
+        'light-on-success-container': '#002202',
+        'light-background': '#FEF9F0',
+        'light-on-background': '#1D1C16',
+        'light-surface': '#FEF9F0',
+        'light-surface-dim': '#DED9D1',
+        'light-surface-bright': '#FEF9F0',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F3EA',
+        'light-surface-container': '#F2EDE5',
+        'light-surface-container-high': '#EDE8DF',
+        'light-surface-container-highest': '#E7E2D9',
+        'light-on-surface': '#1D1C16',
+        'light-surface-variant': '#DFE3E7',
+        'light-on-surface-variant': '#42474B',
+        'light-outline': '#73787C',
+        'light-outline-variant': '#C3C7CB',
+        'light-inverse-surface': '#32302B',
+        'light-inverse-on-surface': '#F5F0E7',
+        'light-inverse-primary': '#B2CADA',
+        'dark-primary': '#B2CADA',
+        'dark-on-primary': '#1C3340',
+        'dark-primary-container': '#1F3643',
+        'dark-on-primary-container': '#879FAF',
+        'dark-secondary': '#AED18F',
+        'dark-on-secondary': '#1C3706',
+        'dark-secondary-container': '#34511D',
+        'dark-on-secondary-container': '#A1C382',
+        'dark-tertiary': '#FFB691',
+        'dark-on-tertiary': '#552100',
+        'dark-tertiary-container': '#5A2300',
+        'dark-on-tertiary-container': '#E98044',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-warning': '#FFB779',
+        'dark-on-warning': '#4C2700',
+        'dark-warning-container': '#6C3A00',
+        'dark-on-warning-container': '#FFDCC1',
+        'dark-success': '#92D787',
+        'dark-on-success': '#003A05',
+        'dark-success-container': '#0F5212',
+        'dark-on-success-container': '#AEF4A0',
+        'dark-background': '#15130F',
+        'dark-on-background': '#E7E2D9',
+        'dark-surface': '#15130F',
+        'dark-surface-dim': '#15130F',
+        'dark-surface-bright': '#3B3933',
+        'dark-surface-container-lowest': '#0F0E0A',
+        'dark-surface-container-low': '#1D1C16',
+        'dark-surface-container': '#21201A',
+        'dark-surface-container-high': '#2C2A24',
+        'dark-surface-container-highest': '#36352F',
+        'dark-on-surface': '#E7E2D9',
+        'dark-surface-variant': '#42474B',
+        'dark-on-surface-variant': '#C3C7CB',
+        'dark-outline': '#8C9195',
+        'dark-outline-variant': '#42474B',
+        'dark-inverse-surface': '#E7E2D9',
+        'dark-inverse-on-surface': '#32302B',
+        'dark-inverse-primary': '#4B6170',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Far-Left Deep Slate Navy Rail (Inspired by reference screenshot) -->
+    <nav aria-label="Workspace navigation" class="hidden md:flex w-16 shrink-0 bg-rail-navy flex-col items-center justify-between py-lg">
+      <div class="flex flex-col items-center gap-lg">
+        <div class="w-10 h-10 rounded-full bg-light-on-primary/15 flex items-center justify-center text-light-on-primary" title="Customer Assistant">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">support_agent</span>
+        </div>
+        <div class="w-10 h-10 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center font-label text-label-lg" title="ananya.rao">
+          AR
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center gap-md">
+        <button type="button" aria-label="Chats" aria-current="page" class="w-10 h-10 rounded-md bg-light-on-primary/15 text-light-on-primary flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble</span>
+        </button>
+        <button type="button" onclick="togglePrefs(true)" aria-label="Open preferences" class="w-10 h-10 rounded-md text-light-on-primary-container hover:text-light-on-primary hover:bg-light-on-primary/10 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center gap-sm">
+        <button id="theme-toggle" type="button" aria-label="Toggle light or dark theme" class="w-10 h-10 rounded-full bg-light-on-primary/10 hover:bg-light-on-primary/20 text-light-on-primary flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Past Chats Sidebar (Pure White in Light Mode) -->
+    <aside aria-label="Past chats" class="hidden lg:flex w-72 shrink-0 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-r border-light-outline-variant/60 dark:border-dark-outline-variant flex-col p-lg gap-lg">
+      <div class="flex items-center justify-between gap-sm">
+        <h2 class="font-headline text-headline-lg text-light-primary dark:text-dark-primary" data-design-text-token="headline-lg">Chats</h2>
+        <!-- COMPONENT: button-icon-accent -->
+        <button data-component-id="button-icon-accent" data-component-type="button" data-component-variant="icon" type="button" onclick="startNewChat()" aria-label="New chat" title="New chat" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent-terracotta text-light-on-primary shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-sm" id="chat-list">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-xs" data-design-text-token="label-sm">RECENT</span>
+
+        <button type="button" onclick="loadChat(&#39;sharma&#39;)" data-chat-id="sharma" class="chat-item text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant/70 dark:border-dark-outline-variant shadow-sm p-md flex flex-col gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-title text-label-lg text-light-primary dark:text-dark-primary truncate" data-design-text-token="label-lg">Find Sharma &amp; Mumbai check</span>
+            <span class="w-2 h-2 rounded-full bg-accent-terracotta shrink-0" aria-hidden="true"></span>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">2m ago</span>
+        </button>
+
+        <button type="button" onclick="loadChat(&#39;pune&#39;)" data-chat-id="pune" class="chat-item text-left rounded-md bg-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container p-md flex flex-col gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface line-clamp-2" data-design-text-token="label-lg">Fahrenheit preference &amp; Pune weather</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Yesterday · 4:15 PM</span>
+        </button>
+
+        <button type="button" onclick="loadChat(&#39;vikram&#39;)" data-chat-id="vikram" class="chat-item text-left rounded-md bg-transparent hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container p-md flex flex-col gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface line-clamp-2" data-design-text-token="label-lg">Enterprise renewal follow-up for Vikramaditya Enterprises in Hyderabad</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Dec 22</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Conversation Column (Warm Alabaster Surface) -->
+    <div class="flex-1 flex flex-col min-w-0 bg-light-surface dark:bg-dark-surface">
+      <!-- Top Header -->
+      <header class="px-lg py-md border-b border-light-outline-variant/60 dark:border-dark-outline-variant bg-light-surface-container-lowest/80 dark:bg-dark-surface-container-low flex items-center justify-between gap-md">
+        <div class="min-w-0 flex flex-col">
+          <h1 id="active-chat-title" class="font-headline text-headline-md text-light-primary dark:text-dark-primary truncate" data-design-text-token="headline-md">
+            Find Sharma &amp; Mumbai check
+          </h1>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+            Customer Assistant · Flow A–D Interactive Preview
+          </span>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <span class="hidden sm:inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span>
+            <span>ananya.rao</span>
+          </span>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="togglePrefs(true)" class="inline-flex items-center gap-sm rounded h-10 px-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant dark:bg-dark-surface-container-high dark:text-dark-on-surface dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Preferences</span>
+          </button>
+          <a href="#" class="inline-flex items-center gap-xs rounded px-sm py-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary font-label text-label-lg" data-design-text-token="label-lg">
+            Switch user
+          </a>
+        </div>
+      </header>
+
+      <!-- Conversation Thread -->
+      <main id="thread" aria-live="polite" class="flex-1 px-lg py-lg max-w-3xl w-full mx-auto flex flex-col gap-md">
+        <!-- Flow A: Outbound Staff Message (Sage Olive) -->
+        <div class="flex justify-end">
+          <div class="max-w-lg rounded-lg rounded-br-sm bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary px-md py-sm shadow-sm flex flex-col gap-xs">
+            <p class="font-body text-body-md" data-design-text-token="body-md">Find Sharma</p>
+            <span class="font-label text-label-sm opacity-85 self-end tabular-nums" data-design-text-token="label-sm">10:14 AM</span>
+          </div>
+        </div>
+
+        <!-- Flow A: Assistant Reply + Tool Activity + Disambiguation -->
+        <div class="flex flex-col gap-sm max-w-2xl">
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="self-start inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+            <span class="text-label-sm" data-design-text-token="label-sm">Looked up customers</span>
+          </span>
+
+          <div class="rounded-lg rounded-tl-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant p-md shadow-sm flex flex-col gap-md">
+            <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">
+              I found two customers matching <strong>Sharma</strong>. Which one would you like to view?
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+              <!-- COMPONENT: card-interactive-2 -->
+              <div role="button" tabindex="0" onclick="selectCustomer(&#39;priya&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-md hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer transition-colors duration-state-change">
+                <header>
+                  <h3 class="font-title text-title-md text-light-primary dark:text-dark-primary" data-design-text-token="title-md">Priya Sharma</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Acme Logistics · Mumbai</p>
+                </header>
+                <div class="mt-xs">
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Gold Tier · Customer since Mar 2022</p>
+                </div>
+              </div>
+
+              <div role="button" tabindex="0" onclick="selectCustomer(&#39;rohan&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-md hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer transition-colors duration-state-change">
+                <header>
+                  <h3 class="font-title text-title-md text-light-primary dark:text-dark-primary" data-design-text-token="title-md">Rohan Sharma</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Peak Retail · Pune</p>
+                </header>
+                <div class="mt-xs">
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Standard Tier · Customer since Aug 2023</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flow A: Selected Customer Details Card -->
+        <div id="customer-detail-turn" class="flex flex-col gap-md">
+          <div class="flex justify-end">
+            <div class="max-w-lg rounded-lg rounded-br-sm bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary px-md py-sm shadow-sm flex flex-col gap-xs">
+              <p class="font-body text-body-md" data-design-text-token="body-md">Priya Sharma</p>
+              <span class="font-label text-label-sm opacity-85 self-end tabular-nums" data-design-text-token="label-sm">10:15 AM</span>
+            </div>
+          </div>
+
+          <div class="max-w-2xl">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant dark:bg-dark-surface-container dark:border-dark-outline-variant p-lg shadow-sm flex flex-col gap-md">
+              <header class="flex items-start justify-between gap-md pb-sm border-b border-light-outline-variant/60 dark:border-dark-outline-variant">
+                <div>
+                  <h3 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">Priya Sharma</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Acme Logistics · Mumbai</p>
+                </div>
+                <span class="px-sm py-xs rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Gold Tier</span>
+              </header>
+              <dl class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+                <div>
+                  <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">EMAIL</dt>
+                  <dd class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface break-all" data-design-text-token="body-md">priya.sharma@acmelogistics.example</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">PHONE</dt>
+                  <dd class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-md">+91 98201 00412</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">CUSTOMER SINCE</dt>
+                  <dd class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-md">Mar 2022</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </main>
+
+      <!-- Floating White Composer (Matching Reference Screenshot) -->
+      <footer class="px-lg pb-lg pt-sm max-w-3xl w-full mx-auto flex flex-col gap-sm">
+        <div class="flex flex-wrap items-center gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mr-xs" data-design-text-token="label-sm">Try:</span>
+          <button type="button" onclick="sendPreset(&#39;Remember I prefer Fahrenheit&#39;)" class="px-sm py-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-body-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary">
+            Remember I prefer Fahrenheit
+          </button>
+          <button type="button" onclick="sendPreset(&#39;Weather in Pune?&#39;)" class="px-sm py-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-body-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary">
+            Weather in Pune?
+          </button>
+          <button type="button" onclick="sendPreset(&#39;Weather in Chennai?&#39;)" class="px-sm py-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-body-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary">
+            Weather in Chennai?
+          </button>
+        </div>
+
+        <form id="composer-form" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/80 dark:border-dark-outline-variant shadow-sm p-sm flex items-end gap-sm">
+          <label for="chat-input" class="sr-only">Message Customer Assistant</label>
+          <textarea id="chat-input" rows="1" placeholder="Your message..." class="flex-1 resize-none border-0 bg-transparent px-sm py-xs text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0"></textarea>
+          <button id="send-btn" type="submit" disabled aria-label="Send message" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Slide-over Preferences Drawer -->
+  <div id="prefs-backdrop" hidden class="fixed inset-0 bg-light-primary/30 dark:bg-dark-surface-container-lowest/70 z-40 flex justify-end">
+    <aside role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="w-full max-w-md bg-light-surface-container-lowest dark:bg-dark-surface-container min-h-[1024px] border-l border-light-outline-variant dark:border-dark-outline-variant p-lg flex flex-col justify-between gap-lg shadow-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex items-center justify-between border-b border-light-outline-variant/60 dark:border-dark-outline-variant pb-md">
+        <div>
+          <h2 id="drawer-title" class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">Preferences</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Synced with chat commands</p>
+        </div>
+        <button type="button" onclick="togglePrefs(false)" aria-label="Close preferences" class="w-9 h-9 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex-1 flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Display name</span>
+          <input type="text" value="Ananya Rao" class="rounded border border-light-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-high dark:border-dark-outline px-md py-sm text-body-md">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Home city</span>
+          <select class="rounded border border-light-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-high dark:border-dark-outline px-md py-sm text-body-md">
+            <option>Pune</option><option selected>Mumbai</option><option>Bangalore</option><option>Hyderabad</option><option>New Delhi</option>
+          </select>
+        </label>
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Temperature unit</span>
+          <div class="grid grid-cols-2 gap-sm">
+            <button type="button" id="unit-c" onclick="setUnit(&#39;C&#39;)" class="rounded border border-light-outline-variant px-md py-sm text-label-lg">Celsius (°C)</button>
+            <button type="button" id="unit-f" onclick="setUnit(&#39;F&#39;)" class="rounded border border-light-secondary bg-light-secondary-container text-light-on-secondary-container px-md py-sm text-label-lg">Fahrenheit (°F)</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-sm pt-md border-t border-light-outline-variant/60 dark:border-dark-outline-variant">
+        <button type="button" onclick="togglePrefs(false)" class="rounded px-md py-sm border border-light-outline-variant text-label-lg">Close</button>
+        <button type="button" onclick="togglePrefs(false)" class="rounded px-md py-sm bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-label-lg">Save preferences</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    var prefUnit = 'F';
+    var inputEl = document.getElementById('chat-input');
+    var sendBtn = document.getElementById('send-btn');
+    var thread = document.getElementById('thread');
+
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    inputEl.addEventListener('input', function () {
+      sendBtn.disabled = !inputEl.value.trim();
+    });
+
+    function togglePrefs(open) {
+      document.getElementById('prefs-backdrop').hidden = !open;
+    }
+
+    function setUnit(u) {
+      prefUnit = u;
+    }
+
+    function appendUserBubble(text) {
+      var wrap = document.createElement('div');
+      wrap.className = 'flex justify-end';
+      wrap.innerHTML = '<div class="max-w-lg rounded-lg rounded-br-sm bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary px-md py-sm shadow-sm flex flex-col gap-xs"><p class="font-body text-body-md">' + text + '</p><span class="font-label text-label-sm opacity-85 self-end tabular-nums">Just now</span></div>';
+      thread.appendChild(wrap);
+    }
+
+    function appendAssistantReply(badgeText, bodyHtml) {
+      var wrap = document.createElement('div');
+      wrap.className = 'flex flex-col gap-sm max-w-2xl';
+      wrap.innerHTML = '<span role="status" class="self-start inline-flex items-center gap-xs px-sm py-xs rounded-full bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container"><span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span><span class="text-label-sm">' + badgeText + '</span></span><div class="rounded-lg rounded-tl-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant p-md shadow-sm">' + bodyHtml + '</div>';
+      thread.appendChild(wrap);
+    }
+
+    function sendPreset(text) {
+      appendUserBubble(text);
+      if (text.indexOf('Fahrenheit') !== -1) {
+        prefUnit = 'F';
+        appendAssistantReply('Saved preference', '<p class="font-body text-body-md">Got it — I saved <strong>Fahrenheit (°F)</strong> as your preferred temperature unit.</p>');
+      } else if (text.indexOf('Pune') !== -1) {
+        var temp = prefUnit === 'F' ? '82°F' : '28°C';
+        appendAssistantReply('Checked weather', '<p class="font-body text-body-md"><strong>Pune</strong> · ' + temp + ', Clear sky · Local time 10:16 AM IST</p>');
+      } else if (text.indexOf('Chennai') !== -1) {
+        appendAssistantReply('Checked supported cities', '<p class="font-body text-body-md">I can only check time and weather for these five cities: <strong>Pune, Mumbai, Bangalore, Hyderabad, and New Delhi</strong>.</p>');
+      } else {
+        appendAssistantReply('Replied', '<p class="font-body text-body-md">I checked that for you. Let me know if you need customer details or weather for one of the five supported cities.</p>');
+      }
+    }
+
+    document.getElementById('composer-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var val = inputEl.value.trim();
+      if (!val) return;
+      inputEl.value = '';
+      sendBtn.disabled = true;
+      sendPreset(val);
+    });
+
+    function startNewChat() {
+      document.getElementById('active-chat-title').textContent = 'New chat';
+      thread.innerHTML = '<div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant p-lg text-center flex flex-col items-center gap-sm"><span class="material-symbols-outlined text-headline-lg text-light-primary dark:text-dark-primary" aria-hidden="true">waving_hand</span><h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary">How can I help today?</h2><p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md">Ask to look up a customer, check weather and local time in 5 Indian cities, or save a preference.</p></div>';
+    }
+
+    function selectCustomer(who) {
+      if (who === 'rohan') {
+        appendUserBubble('Rohan Sharma');
+        appendAssistantReply('Loaded customer details', '<p class="font-body text-body-md"><strong>Rohan Sharma</strong> · Peak Retail · Pune · Standard Tier · rohan.sharma@peakretail.example · +91 98204 11890</p>');
+      }
+    }
+
+    function loadChat(id) {
+      if (id === 'pune') {
+        document.getElementById('active-chat-title').textContent = 'Fahrenheit preference & Pune weather';
+        thread.innerHTML = '';
+        sendPreset('Remember I prefer Fahrenheit');
+        sendPreset('Weather in Pune?');
+      } else if (id === 'vikram') {
+        document.getElementById('active-chat-title').textContent = 'Enterprise renewal follow-up for Vikramaditya Enterprises in Hyderabad';
+        thread.innerHTML = '';
+        appendUserBubble('Check Hyderabad weather before calling Vikramaditya Enterprises');
+        appendAssistantReply('Checked weather', '<p class="font-body text-body-md"><strong>Hyderabad</strong> · 84°F, Sunny · Local time 10:18 AM IST</p>');
+      }
+    }
+  </script>
+
+
+</body></html>
