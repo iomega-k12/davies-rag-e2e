@@ -21,6 +21,8 @@ public sealed class ChunkStore(QdrantClient qdrant)
             });
         }
 
+        await KeywordIndex.CreateAsync(qdrant, collection);
+
         var points = chunks.Zip(vectors, (chunk, vector) => new PointStruct
         {
             Id = PointId(chunk),

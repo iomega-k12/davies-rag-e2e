@@ -5,32 +5,43 @@ using Rag.Core.Search;
 
 namespace Rag.Cli.Commands;
 
-/// <summary>Shows the chunks closest to a question.</summary>
+/// <summary>Shows the chunks that best match a question.</summary>
 internal static class SearchCommand
 {
     // The only folder so far. Slice 3 chooses the collections from the user's access.
     private const string Folder = "us-policies";
     private const int WordsShown = 60;
 
-    public static async Task<int> RunAsync(Settings settings, FolderRules rules, QdrantClient qdrant, string question)
+    public static async Task<int> RunAsync(Settings settings, FolderRules rules, QdrantClient qdrant, SearchOptions options)
     {
         await qdrant.HealthAsync();
         var search = new SearchService(qdrant, new Embedder(settings));
-        var results = await search.SearchAsync(rules.Get(Folder).Collection, question);
+        var collection = rules.Get(Folder).Collection;
 
-        if (results.Count == 0)
+        Console.WriteLine($"Question: {options.Question}");
+        foreach (var mode in options.Modes)
         {
-            Console.WriteLine($"No relevant results for: {question}");
-            return 0;
-        }
-
-        Console.WriteLine($"Closest chunks to: {question}");
-        foreach (var result in results)
-        {
-            Console.WriteLine($"\n  score {result.Score:0.000} | {result.Title} | page {result.Page} | {result.Section}");
-            Console.WriteLine($"  {Shorten(result.Text)}");
+            var results = await search.SearchAsync(collection, options.Question, mode);
+            // Several lists are easier to compare without the text.
+            Show(mode, results, withText: options.Modes.Count == 1);
         }
         return 0;
+    }
+
+    private static void Show(SearchMode mode, IReadOnlyList<SearchResult> results, bool withText)
+    {
+        Console.WriteLine($"\n===== {mode} =====");
+        if (results.Count == 0)
+            Console.WriteLine("  No relevant results");
+
+        // Hybrid scores are small and close together, so they need another digit.
+        var format = mode == SearchMode.Hybrid ? "0.0000" : "0.000";
+        foreach (var result in results)
+        {
+            Console.WriteLine($"  score {result.Score.ToString(format)} | {result.Title} | page {result.Page} | {result.Section}");
+            if (withText)
+                Console.WriteLine($"  {Shorten(result.Text)}\n");
+        }
     }
 
     /// <summary>The headings are already shown above the text, so only the body is printed.</summary>

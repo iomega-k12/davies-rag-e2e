@@ -10,7 +10,9 @@ const string Help = """
       generate            Write the sample policy and its PDF. Finished text is reused.
       generate --reset    Write all the text again. This calls the LLM for every section.
       ingest              Read the PDFs, split them into chunks and store them in Qdrant.
-      search "question"   Show the chunks closest to a question.
+      search "question"   Show the chunks that best match a question, by meaning and by words.
+      search --mode semantic|keyword|hybrid|all "question"
+                          Choose how to search. "all" shows the three lists together.
     """;
 
 try
@@ -20,8 +22,8 @@ try
         ["generate"] => await GenerateCommand.RunAsync(ProjectPaths.Find(), reset: false),
         ["generate", "--reset"] => await GenerateCommand.RunAsync(ProjectPaths.Find(), reset: true),
         ["ingest"] => await WithQdrantAsync(IngestCommand.RunAsync),
-        ["search", .. { Length: > 0 } words] => await WithQdrantAsync(
-            (_, settings, rules, qdrant) => SearchCommand.RunAsync(settings, rules, qdrant, string.Join(' ', words))),
+        ["search", .. var words] when SearchOptions.Parse(words) is { } options => await WithQdrantAsync(
+            (_, settings, rules, qdrant) => SearchCommand.RunAsync(settings, rules, qdrant, options)),
         _ => ShowHelp(),
     };
 }

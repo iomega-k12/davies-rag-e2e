@@ -28,7 +28,7 @@ flowchart LR
 | `generate` | Writes missing sections with the LLM, then the PDF and its JSON file |
 | `generate --reset` | Writes every section again |
 | `ingest` | Reads the PDF, splits it, creates embeddings and stores them |
-| `search "question"` | Shows up to 5 of the closest chunks |
+| `search --mode semantic "question"` | Shows up to 5 of the closest chunks. Slice 2 added `--mode`, so this now selects the search built here |
 
 `ingest` never looks at the section texts. Real documents arrive as PDFs, without their source.
 
@@ -116,7 +116,7 @@ Do the setup in [slice 0](slice-0-foundation.md#steps-to-run) first. `generate` 
 4. Ask something:
 
    ```powershell
-   dotnet run --project src\Rag.Cli -- search "What is the limit for stolen jewelry?"
+   dotnet run --project src\Rag.Cli -- search --mode semantic "What is the limit for stolen jewelry?"
    ```
 
 5. Compare the two ways to split:
@@ -147,8 +147,9 @@ Done: 1 stored, 0 skipped
 ```
 
 ```text
-Closest chunks to: What is the limit for stolen jewelry?
+Question: What is the limit for stolen jewelry?
 
+===== Semantic =====
   score 0.609 | Northwind Mutual Home Insurance Policy | page 6 | 3.4 Special limits for valuables
   ...
   score 0.533 | Northwind Mutual Home Insurance Policy | page 9 | 4.4 Theft and vandalism
@@ -163,7 +164,7 @@ There are 35 chunks for 32 sections: one for the cover, and section 5.1 is long 
 |---|---|
 | No LLM calls the second time | Run `generate`. It reports 0 calls |
 | No duplicates | Run `ingest` twice. The dashboard still shows 35 points |
-| The right section is found | Ask the questions below, then open the PDF at the page shown |
+| The right section is found | Ask the questions below with `--mode semantic`, then open the PDF at the page shown |
 | Chunks start at headings | Look at `text` in the `us_policies` collection in the [dashboard](http://localhost:6333/dashboard) |
 | Tests pass | `dotnet test` ends with exit code 0 |
 

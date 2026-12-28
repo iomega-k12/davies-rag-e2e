@@ -28,7 +28,7 @@ Every slice improves one or more of these steps. The shape stays the same.
 |---|---|---|
 | [0: Foundation](slice-0-foundation.md) | Repository, Qdrant and a mini demo of the whole workflow | Built |
 | [1: First end-to-end path](slice-1-first-path.md) | The proper version for one US policy | Built |
-| [2: Keyword and hybrid search](slice-2-hybrid-search.md) | Search by exact words, and both methods together | Outline |
+| [2: Keyword and hybrid search](slice-2-hybrid-search.md) | Search by exact words, and both methods together | Built |
 | [3: Categories and access control](slice-3-access-control.md) | EU and financial documents, who can see what, and filtering by product | Outline |
 | [4: Tables](slice-4-tables.md) | Finding figures inside tables | Outline |
 | [5: Scanned PDF](slice-5-scanned-pdf.md) | Reading text from images | Outline |
@@ -53,7 +53,9 @@ An outline becomes a full specification just before its slice is built.
 | Cosine similarity | A score for how close two vectors are. Higher means closer in meaning |
 | Semantic search | Finding text by meaning |
 | BM25 | A standard way to rank text by matching words. Rare words count more |
-| Hybrid search | Combining semantic and BM25 results |
+| Keyword search | Finding text that shares words with the question. Ranked here with BM25 |
+| Hybrid search | Combining semantic and keyword results |
+| Reciprocal Rank Fusion (RRF) | Merging result lists by position instead of score |
 | OCR | Reading text from an image |
 
 ## More detail

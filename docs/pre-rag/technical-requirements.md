@@ -69,11 +69,11 @@ Each chunk stores:
 | ID | Requirement |
 |---|---|
 | TR-40 | Semantic search |
-| TR-41 | Keyword search with BM25, using Qdrant's full-text index (Qdrant 1.20 or later) |
-| TR-42 | Hybrid search that merges both result lists with Reciprocal Rank Fusion |
+| TR-41 | Keyword search with BM25, using Qdrant's full-text index (Qdrant 1.20 or later). English word forms match, and common words are ignored |
+| TR-42 | Hybrid search that merges the top 20 of both lists with Reciprocal Rank Fusion (`k` = 60). It is the default |
 | TR-43 | The search library always applies `is_active = true` (from slice 1) and the access rules (from slice 3). Callers can't switch them off |
 | TR-44 | An optional product filter. It can only narrow the results, never widen them (slice 3) |
-| TR-45 | Semantic matches that score below 0.25 are left out. The value is checked in slice 6 |
+| TR-45 | Semantic matches that score below 0.25 are left out, also before a hybrid merge. Keyword search has no minimum score. The value is checked in slice 6 |
 
 ## Pipeline
 
@@ -92,4 +92,5 @@ Each chunk stores:
 | Tabula may misread merged cells, and there is no fallback | Slice 4 |
 | Tesseract may need extra native libraries in a Linux container | Slices 5 and 6 |
 | MigraDoc 6.2.4 gets no more free updates. One vulnerable dependency has already been replaced | Every slice, through NuGet's build warnings |
+| For a code typed on its own, such as `HO-120`, hybrid search can rank the right section below others | Slice 6 |
 | Inactive chunks may still influence BM25 scores until they are purged | Slice 6 |
