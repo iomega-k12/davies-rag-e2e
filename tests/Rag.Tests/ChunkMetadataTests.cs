@@ -26,6 +26,7 @@ public class ChunkMetadataTests
 
         Assert.Equal(expected.Order(), payload.Keys.Order());
         Assert.Equal("us-home", payload["document_id"].StringValue);
+        Assert.Equal(2, payload["version"].IntegerValue);
         Assert.True(payload["is_active"].BoolValue);
         Assert.Equal(["business_user", "executive"], payload["allowed_roles"].ListValue.Values.Select(role => role.StringValue));
     }
@@ -61,5 +62,5 @@ public class ChunkMetadataTests
     }
 
     private static ChunkMetadata Create(DocumentInfo info) => ChunkMetadata.Create(
-        new Chunk(1, 2, "1.1 Fire", "text", "heading"), "us-policies/us-home.pdf", "hash", DateTimeOffset.UnixEpoch, info, Rule);
+        new Chunk(1, 2, "1.1 Fire", "text", "heading"), "us-policies/us-home.pdf", "hash", 2, DateTimeOffset.UnixEpoch, info, Rule);
 }

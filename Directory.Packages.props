@@ -4,6 +4,7 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <ItemGroup>
+    <PackageVersion Include="Cronos" Version="0.13.0" />
     <PackageVersion Include="OpenAI" Version="2.15.0" />
     <!-- 0.1.14 is the version Tabula 1.0.1 was built against. Upgrade them together. -->
     <PackageVersion Include="PdfPig" Version="0.1.14" />
@@ -13,7 +14,7 @@
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
     <PackageVersion Include="Qdrant.Client" Version="1.21.0" />
     <PackageVersion Include="Tabula" Version="1.0.1" />
-    <!-- Contains Tesseract for Windows and macOS. Linux needs it installed separately. -->
+    <!-- Contains Tesseract. On Linux it also needs the system libraries listed in the Dockerfile. -->
     <PackageVersion Include="TesseractOCR" Version="5.5.11" />
   </ItemGroup>
   <ItemGroup Label="Tests">

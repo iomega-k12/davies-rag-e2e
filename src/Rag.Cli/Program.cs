@@ -1,15 +1,18 @@
-using System.ClientModel;
-using Grpc.Core;
 using Qdrant.Client;
+using Rag.Cli;
 using Rag.Cli.Commands;
-using Rag.Core;
 using Rag.Core.Configuration;
 
 const string Help = """
     Commands:
       generate            Write the sample documents and their PDFs. Finished text is reused.
       generate --reset    Write all the text again. This calls the LLM for every section.
-      ingest              Read the PDFs, split them into chunks and store them in Qdrant.
+      ingest              Store new and changed PDFs in Qdrant, and hide deleted ones.
+      ingest --force      Process every PDF again, for example after changing how they are split.
+      schedule            Run ingest now and then on a schedule, until you press Ctrl+C.
+      purge               Count the hidden chunks of old and deleted PDFs.
+      purge --yes         Delete the hidden chunks for good.
+      evaluate            Measure quality, speed and access with the test questions.
       search --user us|eu|exec "question"
                           Show the chunks that best match a question, among those the user may see.
 
@@ -28,34 +31,21 @@ try
     {
         ["generate"] => await GenerateCommand.RunAsync(ProjectPaths.Find(), reset: false),
         ["generate", "--reset"] => await GenerateCommand.RunAsync(ProjectPaths.Find(), reset: true),
-        ["ingest"] => await WithQdrantAsync(IngestCommand.RunAsync),
+        ["ingest"] => await WithQdrantAsync((paths, settings, rules, qdrant) => IngestCommand.RunAsync(paths, settings, rules, qdrant, force: false)),
+        ["ingest", "--force"] => await WithQdrantAsync((paths, settings, rules, qdrant) => IngestCommand.RunAsync(paths, settings, rules, qdrant, force: true)),
+        ["schedule"] => await WithQdrantAsync(ScheduleCommand.RunAsync),
+        ["purge"] => await WithQdrantAsync((_, _, rules, qdrant) => PurgeCommand.RunAsync(rules, qdrant, confirmed: false)),
+        ["purge", "--yes"] => await WithQdrantAsync((_, _, rules, qdrant) => PurgeCommand.RunAsync(rules, qdrant, confirmed: true)),
+        ["evaluate"] => await WithQdrantAsync(EvaluateCommand.RunAsync),
         ["search", .. var words] when SearchOptions.Parse(words) is { } options => await WithQdrantAsync(
             (_, settings, rules, qdrant) => SearchCommand.RunAsync(settings, rules, qdrant, options)),
         _ => ShowHelp(),
     };
 }
-catch (RagException ex)
+catch (Exception ex) when (ErrorMessages.For(ex) is not null)
 {
-    return Fail(ex.Message);
-}
-catch (RpcException ex) when (ex.StatusCode is StatusCode.Unavailable or StatusCode.DeadlineExceeded)
-{
-    return Fail("Can't reach Qdrant. Start it with: docker compose up -d\nIf .env contains QDRANT_HOST or QDRANT_PORT, check those too.");
-}
-catch (ClientResultException ex)
-{
-    // Only the status is shown, because Azure's own message may contain the endpoint.
-    return Fail(ex.Status switch
-    {
-        401 or 403 => "Azure rejected the key. Check AZURE_OPENAI_API_KEY and AZURE_OPENAI_ENDPOINT in .env.",
-        404 => "Azure can't find the deployment. Check the endpoint and both deployment names in .env.",
-        429 => "Azure is receiving too many requests. Wait a minute and try again.",
-        _ => $"Azure returned an error ({ex.Status}).",
-    });
-}
-catch (Exception ex) when (ex is HttpRequestException or AggregateException or TaskCanceledException)
-{
-    return Fail("Can't reach Azure. Check your connection and AZURE_OPENAI_ENDPOINT in .env.");
+    Console.Error.WriteLine($"\nStopped: {ErrorMessages.For(ex)}");
+    return 1;
 }
 
 static async Task<int> WithQdrantAsync(Func<ProjectPaths, Settings, FolderRules, QdrantClient, Task<int>> command)
@@ -71,10 +61,4 @@ int ShowHelp()
 {
     Console.WriteLine(Help);
     return args.Length == 0 ? 0 : 1;
-}
-
-static int Fail(string message)
-{
-    Console.Error.WriteLine($"\nStopped: {message}");
-    return 1;
 }

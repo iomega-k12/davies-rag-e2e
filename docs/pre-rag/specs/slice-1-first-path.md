@@ -142,7 +142,7 @@ Northwind Mutual Home Insurance Policy (HO-100)
 ```
 
 ```text
-Stored  us-policies/us-home.pdf: 21 pages, 35 chunks
+Added     us-policies/us-home.pdf: version 1, 21 pages, 35 chunks
 ```
 
 Later slices added more documents, so you will see more lines than these.
@@ -182,13 +182,13 @@ There are 35 chunks for 32 sections: one for the cover, and section 5.1 is long 
 ## Common questions
 
 **In the comparison, the fixed-size chunk has the higher score. Isn't it better, then?**
-Not necessarily. For the flood question it scores 0.712 against 0.663, because it happens to contain less unrelated text. But read it: it starts partway through a section, ends in the middle of a sentence, and doesn't say which section it came from. The heading chunk is complete and can be cited. One question can't decide which method is better. Slice 6 measures search quality with about 30.
+Not necessarily. For the flood question it scores 0.712 against 0.663, because it happens to contain less unrelated text. But read it: it starts partway through a section, ends in the middle of a sentence, and doesn't say which section it came from. The heading chunk is complete and can be cited. One question can't decide which method is better. Slice 6 measures search quality with 30 questions, but only for the heading chunks.
 
 **Why does the heading chunk mention mold and vacant homes when I asked about flood?**
 The LLM added related facts to that section. Real policies do this too, and it lowers the score a little.
 
 **How was the minimum score of 0.25 chosen?**
-From a few questions: unrelated ones scored below 0.16, and the best match for real ones above 0.56. It is a starting value for this embedding model only, and slice 6 checks it with more questions. It can't detect everything. Before the auto policy was added in slice 4, "Does this policy cover my car if I crash it?" returned home insurance text, with scores around 0.5.
+From a few questions: unrelated ones scored below 0.16, and the best match for real ones above 0.56. It is valid for this embedding model only. Slice 6 checked it with 35 questions and kept it. It can't detect everything. Before the auto policy was added in slice 4, "Does this policy cover my car if I crash it?" returned home insurance text, with scores around 0.5.
 
 **What if a section is very long?**
 Above 400 words it is split between paragraphs, and each part repeats the headings. A single paragraph over the limit is split between sentences.

@@ -13,5 +13,22 @@ services:
     volumes:
       - qdrant_data:/qdrant/storage
 
+  # Starts only when asked, because it calls Azure: docker compose --profile pipeline up -d --build
+  pipeline:
+    profiles: [pipeline]
+    build: .
+    restart: unless-stopped
+    depends_on: [qdrant]
+    env_file: .env
+    # Inside Docker, Qdrant is reached by its service name. These two win over the values in .env.
+    environment:
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: "6334"
+    # Read only: the pipeline can never change or delete a document.
+    volumes:
+      - ./data:/rag/data:ro
+    # Time to finish the PDF that is being processed.
+    stop_grace_period: 1m
+
 volumes:
   qdrant_data:

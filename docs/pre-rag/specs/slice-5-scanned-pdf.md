@@ -1,6 +1,6 @@
 # Slice 5: Scanned PDF
 
-**Status:** built, waiting for review
+**Status:** built
 
 ## Goal
 
@@ -118,7 +118,7 @@ ARTICLE [4,|4.] THE DWELLING [’|] We insure the house, the structures attached
 Step 2 has one new line:
 
 ```text
-Stored  us-policies/us-home-2009.pdf: 6 pages, 9 chunks, read with OCR
+Added     us-policies/us-home-2009.pdf: version 1, 6 pages, 9 chunks, read with OCR
 ```
 
 | Step | Result |
@@ -168,7 +168,7 @@ We measured it. 8 questions were asked about the scan, and we counted how often 
 | Keyword | 7 | 6 | 6 |
 | Semantic | 8 | 3 | 8 |
 
-With the title in the embedding, all the chunks of the scan looked alike, and semantic search got much worse. Keyword search doesn't have this problem, and it needs the title to match "2009". 8 questions are few, so slice 6 measures this again with more.
+With the title in the embedding, all the chunks of the scan looked alike, and semantic search got much worse. Keyword search doesn't have this problem, and it needs the title to match "2009". 8 questions are few, so measure again when you add more scans.
 
 **Why does the old policy appear for so many home questions?**
 Its chunks cover several subjects each, because they are split by size. They match many questions a little. This is the price of losing the headings. Always read the title of a result.

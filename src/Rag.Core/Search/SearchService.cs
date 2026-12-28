@@ -12,7 +12,7 @@ public sealed class SearchService(QdrantClient qdrant, Embedder embedder, Folder
 {
     /// <summary>Weaker semantic matches are left out. Without this, even an unrelated question returns the closest chunks.</summary>
     /// <remarks>
-    /// A starting value from a few questions, only valid for this embedding model. Slice 6 measures it properly.
+    /// Only valid for this embedding model. Checked with the 35 test questions of the evaluate command.
     /// Keyword search doesn't need it: a chunk that shares no word with the question is never returned.
     /// </remarks>
     public const float MinimumScore = 0.25f;
@@ -116,5 +116,6 @@ public sealed class SearchService(QdrantClient qdrant, Embedder embedder, Folder
         (int)match.Payload["page"].IntegerValue,
         match.Payload["section"].StringValue,
         match.Payload["text"].StringValue,
-        match.Payload["chunk_strategy"].StringValue);
+        match.Payload["chunk_strategy"].StringValue,
+        match.Payload["source_file"].StringValue);
 }

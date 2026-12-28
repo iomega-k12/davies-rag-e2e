@@ -76,27 +76,30 @@ Each chunk stores:
 | TR-42 | Hybrid search that pools the matches from all allowed collections, then merges the top 20 of both lists with Reciprocal Rank Fusion (`k` = 60). It is the default |
 | TR-43 | The search library always applies `is_active = true` (from slice 1) and the access rules (from slice 3). Callers can't switch them off. Access is checked twice: which collections are searched, and every chunk |
 | TR-44 | Optional product and category filters. They can only narrow the results, never widen them (slice 3) |
-| TR-45 | Semantic matches that score below 0.25 are left out, also before a hybrid merge. Keyword search has no minimum score. The value is checked in slice 6 |
+| TR-45 | Semantic matches that score below 0.25 are left out, also before a hybrid merge. Keyword search has no minimum score. Slice 6 checked the value with 35 questions |
 
 ## Pipeline
 
 | ID | Requirement |
 |---|---|
-| TR-50 | Runs on a cron schedule inside the app, daily by default |
-| TR-51 | Processes only new or changed files |
-| TR-52 | Marks chunks of deleted files and old versions as inactive |
+| TR-50 | Runs at the start, then on a cron schedule inside the app, by default at 02:00 UTC every day. A run that can't reach Azure or Qdrant is tried again after 1, 5 and 15 minutes |
+| TR-51 | Processes only new or changed files. A new title, product or access rule counts as a change |
+| TR-52 | Marks chunks of deleted files and old versions as inactive. If no PDFs are found at all, it changes nothing |
 | TR-53 | Provides a manual command to purge inactive chunks |
-| TR-54 | When a file fails, logs it, continues and reports it at the end |
+| TR-54 | When a file fails, logs it, continues and reports it at the end. Its older version stays searchable |
+| TR-55 | The container runs without administrator rights, reads `data` without being able to change it, and gets its settings when it starts |
+| TR-56 | An `evaluate` command measures quality, speed and access with the questions in `data\evaluation` |
 
 ## Known risks
 
 | Risk | When it is checked |
 |---|---|
 | Tabula may misread tables, and there is no fallback. Checked in slice 4 with two header rows and tables over two pages: every cell was right. Merged rows and tables without borders aren't supported | Slice 4, then with real documents |
-| The TesseractOCR package has no Linux files, so the container must install Tesseract itself | Slice 6 |
 | OCR can misread a figure without any warning. In the sample scan, one of the time limits was misread | With real documents |
-| Old and current policies answer the same question differently. The title is the only label | Slice 6 and Stage B |
+| Old and current policies answer the same question differently. The title is the only label | Stage B |
 | MigraDoc 6.2.4 gets no more free updates. One vulnerable dependency has already been replaced | Every slice, through NuGet's build warnings |
-| BM25 scores from different collections are only roughly comparable, which affects executives | Slice 6 |
-| For a code typed on its own, such as `HO-120`, hybrid search can rank the right section below others | Slice 6 |
-| Inactive chunks may still influence BM25 scores until they are purged | Slice 6 |
+| BM25 scores from different collections are only roughly comparable, which affects executives. No fault was seen in slice 6, but only 6 of its questions were scored for the executive | With real documents |
+| For a code typed on its own, such as `HO-120`, hybrid search can rank the right section below others. In slice 6 it was fourth, and keyword search had it first | Stage B |
+| Inactive chunks influence BM25 scores slightly until they are purged. In slice 6, 2 of 30 result lists changed their order | Purge regularly |
+| Hybrid search meets the quality target exactly, with no margin. It misses questions that use other words than the document | Stage B |
+| Two runs at the same time, one by hand and one in the container, could store the same document twice | Before production |

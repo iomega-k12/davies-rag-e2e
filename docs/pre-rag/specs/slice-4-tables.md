@@ -117,17 +117,17 @@ Start with `TableChunker.cs`, then `TableReader.cs`.
 Step 1:
 
 ```text
-Stored  eu-policies/eu-auto.pdf: 18 pages, 48 chunks
-Stored  eu-policies/eu-home.pdf: 17 pages, 48 chunks
-Stored  eu-policies/eu-travel.pdf: 20 pages, 35 chunks
-Stored  financial/annual-report.pdf: 21 pages, 34 chunks
-Stored  financial/claims-report.pdf: 17 pages, 45 chunks
-Stored  financial/segment-results.pdf: 18 pages, 44 chunks
-Stored  us-policies/us-auto.pdf: 18 pages, 46 chunks
+Added     eu-policies/eu-auto.pdf: version 1, 18 pages, 48 chunks
+Added     eu-policies/eu-home.pdf: version 1, 17 pages, 48 chunks
+Added     eu-policies/eu-travel.pdf: version 1, 20 pages, 35 chunks
+Added     financial/annual-report.pdf: version 1, 21 pages, 34 chunks
+Added     financial/claims-report.pdf: version 1, 17 pages, 45 chunks
+Added     financial/segment-results.pdf: version 1, 18 pages, 44 chunks
+Added     us-policies/us-auto.pdf: version 1, 18 pages, 46 chunks
 ...
-Stored  us-policies/us-home.pdf: 21 pages, 35 chunks
-Stored  us-policies/us-travel.pdf: 18 pages, 45 chunks
-Done: 10 stored, 0 skipped
+Added     us-policies/us-home.pdf: version 1, 21 pages, 35 chunks
+Added     us-policies/us-travel.pdf: version 1, 18 pages, 45 chunks
+Done: 10 added
 ```
 
 The tenth document is the scanned policy from slice 5.
@@ -164,7 +164,7 @@ Tables without visible borders aren't found, and are read as plain text. Cells m
 Search finds both. The difference is what you can do with the result. In the plain text, the column names are far from the figures, so an answer could easily quote the wrong plan.
 
 **Why does a table sometimes come second?**
-The text above it is about the same subject and is often first. Look at the first few results, not only at one. Slice 6 measures this.
+The text above it is about the same subject and is often first. Look at the first few results, not only at one. In slice 6, the right chunk is first for 20 of 30 questions and in the top 5 for 27.
 
 **Does the figure check prove that a text is correct?**
 No. It only finds figures that exist nowhere in the outline. A real figure used in the wrong sentence isn't noticed. Time limits, such as "30 days", aren't checked either.

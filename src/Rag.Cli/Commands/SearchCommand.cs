@@ -1,6 +1,5 @@
 using Qdrant.Client;
 using Rag.Core;
-using Rag.Core.Access;
 using Rag.Core.Chunking;
 using Rag.Core.Configuration;
 using Rag.Core.Embeddings;
@@ -15,8 +14,7 @@ internal static class SearchCommand
 
     public static async Task<int> RunAsync(Settings settings, FolderRules rules, QdrantClient qdrant, SearchOptions options)
     {
-        // Simulated users. In production, the sign-in decides who is asking.
-        var users = JsonFile.Read<Dictionary<string, UserAccess>>(Path.Combine(AppContext.BaseDirectory, "users.json"));
+        var users = SimulatedUsers.Load();
         var user = users.GetValueOrDefault(options.User)
             ?? throw new RagException($"Unknown user. Choose one of: {string.Join(", ", users.Keys)}.");
 

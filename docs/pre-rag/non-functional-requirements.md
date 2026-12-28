@@ -1,6 +1,6 @@
 # Non-functional requirements: Stage A (Pre-RAG)
 
-**Status:** agreed 2026-12-28. These are targets for a PoC on one machine. They are measured in slice 6, and access control is also tested from slice 3.
+**Status:** agreed 2026-12-28. These are targets for a PoC on one machine. They were measured in slice 6, and access control is also tested from slice 3.
 
 ## Targets
 
@@ -11,6 +11,16 @@
 | NFR-03 | Speed | 95% of searches finish within 2 seconds, including the call to Azure | Timed during the same test |
 | NFR-04 | Reliability | Running the pipeline again creates no duplicates | Point counts compared before and after |
 | NFR-05 | Data protection | Synthetic data only | Review of the sample documents |
+
+Measured on 2026-12-28 with `evaluate`:
+
+| ID | Result |
+|---|---|
+| NFR-01 | Met. No restricted result among 1,326 results from 315 searches |
+| NFR-02 | Met, but only just. Hybrid search found 27 of 30, which is exactly 90% |
+| NFR-03 | Met. 95% of searches finished within 0.35 seconds |
+| NFR-04 | Met. A second run changed nothing and called Azure 0 times |
+| NFR-05 | Met. All 10 documents are synthetic |
 
 ## Rules
 

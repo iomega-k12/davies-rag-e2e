@@ -41,6 +41,13 @@ public sealed class SettingsTests : IDisposable
         Assert.DoesNotContain("wrong", error.Message);
     }
 
+    [Fact]
+    public void The_schedule_is_daily_unless_it_is_set()
+    {
+        Assert.Equal(("0 2 * * *", "UTC"), (Load(Azure).PipelineSchedule, Load(Azure).PipelineTimeZone));
+        Assert.Equal("*/5 * * * *", Load($"{Azure}\nPIPELINE_SCHEDULE=*/5 * * * *").PipelineSchedule);
+    }
+
     public void Dispose() => File.Delete(_file);
 
     private Settings Load(string content)

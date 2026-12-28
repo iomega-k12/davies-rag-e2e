@@ -1,0 +1,8 @@
+# Only what the build needs. Everything else, above all .env, never reaches Docker.
+*
+!Directory.Build.props
+!Directory.Packages.props
+!global.json
+!src
+src/**/bin
+src/**/obj

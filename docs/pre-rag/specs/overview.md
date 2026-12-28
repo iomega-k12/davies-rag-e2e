@@ -32,9 +32,7 @@ Every slice improves one or more of these steps. The shape stays the same.
 | [3: Categories and access control](slice-3-access-control.md) | EU and financial documents, who can see what, and filtering by product or category | Built |
 | [4: Tables](slice-4-tables.md) | Finding figures inside tables, and six more documents | Built |
 | [5: Scanned PDF](slice-5-scanned-pdf.md) | Reading text from images | Built |
-| [6: Scheduled container](slice-6-scheduled-container.md) | Running everything automatically | Outline |
-
-An outline becomes a full specification just before its slice is built.
+| [6: Scheduled container](slice-6-scheduled-container.md) | Processing only what changed, on a schedule, and measuring the search | Built |
 
 ## Glossary
 
@@ -59,6 +57,10 @@ An outline becomes a full specification just before its slice is built.
 | Reciprocal Rank Fusion (RRF) | Merging result lists by position instead of score |
 | Table-aware chunking | Storing each table row together with its column names |
 | OCR | Optical character recognition: reading text from an image |
+| File hash | A short code calculated from a file. If the file changes, so does the code |
+| Hidden chunk | A chunk with `is_active = false`. It is still stored, but search never returns it |
+| Purge | Deleting the hidden chunks for good |
+| Cron schedule | Five values that say when something runs. `0 2 * * *` means 02:00 every day |
 
 ## More detail
 

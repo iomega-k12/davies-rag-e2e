@@ -1,61 +1,109 @@
+using System.ClientModel;
 using System.Security.Cryptography;
+using Grpc.Core;
 using Rag.Core.Chunking;
 using Rag.Core.Configuration;
 using Rag.Core.Embeddings;
 using Rag.Core.Parsing;
 using Rag.Core.Storage;
-using UglyToad.PdfPig.Core;
 
 namespace Rag.Core.Pipeline;
 
-/// <param name="UsedOcr">True if the PDF was a scan, so its text may contain mistakes.</param>
-/// <param name="UnreadPages">Pages that contain only an image, in a PDF where other pages have text.</param>
-/// <param name="Error">Why the file was skipped, or null if it was stored.</param>
-public sealed record IngestResult(string SourceFile, int Pages, int Chunks, bool UsedOcr, IReadOnlyList<int> UnreadPages, string? Error = null);
-
-/// <summary>PDF -> text, tables or scanned pages -> chunks -> embeddings -> Qdrant.</summary>
+/// <summary>PDF -> text, tables or scanned pages -> chunks -> embeddings -> Qdrant. Unchanged PDFs are left alone.</summary>
 public sealed class IngestPipeline(FolderRules rules, OcrReader ocr, Embedder embedder, ChunkStore store)
 {
-    public async Task<IReadOnlyList<IngestResult>> RunAsync(string dataFolder)
+    /// <param name="force">Process every PDF again, for example after the code that splits them has changed.</param>
+    /// <param name="stop">Stops the run between two PDFs. The next run continues where this one stopped.</param>
+    public async Task<IReadOnlyList<IngestResult>> RunAsync(string dataFolder, bool force = false, CancellationToken stop = default)
     {
+        var files = FindPdfs(dataFolder);
+        var stored = (await store.GetVersionsAsync(rules.Collections)).ToLookup(version => (version.Collection, version.SourceFile));
+        var expected = new HashSet<(string Collection, string SourceFile)>();
+
         var results = new List<IngestResult>();
-        foreach (var folder in Directory.GetDirectories(dataFolder).Order())
+        foreach (var (sourceFile, pdf) in files)
         {
-            foreach (var pdf in Directory.GetFiles(folder, "*.pdf").Order())
+            stop.ThrowIfCancellationRequested();
+            try
             {
-                var sourceFile = $"{Path.GetFileName(folder)}/{Path.GetFileName(pdf)}";
-                try
-                {
-                    results.Add(await IngestAsync(pdf, sourceFile, rules.Get(Path.GetFileName(folder))));
-                }
-                catch (Exception ex) when (ex is RagException or PdfDocumentFormatException or IOException)
-                {
-                    // One bad file doesn't stop the run. A problem with Azure or Qdrant does, because it affects them all.
-                    results.Add(new IngestResult(sourceFile, 0, 0, false, [], ex.Message));
-                }
+                var rule = rules.Get(Path.GetFileName(Path.GetDirectoryName(pdf)!));
+                expected.Add((rule.Collection, sourceFile));
+                results.Add(await IngestAsync(pdf, sourceFile, rule, [.. stored[(rule.Collection, sourceFile)]], force));
             }
+            catch (Exception ex) when (!AffectsEveryFile(ex))
+            {
+                results.Add(new IngestResult(sourceFile, IngestStatus.Failed) { Error = ex.Message });
+            }
+        }
+
+        // Deleted PDFs, and those whose folder is no longer listed in folders.json.
+        foreach (var gone in stored.Where(versions => !expected.Contains(versions.Key) && versions.Any(version => version.IsActive)))
+        {
+            stop.ThrowIfCancellationRequested();
+            await store.HideAsync(gone.Key.Collection, gone.Key.SourceFile);
+            results.Add(new IngestResult(gone.Key.SourceFile, IngestStatus.Hidden));
         }
         return results;
     }
 
-    private async Task<IngestResult> IngestAsync(string pdf, string sourceFile, FolderRule rule)
+    /// <summary>The PDFs in the data folder, by their name in Qdrant, such as "us-policies/us-home.pdf".</summary>
+    private static SortedDictionary<string, string> FindPdfs(string dataFolder)
+    {
+        var files = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        if (Directory.Exists(dataFolder))
+        {
+            foreach (var folder in Directory.GetDirectories(dataFolder))
+            {
+                foreach (var pdf in Directory.GetFiles(folder, "*.pdf"))
+                    files.Add($"{Path.GetFileName(folder)}/{Path.GetFileName(pdf)}", pdf);
+            }
+        }
+
+        // More likely a wrong or missing folder than a decision to delete everything.
+        return files.Count > 0 ? files : throw new RagException($"No PDFs found in {dataFolder}. Nothing was changed.");
+    }
+
+    /// <summary>One bad file doesn't stop the run. A problem with Azure or Qdrant does, because it affects them all.</summary>
+    private static bool AffectsEveryFile(Exception ex) =>
+        ex is RpcException or ClientResultException or HttpRequestException or AggregateException or OperationCanceledException;
+
+    private async Task<IngestResult> IngestAsync(
+        string pdf, string sourceFile, FolderRule rule, IReadOnlyList<StoredVersion> stored, bool force)
     {
         var info = DocumentInfo.LoadFor(pdf);
+        var hash = Convert.ToHexStringLower(SHA256.HashData(await File.ReadAllBytesAsync(pdf)));
+        var plan = VersionPlan.Create(stored, Fingerprint.Create(hash, info, rule), force);
+
+        var result = new IngestResult(sourceFile, plan.Status) { Version = plan.Version };
+        if (plan.NeedsProcessing)
+            result = await ProcessAsync(result, pdf, hash, info, rule);
+
+        // The new version is stored by now, so the document never disappears in between.
+        if (plan.ChangesVisibility)
+            await store.ShowOnlyAsync(rule.Collection, sourceFile, plan.Version);
+        return result;
+    }
+
+    private async Task<IngestResult> ProcessAsync(IngestResult result, string pdf, string hash, DocumentInfo info, FolderRule rule)
+    {
         var document = PdfReader.Read(pdf);
         var chunks = document.IsScanned ? FixedSizeChunker.Split(ocr.Read(pdf), info.Title) : HeadingChunker.Split(document);
         if (chunks.Count == 0)
             throw new RagException("No text found, not even with OCR.");
 
-        var hash = Convert.ToHexStringLower(SHA256.HashData(await File.ReadAllBytesAsync(pdf)));
         var now = DateTimeOffset.UtcNow;
         var metadata = chunks
-            .Select(chunk => ChunkMetadata.Create(chunk, sourceFile, hash, now, info, rule))
+            .Select(chunk => ChunkMetadata.Create(chunk, result.SourceFile, hash, result.Version, now, info, rule))
             .ToList();
-
-        // Embed before replacing anything, so an Azure error leaves the stored chunks as they were.
         var vectors = await embedder.EmbedAsync([.. chunks.Select(chunk => chunk.EmbeddingText)]);
-        await store.ReplaceDocumentAsync(rule.Collection, metadata[0].DocumentId, metadata, vectors);
+        await store.AddAsync(rule.Collection, metadata, vectors);
 
-        return new IngestResult(sourceFile, document.PageCount, chunks.Count, document.IsScanned, document.IsScanned ? [] : document.ImagePages);
+        return result with
+        {
+            Pages = document.PageCount,
+            Chunks = chunks.Count,
+            UsedOcr = document.IsScanned,
+            UnreadPages = document.IsScanned ? [] : document.ImagePages,
+        };
     }
 }

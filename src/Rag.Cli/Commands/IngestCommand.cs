@@ -1,32 +1,34 @@
 using Qdrant.Client;
 using Rag.Core.Configuration;
-using Rag.Core.Embeddings;
-using Rag.Core.Parsing;
 using Rag.Core.Pipeline;
-using Rag.Core.Storage;
 
 namespace Rag.Cli.Commands;
 
-/// <summary>Reads the PDFs and stores their chunks.</summary>
+/// <summary>Brings the stored chunks up to date with the PDFs.</summary>
 internal static class IngestCommand
 {
-    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant)
+    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant, bool force)
     {
         await qdrant.HealthAsync();
-        var pipeline = new IngestPipeline(rules, new OcrReader(paths.OcrLanguages), new Embedder(settings), new ChunkStore(qdrant));
-        var results = await pipeline.RunAsync(paths.Data);
+        var results = await IngestPipelineFactory.Create(paths, settings, rules, qdrant).RunAsync(paths.Data, force);
 
         foreach (var result in results)
         {
-            Console.WriteLine(result.Error is null
-                ? $"Stored  {result.SourceFile}: {result.Pages} pages, {result.Chunks} chunks{(result.UsedOcr ? ", read with OCR" : "")}"
-                : $"Skipped {result.SourceFile}: {result.Error}");
+            Console.WriteLine($"{result.Status,-9} {result.SourceFile}{Describe(result)}");
             if (result.UnreadPages.Count > 0)
-                Console.WriteLine($"        Not read, only an image: page {string.Join(", ", result.UnreadPages)}");
+                Console.WriteLine($"          Not read, only an image: page {string.Join(", ", result.UnreadPages)}");
         }
 
-        var skipped = results.Count(result => result.Error is not null);
-        Console.WriteLine($"Done: {results.Count - skipped} stored, {skipped} skipped");
-        return skipped == 0 ? 0 : 1;
+        var counts = results.CountBy(result => result.Status).OrderBy(count => count.Key);
+        Console.WriteLine($"Done: {string.Join(", ", counts.Select(count => $"{count.Value} {count.Key.ToString().ToLowerInvariant()}"))}");
+        return results.Any(result => result.Status == IngestStatus.Failed) ? 1 : 0;
     }
+
+    private static string Describe(IngestResult result) => result switch
+    {
+        { Error: not null } => $": {result.Error}",
+        { Chunks: > 0 } => $": version {result.Version}, {result.Pages} pages, {result.Chunks} chunks{(result.UsedOcr ? ", read with OCR" : "")}",
+        { Status: IngestStatus.Restored } => $": version {result.Version}",
+        _ => "",
+    };
 }

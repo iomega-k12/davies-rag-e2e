@@ -1,6 +1,6 @@
 namespace Rag.Core.Configuration;
 
-/// <summary>The settings from .env. The Azure ones are required, the Qdrant ones are optional.</summary>
+/// <summary>The settings from .env. The Azure ones are required, the others are optional.</summary>
 /// <remarks>This is a class, not a record: a record's ToString() would print the key.</remarks>
 public sealed class Settings
 {
@@ -12,12 +12,17 @@ public sealed class Settings
     private const string QdrantHostName = "QDRANT_HOST";
     private const string QdrantPortName = "QDRANT_PORT";
 
+    private const string ScheduleName = "PIPELINE_SCHEDULE";
+    private const string TimeZoneName = "PIPELINE_TIME_ZONE";
+
     public Uri Endpoint { get; }
     public string ApiKey { get; }
     public string ChatDeployment { get; }
     public string EmbeddingDeployment { get; }
     public string QdrantHost { get; }
     public int QdrantPort { get; }
+    public string PipelineSchedule { get; }
+    public string PipelineTimeZone { get; }
 
     private Settings(Dictionary<string, string> values)
     {
@@ -33,24 +38,38 @@ public sealed class Settings
         QdrantPort = values.GetValueOrDefault(QdrantPortName) is not { Length: > 0 } port ? 6334
             : int.TryParse(port, out var number) && number is > 0 and <= 65535 ? number
             : throw new RagException($"{QdrantPortName} in .env isn't a valid port number.");
+
+        PipelineSchedule = values.GetValueOrDefault(ScheduleName) is { Length: > 0 } schedule ? schedule : "0 2 * * *";
+        PipelineTimeZone = values.GetValueOrDefault(TimeZoneName) is { Length: > 0 } timeZone ? timeZone : "UTC";
     }
 
     public static Settings Load(string envFile)
     {
-        if (!File.Exists(envFile))
-            throw new RagException("No .env file found. Copy .env.example to .env and fill in your values.");
-
-        var values = File.ReadLines(envFile)
-            .Select(line => line.Trim())
-            .Where(line => !line.StartsWith('#') && line.Contains('='))
-            .Select(line => line.Split('=', 2))
-            .ToDictionary(pair => pair[0].Trim(), pair => pair[1].Trim().Trim('"'));
-
         string[] required = [EndpointName, ApiKeyName, ChatName, EmbeddingName];
+        var values = File.Exists(envFile) ? ReadFile(envFile) : ReadEnvironment();
+        if (!required.Any(values.ContainsKey))
+            throw new RagException("No settings found. Copy .env.example to .env and fill in your values.");
+
         var missing = required.Where(name => values.GetValueOrDefault(name) is not { Length: > 0 } value || value.Contains('<')).ToList();
 
         return missing.Count == 0
             ? new Settings(values)
             : throw new RagException($"Missing in .env: {string.Join(", ", missing)}");
+    }
+
+    private static Dictionary<string, string> ReadFile(string envFile) => File.ReadLines(envFile)
+        .Select(line => line.Trim())
+        .Where(line => !line.StartsWith('#') && line.Contains('='))
+        .Select(line => line.Split('=', 2))
+        .ToDictionary(pair => pair[0].Trim(), pair => pair[1].Trim().Trim('"'));
+
+    /// <summary>A container has no .env file. Docker Compose passes its values as environment variables.</summary>
+    private static Dictionary<string, string> ReadEnvironment()
+    {
+        string[] names = [EndpointName, ApiKeyName, ChatName, EmbeddingName, QdrantHostName, QdrantPortName, ScheduleName, TimeZoneName];
+        return names
+            .Select(name => (Name: name, Value: Environment.GetEnvironmentVariable(name)))
+            .Where(setting => setting.Value is not null)
+            .ToDictionary(setting => setting.Name, setting => setting.Value!);
     }
 }

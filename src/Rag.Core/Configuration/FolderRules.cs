@@ -10,6 +10,8 @@ public sealed class FolderRules(IReadOnlyDictionary<string, FolderRule> rules)
 
     public IEnumerable<FolderRule> All => rules.Values;
 
+    public IEnumerable<string> Collections => All.Select(rule => rule.Collection).Distinct();
+
     public FolderRule Get(string folder) =>
         rules.GetValueOrDefault(folder)
         ?? throw new RagException($"The folder '{folder}' isn't listed in folders.json, so nobody has been given access to it.");

@@ -126,12 +126,12 @@ Step 1:
 
 ```text
 ...
-Stored  eu-policies/eu-travel.pdf: 20 pages, 35 chunks
-Stored  financial/annual-report.pdf: 21 pages, 34 chunks
+Added     eu-policies/eu-travel.pdf: version 1, 20 pages, 35 chunks
+Added     financial/annual-report.pdf: version 1, 21 pages, 34 chunks
 ...
-Stored  us-policies/us-home.pdf: 21 pages, 35 chunks
+Added     us-policies/us-home.pdf: version 1, 21 pages, 35 chunks
 ...
-Done: 10 stored, 0 skipped
+Done: 10 added
 ```
 
 The other steps:
@@ -181,7 +181,7 @@ The sample, shortened:
 | Filters narrow the results | Step 4 |
 | Filters never widen access | The last command in step 4 finds nothing |
 | Search refuses to run without a user | Leave out `--user`. You get the help text |
-| A PDF in an unknown folder is rejected | Put a PDF in a new folder under `data` and run `ingest`. It is skipped |
+| A PDF in an unknown folder is rejected | Put a PDF in a new folder under `data` and run `ingest`. It is reported as `Failed` |
 | Tests pass | `dotnet test` ends with exit code 0 |
 
 ## Common questions

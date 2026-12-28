@@ -1,0 +1,211 @@
+{
+  "allowed_folders": {
+    "us": ["us-policies"],
+    "eu": ["eu-policies"],
+    "exec": ["us-policies", "eu-policies", "financial"]
+  },
+  "with_answer": [
+    {
+      "question": "How much do you pay if my wedding ring is stolen?",
+      "user": "us",
+      "document": "us-policies/us-home.pdf",
+      "answer_contains": ["$1,500", "jewelry"]
+    },
+    {
+      "question": "How long can my house stand empty before you treat it as vacant?",
+      "user": "us",
+      "document": "us-policies/us-home.pdf",
+      "answer_contains": ["60 days", "vacant"]
+    },
+    {
+      "question": "What is my deductible for hail damage to the roof?",
+      "user": "us",
+      "document": "us-policies/us-home.pdf",
+      "answer_contains": ["$2,500", "hail"]
+    },
+    {
+      "question": "How much time do I have to tell you about damage to my home?",
+      "user": "us",
+      "document": "us-policies/us-home.pdf",
+      "answer_contains": ["within 30 days", "report"]
+    },
+    {
+      "question": "HO-120",
+      "user": "us",
+      "document": "us-policies/us-home.pdf",
+      "answer_contains": ["HO-120", "appraised value"]
+    },
+    {
+      "question": "Who do I call to claim on my home policy at night?",
+      "user": "us",
+      "document": "us-policies/us-home.pdf",
+      "answer_contains": ["1-800-555-0142"]
+    },
+    {
+      "question": "What was the dwelling limit in the 2009 edition?",
+      "user": "us",
+      "document": "us-policies/us-home-2009.pdf",
+      "answer_contains": ["$220,000"]
+    },
+    {
+      "question": "What did endorsement HO-91 add in the 2009 edition?",
+      "user": "us",
+      "document": "us-policies/us-home-2009.pdf",
+      "answer_contains": ["HO-91"]
+    },
+    {
+      "question": "When is my car a total loss?",
+      "user": "us",
+      "document": "us-policies/us-auto.pdf",
+      "answer_contains": ["75%", "total loss"]
+    },
+    {
+      "question": "I just bought another car. Is it insured straight away?",
+      "user": "us",
+      "document": "us-policies/us-auto.pdf",
+      "answer_contains": ["14 days", "newly"]
+    },
+    {
+      "question": "How much do you pay for storing my car after an accident?",
+      "user": "us",
+      "document": "us-policies/us-auto.pdf",
+      "answer_contains": ["$40", "storage"]
+    },
+    {
+      "question": "What does AU-140 cost?",
+      "user": "us",
+      "document": "us-policies/us-auto.pdf",
+      "answer_contains": ["AU-140", "Cover: New car replacement"]
+    },
+    {
+      "question": "How much do I get back with TR-210 if I change my mind about the trip?",
+      "user": "us",
+      "document": "us-policies/us-travel.pdf",
+      "answer_contains": ["TR-210", "75%"]
+    },
+    {
+      "question": "Can I get travel cover for an illness I already have?",
+      "user": "us",
+      "document": "us-policies/us-travel.pdf",
+      "answer_contains": ["21 days", "Complete"]
+    },
+    {
+      "question": "What is the baggage limit of the Complete travel plan?",
+      "user": "us",
+      "document": "us-policies/us-travel.pdf",
+      "answer_contains": ["Baggage, total", "Complete plan"]
+    },
+    {
+      "question": "How much hospital treatment abroad do you pay for?",
+      "user": "eu",
+      "document": "eu-policies/eu-travel.pdf",
+      "answer_contains": ["€3,000,000"]
+    },
+    {
+      "question": "My suitcase turned up a day late. What can I buy?",
+      "user": "eu",
+      "document": "eu-policies/eu-travel.pdf",
+      "answer_contains": ["€150", "12 hours"]
+    },
+    {
+      "question": "Up to what age can I buy travel insurance?",
+      "user": "eu",
+      "document": "eu-policies/eu-travel.pdf",
+      "answer_contains": ["75", "years old"]
+    },
+    {
+      "question": "How deep can I dive with TR-130?",
+      "user": "eu",
+      "document": "eu-policies/eu-travel.pdf",
+      "answer_contains": ["TR-130", "30 metres"]
+    },
+    {
+      "question": "What happens if I insure my belongings for too little?",
+      "user": "eu",
+      "document": "eu-policies/eu-home.pdf",
+      "answer_contains": ["85%"]
+    },
+    {
+      "question": "How warm must I keep the house in winter while I am away?",
+      "user": "eu",
+      "document": "eu-policies/eu-home.pdf",
+      "answer_contains": ["12 degrees"]
+    },
+    {
+      "question": "What is the deductible for a river flood?",
+      "user": "eu",
+      "document": "eu-policies/eu-home.pdf",
+      "answer_contains": ["River flood", "€2,000"]
+    },
+    {
+      "question": "For how long is a new car replaced at its new price with Premium?",
+      "user": "eu",
+      "document": "eu-policies/eu-auto.pdf",
+      "answer_contains": ["24 months", "new price"]
+    },
+    {
+      "question": "What share of the premium do I pay in no-claims class 8?",
+      "user": "eu",
+      "document": "eu-policies/eu-auto.pdf",
+      "answer_contains": ["46%"]
+    },
+    {
+      "question": "What was the net profit in 2025?",
+      "user": "exec",
+      "document": "financial/annual-report.pdf",
+      "answer_contains": ["net profit", "$150 million"]
+    },
+    {
+      "question": "How strong is our solvency compared with the minimum?",
+      "user": "exec",
+      "document": "financial/annual-report.pdf",
+      "answer_contains": ["212%", "180%"]
+    },
+    {
+      "question": "How much money did fraud investigations save?",
+      "user": "exec",
+      "document": "financial/claims-report.pdf",
+      "answer_contains": ["$19 million"]
+    },
+    {
+      "question": "How many partner repair shops will we have after the cut?",
+      "user": "exec",
+      "document": "financial/claims-report.pdf",
+      "answer_contains": ["640", "500"]
+    },
+    {
+      "question": "Which segment has the best combined ratio?",
+      "user": "exec",
+      "document": "financial/segment-results.pdf",
+      "answer_contains": ["82.8%"]
+    },
+    {
+      "question": "How much will US car insurance prices go up?",
+      "user": "exec",
+      "document": "financial/segment-results.pdf",
+      "answer_contains": ["8%", "April 1, 2026"]
+    }
+  ],
+  "without_answer": [
+    {
+      "question": "What is the capital of France?",
+      "user": "us"
+    },
+    {
+      "question": "How do I bake sourdough bread?",
+      "user": "us"
+    },
+    {
+      "question": "Who won the football world cup in 2014?",
+      "user": "eu"
+    },
+    {
+      "question": "How do I reset my email password?",
+      "user": "eu"
+    },
+    {
+      "question": "Which planets have rings?",
+      "user": "exec"
+    }
+  ]
+}
