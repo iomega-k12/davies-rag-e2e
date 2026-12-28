@@ -15,6 +15,7 @@ Make a scanned US policy searchable.
 
 | Choice | Reason |
 |---|---|
+| The scanned PDF has 6 pages | Enough to test OCR across several pages |
 | Tesseract | Free, and runs on your own machine |
 | Fixed-size chunks with overlap | OCR text has no reliable headings to split on |
 

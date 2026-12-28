@@ -15,6 +15,7 @@ Add EU policies and financial reports, and make sure each user finds only what t
 
 | Choice | Reason |
 |---|---|
+| The new EU and financial PDFs are about 20 pages each | Realistic, like the US policy from slice 1 |
 | Three collections | Restricted documents are kept apart from the rest |
 | Access comes from the PDF's folder | One simple rule. Files in unknown folders are rejected |
 | The search library always applies the rules | A caller can't forget them |

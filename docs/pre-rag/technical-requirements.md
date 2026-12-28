@@ -22,6 +22,7 @@ New to these terms? See the glossary in the [overview](specs/overview.md).
 | TR-11 | `gpt-5.4-mini` writes the text. It is cached in `data\content`, and a reset option creates it again |
 | TR-12 | Table figures come from fixed data, so tests have known answers |
 | TR-13 | MigraDoc writes the PDFs, pinned to version 6.2.4 for its MIT licence |
+| TR-14 | Realistic length: about 20 pages for each text PDF and 6 for the scanned one, about 186 pages in total |
 
 ## Parsing and chunking
 

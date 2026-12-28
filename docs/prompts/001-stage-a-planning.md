@@ -60,6 +60,8 @@ The client's name and website are redacted on request.
 | "totally how many slices are you planning to create?" | Seven, numbered 0 to 6 |
 | "by end of slice 0, will I be able to run a sample console application that demonstrates the complete workflow" | It would not have, so a mini end-to-end demo was added to slice 0 |
 | "can you generate the implementation specification as part of your plan and update docs folder appropriately, so my students would be able to clarify as and when they're implemented?" | Specifications added in `docs\pre-rag\specs` |
+| "i need a practical and realistic PDF documents for all insurance policy documents, can you highlight the number of pages each documents would be having approximately?" | Page counts proposed for each PDF |
+| "Good that we shall stick to moderate number of pages in documents and scanned 6 is good" | Clarified as about 20 pages for each text PDF |
 
 ## Questions and decisions
 
@@ -138,6 +140,12 @@ The client's name and website are redacted on request.
 | Detail | Slice 0 in full, later slices as outlines until just before they are built |
 | Layout | One overview and one file per slice |
 | Audience | Students who know C# but are new to RAG |
+
+### After slice 0
+
+| Question | Decision |
+|---|---|
+| How long should the sample PDFs be? | About 20 pages for each of the 9 text PDFs, 6 pages for the scanned one |
 
 ## Choices that were challenged
 

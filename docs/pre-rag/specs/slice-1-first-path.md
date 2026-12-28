@@ -17,6 +17,8 @@ The slice 0 workflow, built properly in the shared library and console app for o
 | Choice | Reason |
 |---|---|
 | `gpt-5.4-mini` writes the policy text | More realistic than fixed text |
+| The policy is about 20 pages long | Realistic, and long enough to test the search properly |
+| The text is written section by section | One request may not reliably produce 20 pages |
 | The text is cached in `data\content`, with a reset option | You pay for it once, and everyone works with the same document |
 | One chunk per heading | Each chunk covers one complete topic |
 | Each chunk stores its document, page and section | Results can show where they came from |
