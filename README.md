@@ -23,6 +23,8 @@ flowchart LR
     G --> H[Best 5 chunks]
 ```
 
+The [architecture](docs/pre-rag-architecture.md) shows all the parts, and how they work together step by step.
+
 **Status:** Stage A, the search, is complete. Stage B, an assistant that writes answers from the results, hasn't been started.
 
 All 10 sample documents are synthetic. The insurer "Northwind Mutual" and everything in its documents are fictional.
@@ -140,6 +142,7 @@ Run a sample with `dotnet run samples\00-mini-rag.cs`.
 | `tests\Rag.Tests` | Tests. They need neither Azure nor Qdrant |
 | `samples` | One single-file demo for each of slices 0 to 5 |
 | `data` | The PDFs, their texts, the test questions and the OCR language file |
+| `docs` | The [architecture diagrams](docs/pre-rag-architecture.md) |
 | `docs\pre-rag` | [Business](docs/pre-rag/business-requirements.md), [technical](docs/pre-rag/technical-requirements.md) and [non-functional](docs/pre-rag/non-functional-requirements.md) requirements, and the specifications |
 | `docs\prompts` | The questions and decisions behind each slice |
 
