@@ -115,5 +115,6 @@ public sealed class SearchService(QdrantClient qdrant, Embedder embedder, Folder
         match.Payload["title"].StringValue,
         (int)match.Payload["page"].IntegerValue,
         match.Payload["section"].StringValue,
-        match.Payload["text"].StringValue);
+        match.Payload["text"].StringValue,
+        match.Payload["chunk_strategy"].StringValue);
 }

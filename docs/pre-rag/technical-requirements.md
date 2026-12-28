@@ -19,12 +19,13 @@ New to these terms? See the glossary in the [overview](specs/overview.md).
 | ID | Requirement |
 |---|---|
 | TR-10 | 10 PDFs: simple, moderate and complex for each of the three categories, plus one scanned US policy |
-| TR-11 | `gpt-5.4-mini` writes the text. It is cached in `data\content`, and a reset option creates it again |
-| TR-12 | Table figures come from fixed data, so tests have known answers |
+| TR-11 | The section texts are kept in `data\content`. `gpt-5.4-mini` wrote those of the three simple documents, and Claude wrote those of the six documents with tables. A reset option writes them all again with `gpt-5.4-mini` |
+| TR-12 | Table figures come from fixed data in each outline, so tests have known answers. Totals in the reports agree with the annual report |
 | TR-13 | MigraDoc writes the PDFs, pinned to version 6.2.4 for its MIT licence |
-| TR-14 | Realistic length: about 20 pages for each text PDF and 6 for the scanned one, about 186 pages in total |
+| TR-14 | Realistic length: about 20 pages for each text PDF and 6 for the scanned one, about 175 pages in total |
 | TR-15 | One fact sheet per policy goes into every LLM request, so sections don't contradict each other |
 | TR-16 | The outline, the cached text, the PDFs and their JSON files are kept in Git |
+| TR-17 | Amounts, percentages and codes in a text must exist in its fact sheet or tables. `generate` rejects a text with any other |
 
 Products covered by the policies:
 
@@ -41,8 +42,9 @@ Products covered by the policies:
 |---|---|
 | TR-20 | PdfPig reads text, Tabula extracts tables and Tesseract reads scanned pages |
 | TR-21 | Policy documents are split by heading. Sections over 400 words are split again between paragraphs |
-| TR-22 | Financial reports, and tables inside policies, use table-aware chunking |
+| TR-22 | Tables in policies and reports get their own chunks. Each row is one line with its column names. Tables over two pages are joined, and long ones are split between rows |
 | TR-23 | Scanned documents are split by fixed size with overlap |
+| TR-24 | Tables need visible borders and at most two header rows |
 
 ## Storage and metadata
 
@@ -89,7 +91,7 @@ Each chunk stores:
 
 | Risk | When it is checked |
 |---|---|
-| Tabula may misread merged cells, and there is no fallback | Slice 4 |
+| Tabula may misread tables, and there is no fallback. Checked in slice 4 with two header rows and tables over two pages: every cell was right. Merged rows and tables without borders aren't supported | Slice 4, then with real documents |
 | Tesseract may need extra native libraries in a Linux container | Slices 5 and 6 |
 | MigraDoc 6.2.4 gets no more free updates. One vulnerable dependency has already been replaced | Every slice, through NuGet's build warnings |
 | BM25 scores from different collections are only roughly comparable, which affects executives | Slice 6 |

@@ -1,0 +1,268 @@
+{
+  "title": "Northwind Mutual Travel Protection Policy",
+  "insurer": "Northwind Mutual",
+  "kind": "US travel insurance policy with two plans, Essential and Complete",
+  "style": "Write plain, realistic policy wording. Call the insurer \"we\" and the customer \"you\". Give amounts in US dollars.",
+  "page_format": "Letter",
+  "product_type": "travel",
+  "product_code": "TR-200",
+  "folder": "us-policies",
+  "facts": [
+    "The policy covers one trip of up to 90 days.",
+    "There are two plans: Essential and Complete. The plan is shown on the confirmation of cover.",
+    "Trip cancellation pays 100% of the insured trip cost, up to the limit of the plan.",
+    "Trip interruption pays up to 100% of the insured trip cost with Essential and up to 150% with Complete.",
+    "Existing medical conditions are covered only with the Complete plan, and only if you buy it within 21 days of your first trip payment.",
+    "The look-back period for existing medical conditions is 60 days.",
+    "Cancel for any reason, TR-210, pays back 75% of the insured trip cost. You must cancel at least 48 hours before departure.",
+    "You must call us before hospital treatment, or as soon as possible in an emergency.",
+    "Baggage is delayed when it arrives more than 12 hours after you with Essential, or more than 6 hours with Complete.",
+    "You must report theft to the local police within 24 hours.",
+    "You must send your claim within 90 days of the loss.",
+    "We reply within 10 business days of receiving claim documents.",
+    "We pay within 30 days of agreeing the amount.",
+    "You can return the policy within 15 days of buying it and get a full refund, if you haven't left or made a claim.",
+    "Legal action must start within 2 years of the loss.",
+    "Emergency assistance line: 1-800-555-0187 from the US, or +1 312 555 0187 from abroad, open 24 hours a day.",
+    "Worked example: a $6,000 trip cancelled for illness pays $5,000 with Essential, because of its limit, and $6,000 with Complete.",
+    "Worked example: a $6,000 trip cancelled under TR-210 pays $4,500."
+  ],
+  "chapters": [
+    {
+      "number": "1",
+      "title": "About this policy",
+      "sections": [
+        { "number": "1.1", "title": "The agreement between us", "words": 140, "brief": "What the policy is and which documents form it.", "must_mention": ["TR-200"] },
+        { "number": "1.2", "title": "Choosing between the two plans", "words": 120, "brief": "Compare Essential and Complete in general terms.", "must_mention": ["Essential", "Complete"] },
+        { "number": "1.3", "title": "When and where you are covered", "words": 120, "brief": "Trip length, when each cover starts and ends, and territory.", "must_mention": ["90 days"] },
+        { "number": "1.4", "title": "Who is insured", "words": 130, "brief": "Named travelers, children, residence.", "must_mention": [] }
+      ]
+    },
+    {
+      "number": "2",
+      "title": "Words with special meanings",
+      "sections": [
+        { "number": "2.1", "title": "Travel terms", "words": 150, "brief": "Define insured trip cost, common carrier, travel companion, family member.", "must_mention": [] },
+        { "number": "2.2", "title": "Medical and claim terms", "words": 150, "brief": "Define existing medical condition with look-back period, emergency, deductible, limit, hospital.", "must_mention": ["60 days"] }
+      ]
+    },
+    {
+      "number": "3",
+      "title": "Your cover at a glance",
+      "sections": [
+        { "number": "3.1", "title": "The complete schedule of benefits", "words": 130, "brief": "Explain how to read the long two-plan schedule.", "must_mention": ["plan"],
+          "tables": [
+            {
+              "title": "Schedule of benefits",
+              "groups": [{ "title": "", "span": 1 }, { "title": "Essential plan", "span": 2 }, { "title": "Complete plan", "span": 2 }],
+              "columns": ["Benefit", "Limit", "Deductible", "Limit", "Deductible"],
+              "rows": [
+                ["Trip cancellation", "$5,000", "None", "$20,000", "None"],
+                ["Trip interruption", "$5,000", "None", "$30,000", "None"],
+                ["Single supplement when a companion cancels", "$300", "None", "$1,000", "None"],
+                ["Trip delay, total", "$500", "None", "$1,500", "None"],
+                ["Trip delay, each day", "$100", "None", "$250", "None"],
+                ["Missed connection", "$250", "$50", "$1,000", "None"],
+                ["Change fee for an earlier flight home", "$150", "None", "$400", "None"],
+                ["Emergency medical treatment", "$50,000", "$250", "$250,000", "$100"],
+                ["Emergency dental treatment", "$500", "$50", "$1,000", "None"],
+                ["Medical evacuation", "$250,000", "None", "$1,000,000", "None"],
+                ["Return of remains", "$15,000", "None", "$50,000", "None"],
+                ["Visit by a family member", "$1,000", "None", "$5,000", "None"],
+                ["Return of children", "$1,000", "None", "$5,000", "None"],
+                ["Hotel stay while you recover, each day", "$75", "None", "$200", "None"],
+                ["Baggage, total", "$1,000", "$100", "$3,000", "$50"],
+                ["Baggage, each item", "$250", "$100", "$750", "$50"],
+                ["Valuables, total", "$300", "$100", "$1,200", "$50"],
+                ["Sports equipment", "$400", "$100", "$1,500", "$50"],
+                ["Baggage delay", "$150", "None", "$600", "None"],
+                ["Passport and visa replacement", "$100", "None", "$350", "None"],
+                ["Cash and cards", "Not covered", "None", "$300", "$50"],
+                ["Personal liability", "$25,000", "$500", "$100,000", "$250"],
+                ["Legal help abroad", "$1,000", "None", "$5,000", "None"],
+                ["Rental car damage", "Not covered", "None", "$40,000", "$250"],
+                ["Accidental death on a common carrier", "$25,000", "None", "$100,000", "None"],
+                ["Accidental death at any other time", "$10,000", "None", "$50,000", "None"],
+                ["Pet care when you return late", "Not covered", "None", "$300", "None"],
+                ["Security evacuation", "Not covered", "None", "$100,000", "None"],
+                ["Lost keys at home", "$50", "None", "$150", "None"],
+                ["Assistance line", "Included", "None", "Included", "None"]
+              ]
+            }
+          ]
+        },
+        { "number": "3.2", "title": "How limits work together", "words": 140, "brief": "Total and sub-limits, with example.", "must_mention": ["$1,000", "$250"] }
+      ]
+    },
+    {
+      "number": "4",
+      "title": "Getting ready for your trip",
+      "sections": [
+        { "number": "4.1", "title": "Documents and medicines", "words": 170, "brief": "Checklist before departure.", "must_mention": ["prescription"] },
+        { "number": "4.2", "title": "Traveling with children or alone", "words": 140, "brief": "Practical rules for minors, solo travelers.", "must_mention": ["consent"] },
+        { "number": "4.3", "title": "Three worked examples", "words": 150, "brief": "Compare the same loss in both plans, with table.", "must_mention": ["Complete"],
+          "tables": [
+            {
+              "title": "The same claim in both plans",
+              "groups": [{ "title": "", "span": 1 }, { "title": "", "span": 1 }, { "title": "Essential plan", "span": 2 }, { "title": "Complete plan", "span": 2 }],
+              "columns": ["Example", "Loss", "Deductible", "We pay", "Deductible", "We pay"],
+              "rows": [
+                ["Broken leg in Europe", "$18,400", "$250", "$18,150", "$100", "$18,300"],
+                ["Stolen camera", "$700", "$100", "$250", "$50", "$650"],
+                ["Two nights at the airport", "$430", "None", "$200", "None", "$430"]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": "5",
+      "title": "Before you leave",
+      "sections": [
+        { "number": "5.1", "title": "Cancelling your trip", "words": 160, "brief": "Covered reasons and worked example.", "must_mention": ["$6,000", "100%"] },
+        { "number": "5.2", "title": "What you get back when you cancel", "words": 140, "brief": "How refunds from travel companies and we fit together, with table by days before departure.", "must_mention": ["tour operators"],
+          "tables": [
+            {
+              "title": "Who pays when you cancel, as a share of the insured trip cost",
+              "groups": [{ "title": "", "span": 1 }, { "title": "Travel company", "span": 2 }, { "title": "What we pay", "span": 2 }],
+              "columns": ["Days before departure", "Returns to you", "Keeps", "Covered reason", "Any reason, with TR-210"],
+              "rows": [
+                ["More than 90", "90%", "10%", "10%", "8%"],
+                ["61 to 90", "75%", "25%", "25%", "19%"],
+                ["31 to 60", "50%", "50%", "50%", "38%"],
+                ["15 to 30", "25%", "75%", "75%", "56%"],
+                ["2 to 14", "0%", "100%", "100%", "75%"],
+                ["Less than 2", "0%", "100%", "100%", "Not covered"]
+              ]
+            }
+          ]
+        },
+        { "number": "5.3", "title": "Existing medical conditions", "words": 140, "brief": "When covered, 21 day rule, look-back.", "must_mention": ["21 days", "60 days"] },
+        { "number": "5.4", "title": "Missed departure and connections", "words": 140, "brief": "Missed connection rules and limits.", "must_mention": ["3 hours"] }
+      ]
+    },
+    {
+      "number": "6",
+      "title": "When something goes wrong on your trip",
+      "sections": [
+        { "number": "6.1", "title": "Trip interruption", "words": 140, "brief": "Going home early or joining late.", "must_mention": ["150%"] },
+        { "number": "6.2", "title": "Travel delay", "words": 130, "brief": "When payment starts and what's paid by hours, with table.", "must_mention": ["receipts"],
+          "tables": [
+            {
+              "title": "Trip delay payments by length of the delay",
+              "groups": [{ "title": "", "span": 1 }, { "title": "Essential plan", "span": 2 }, { "title": "Complete plan", "span": 2 }],
+              "columns": ["Length of the delay", "Meals and transport", "Hotel", "Meals and transport", "Hotel"],
+              "rows": [
+                ["Less than 6 hours", "None", "None", "None", "None"],
+                ["6 to 12 hours", "None", "None", "$80", "None"],
+                ["12 to 24 hours", "$40", "$60", "$100", "$150"],
+                ["Each further day", "$40", "$60", "$100", "$150"],
+                ["Most we pay", "$200", "$300", "$600", "$900"]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": "7",
+      "title": "Medical help",
+      "sections": [
+        { "number": "7.1", "title": "Emergency medical treatment", "words": 140, "brief": "What's covered and must call.", "must_mention": ["call us"] },
+        { "number": "7.2", "title": "Medical limits by region", "words": 120, "brief": "Explain region limits and table.", "must_mention": ["region"],
+          "tables": [
+            {
+              "title": "Emergency medical limits by region",
+              "groups": [{ "title": "", "span": 1 }, { "title": "Essential plan", "span": 2 }, { "title": "Complete plan", "span": 2 }],
+              "columns": ["Region", "Limit", "Deductible", "Limit", "Deductible"],
+              "rows": [
+                ["United States", "$10,000", "$500", "$50,000", "$250"],
+                ["Canada and Mexico", "$25,000", "$250", "$150,000", "$100"],
+                ["Caribbean and Central America", "$50,000", "$250", "$250,000", "$100"],
+                ["Europe", "$50,000", "$250", "$250,000", "$100"],
+                ["Asia, Africa, South America and Oceania", "$50,000", "$250", "$250,000", "$100"],
+                ["Cruise ship", "$20,000", "$250", "$100,000", "$100"]
+              ]
+            }
+          ]
+        },
+        { "number": "7.3", "title": "Medical evacuation", "words": 140, "brief": "Transport to better hospital and home; must be arranged by us.", "must_mention": ["arranged"] },
+        { "number": "7.4", "title": "Dental treatment", "words": 120, "brief": "Emergency dental, limits and exclusions.", "must_mention": ["pain"] }
+      ]
+    },
+    {
+      "number": "8",
+      "title": "Baggage and money",
+      "sections": [
+        { "number": "8.1", "title": "Lost, stolen or damaged baggage", "words": 130, "brief": "Payment method and proof.", "must_mention": ["24 hours"] },
+        { "number": "8.2", "title": "Delayed baggage", "words": 120, "brief": "Waiting times and what is paid.", "must_mention": ["12 hours", "6 hours"] },
+        { "number": "8.3", "title": "Cash, cards and documents", "words": 130, "brief": "Passport, cash rules.", "must_mention": ["passport"] }
+      ]
+    },
+    {
+      "number": "9",
+      "title": "Other protection",
+      "sections": [
+        { "number": "9.1", "title": "Personal liability and legal help", "words": 130, "brief": "Injury to others, legal help.", "must_mention": ["lawyer"] },
+        { "number": "9.2", "title": "Rental cars", "words": 140, "brief": "Damage to rental car, Complete only.", "must_mention": ["Complete"] },
+        { "number": "9.3", "title": "Optional cover", "words": 120, "brief": "Four options with codes, both plans in the table.", "must_mention": ["TR-210", "75%", "48 hours"],
+          "tables": [
+            {
+              "title": "Optional cover by plan",
+              "groups": [{ "title": "Option", "span": 2 }, { "title": "Essential plan", "span": 2 }, { "title": "Complete plan", "span": 2 }],
+              "columns": ["Code", "Cover", "Limit", "Extra premium", "Limit", "Extra premium"],
+              "rows": [
+                ["TR-210", "Cancel for any reason", "Not available", "Not available", "$15,000", "45%"],
+                ["TR-220", "Adventure sports", "$50,000", "20%", "$250,000", "15%"],
+                ["TR-230", "Cruise", "$500", "12%", "$1,500", "10%"],
+                ["TR-240", "Extra baggage", "$1,500", "14%", "$4,000", "9%"]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": "10",
+      "title": "What we don't cover",
+      "sections": [
+        { "number": "10.1", "title": "General exclusions", "words": 130, "brief": "Exclusions for the entire policy.", "must_mention": ["alcohol"] },
+        { "number": "10.2", "title": "Storms and other known events", "words": 120, "brief": "Known event rule, named storms.", "must_mention": ["named"] },
+        { "number": "10.3", "title": "Sports and activities", "words": 120, "brief": "What is included in basic, and what isn't.", "must_mention": ["TR-220"] }
+      ]
+    },
+    {
+      "number": "11",
+      "title": "Making a claim",
+      "sections": [
+        { "number": "11.1", "title": "What to do in an emergency", "words": 130, "brief": "Steps and phone lines.", "must_mention": ["1-800-555-0187"] },
+        { "number": "11.2", "title": "How to send your claim", "words": 130, "brief": "Time limits and documents, table with documents.", "must_mention": ["90 days"],
+          "tables": [
+            {
+              "title": "Documents for each type of claim",
+              "columns": ["Type of claim", "Proof of the event", "Proof of the cost"],
+              "rows": [
+                ["Cancellation", "Letter from the doctor, employer or court", "Booking and refund statement"],
+                ["Medical treatment", "Medical report", "Hospital and pharmacy bills"],
+                ["Trip delay", "Statement from the carrier", "Receipts for hotel and meals"],
+                ["Lost or stolen baggage", "Police or airline report", "Receipts or photos of the items"],
+                ["Delayed baggage", "Airline report with the delivery time", "Receipts for what you bought"],
+                ["Rental car", "Accident report and photos", "Rental agreement and repair bill"]
+              ]
+            }
+          ]
+        },
+        { "number": "11.3", "title": "If we disagree", "words": 120, "brief": "Review, appraisal, legal action.", "must_mention": ["2 years"] }
+      ]
+    },
+    {
+      "number": "12",
+      "title": "Changing or ending the policy",
+      "sections": [
+        { "number": "12.1", "title": "Your right to return the policy", "words": 120, "brief": "15 day free look.", "must_mention": ["15 days"] },
+        { "number": "12.2", "title": "Changes to your trip", "words": 120, "brief": "Tell us about new cost, dates, travelers.", "must_mention": [] }
+      ]
+    }
+  ]
+}

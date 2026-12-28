@@ -30,7 +30,7 @@ Every slice improves one or more of these steps. The shape stays the same.
 | [1: First end-to-end path](slice-1-first-path.md) | The proper version for one US policy | Built |
 | [2: Keyword and hybrid search](slice-2-hybrid-search.md) | Search by exact words, and both methods together | Built |
 | [3: Categories and access control](slice-3-access-control.md) | EU and financial documents, who can see what, and filtering by product or category | Built |
-| [4: Tables](slice-4-tables.md) | Finding figures inside tables | Outline |
+| [4: Tables](slice-4-tables.md) | Finding figures inside tables, and six more documents | Built |
 | [5: Scanned PDF](slice-5-scanned-pdf.md) | Reading text from images | Outline |
 | [6: Scheduled container](slice-6-scheduled-container.md) | Running everything automatically | Outline |
 
@@ -57,6 +57,7 @@ An outline becomes a full specification just before its slice is built.
 | Keyword search | Finding text that shares words with the question. Ranked here with BM25 |
 | Hybrid search | Combining semantic and keyword results |
 | Reciprocal Rank Fusion (RRF) | Merging result lists by position instead of score |
+| Table-aware chunking | Storing each table row together with its column names |
 | OCR | Reading text from an image |
 
 ## More detail

@@ -37,7 +37,7 @@ public sealed record ChunkMetadata
 
     /// <summary>Access values come only from the folder's rule, never from the file beside the PDF.</summary>
     public static ChunkMetadata Create(
-        Chunk chunk, string strategy, string sourceFile, string fileHash, DateTimeOffset ingestedAt, DocumentInfo info, FolderRule rule) => new()
+        Chunk chunk, string sourceFile, string fileHash, DateTimeOffset ingestedAt, DocumentInfo info, FolderRule rule) => new()
     {
         DocumentId = Path.GetFileNameWithoutExtension(sourceFile),
         Title = info.Title,
@@ -53,7 +53,7 @@ public sealed record ChunkMetadata
         Version = 1, // Old versions are kept from slice 6 on.
         IsActive = true,
         IngestedAt = ingestedAt,
-        ChunkStrategy = strategy,
+        ChunkStrategy = chunk.Strategy,
         ChunkIndex = chunk.Index,
         Text = chunk.Text,
     };

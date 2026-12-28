@@ -143,8 +143,9 @@ Northwind Mutual Home Insurance Policy (HO-100)
 
 ```text
 Stored  us-policies/us-home.pdf: 21 pages, 35 chunks
-Done: 1 stored, 0 skipped
 ```
+
+Later slices added more documents, so you will see more lines than these.
 
 ```text
 User:     US business user
@@ -164,7 +165,7 @@ There are 35 chunks for 32 sections: one for the cover, and section 5.1 is long 
 | Check | How |
 |---|---|
 | No LLM calls the second time | Run `generate`. It reports 0 calls |
-| No duplicates | Run `ingest` twice. The dashboard still shows 35 points |
+| No duplicates | Run `ingest` twice. The dashboard shows the same number of points in `us_policies` both times |
 | The right section is found | Ask the questions below with `--user us --mode semantic`, then open the PDF at the page shown |
 | Chunks start at headings | Look at `text` in the `us_policies` collection in the [dashboard](http://localhost:6333/dashboard) |
 | Tests pass | `dotnet test` ends with exit code 0 |
@@ -175,7 +176,7 @@ There are 35 chunks for 32 sections: one for the cover, and section 5.1 is long 
 | Is flood damage covered? | 4.2 | No |
 | How long do I have to report a loss? | 8.1 | 30 days |
 | What is the limit for stolen jewelry? | 3.4 | $1,500 |
-| How much notice do you give before not renewing my policy? | 9.3 | 45 days |
+| How much notice do you give before not renewing my policy? | 9.3 | 45 days (the auto policy's renewal section may come first, with 30 days) |
 | Who won the football match? | None | "No relevant results" |
 
 ## Common questions
@@ -187,7 +188,7 @@ Not necessarily. For the flood question it scores 0.712 against 0.663, because i
 The LLM added related facts to that section. Real policies do this too, and it lowers the score a little.
 
 **How was the minimum score of 0.25 chosen?**
-From a few questions: unrelated ones scored below 0.16, and the best match for real ones above 0.56. It is a starting value for this embedding model only, and slice 6 checks it with more questions. It can't detect everything: "Does this policy cover my car if I crash it?" still returns home insurance text, with scores around 0.5.
+From a few questions: unrelated ones scored below 0.16, and the best match for real ones above 0.56. It is a starting value for this embedding model only, and slice 6 checks it with more questions. It can't detect everything. Before the auto policy was added in slice 4, "Does this policy cover my car if I crash it?" returned home insurance text, with scores around 0.5.
 
 **What if a section is very long?**
 Above 400 words it is split between paragraphs, and each part repeats the headings. A single paragraph over the limit is split between sentences.

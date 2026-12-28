@@ -1,0 +1,313 @@
+{
+  "title": "Northwind Mutual Claims and Reserves Report 2025",
+  "insurer": "Northwind Mutual",
+  "kind": "internal claims and reserves report",
+  "style": "Write in the clear, factual style of a financial report for managers. Call the company \"we\". Give amounts in US dollars.",
+  "page_format": "Letter",
+  "folder": "financial",
+  "facts": [
+    "The financial year is 2025. The figures agree with the annual report.",
+    "Claims paid: $1,310 million. Claims incurred: $1,357 million, which is 66.2% of the earned premium of $2,050 million.",
+    "Claims reserves: $1,780 million at the end of the year, up from $1,733 million.",
+    "Reserves from earlier years were $22 million higher than needed and were released.",
+    "Catastrophe losses: $96 million. The hailstorm in May cost $38 million.",
+    "Catastrophe reinsurance: we pay the first $40 million of each event, and reinsurers pay the next $500 million. No event in 2025 reached it.",
+    "Average time to settle a home claim: 18 days, down from 23 days. The target for 2026 is 16 days.",
+    "The new claims system cost $45 million of technology investment in 2025, together with other projects.",
+    "Fraud work saved $19 million. 4,100 claims were investigated and 1,240 were confirmed as fraud.",
+    "The actuaries' range for the reserves is $1,690 million to $1,880 million.",
+    "Confidential: average repair costs for auto claims rose by 9% in 2025, and we expect another 6% in 2026.",
+    "Confidential: we plan to reduce the number of partner repair shops in the US from 640 to 500 in 2026.",
+    "Exchange rate used for the whole year: 1.10 US dollars for 1 euro."
+  ],
+  "chapters": [
+    {
+      "number": "1",
+      "title": "Summary",
+      "sections": [
+        { "number": "1.1", "title": "The year in claims", "words": 130, "brief": "Key messages.", "must_mention": ["$1,310 million", "$1,357 million", "66.2%"] },
+        { "number": "1.2", "title": "Key figures", "words": 110, "brief": "Table of key figures with 2025 value and where it's explained.", "must_mention": ["$1,780 million"],
+          "tables": [
+            {
+              "title": "Key claims figures for 2025",
+              "columns": ["Measure", "Amount", "What it means"],
+              "rows": [
+                ["Claims paid", "$1,310m", "Money paid during the year"],
+                ["Claims incurred", "$1,357m", "Cost of the year, with the change in reserves"],
+                ["Earned premium", "$2,050m", "Premium for the cover given in the year"],
+                ["Loss ratio", "66.2%", "Claims incurred divided by earned premium"],
+                ["Reserves at the end of the year", "$1,780m", "Money kept for claims that aren't paid yet"],
+                ["Reserves released", "$22m", "Reserves from earlier years that weren't needed"],
+                ["Catastrophe losses", "$96m", "Cost of the five largest natural events"],
+                ["Savings from fraud work", "$19m", "Claims refused after an investigation"]
+              ]
+            }
+          ]
+        },
+        { "number": "1.3", "title": "How to read this report", "words": 130, "brief": "Scope, currency, definitions.", "must_mention": ["1.10"] }
+      ]
+    },
+    {
+      "number": "2",
+      "title": "Claims paid",
+      "sections": [
+        { "number": "2.1", "title": "Payments by product and region", "words": 120, "brief": "Paid by product and region.", "must_mention": ["$1,310 million"],
+          "tables": [
+            {
+              "title": "Claims paid in 2025 by product and region",
+              "columns": ["Product", "United States", "European Union", "Total", "Share"],
+              "rows": [
+                ["Home", "$430m", "$160m", "$590m", "45.0%"],
+                ["Auto", "$380m", "$180m", "$560m", "42.7%"],
+                ["Travel", "$60m", "$100m", "$160m", "12.2%"],
+                ["Total", "$870m", "$440m", "$1,310m", "100%"]
+              ]
+            }
+          ]
+        },
+        { "number": "2.2", "title": "Number and size of claims", "words": 120, "brief": "Counts and averages.", "must_mention": ["average"],
+          "tables": [
+            {
+              "title": "Number of claims closed and average payment",
+              "columns": ["Product", "Claims closed", "Paid", "Average for each claim"],
+              "rows": [
+                ["Home", "84,000", "$590m", "$7,020"],
+                ["Auto", "155,000", "$560m", "$3,610"],
+                ["Travel", "128,000", "$160m", "$1,250"],
+                ["Total", "367,000", "$1,310m", "$3,570"]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": "3",
+      "title": "Home claims",
+      "sections": [
+        { "number": "3.1", "title": "What caused home claims", "words": 120, "brief": "Causes table.", "must_mention": ["34%", "21%"],
+          "tables": [
+            {
+              "title": "Home claims paid by cause",
+              "columns": ["Cause", "Share of cost", "Paid"],
+              "rows": [
+                ["Water damage", "34%", "$201m"],
+                ["Wind and hail", "21%", "$124m"],
+                ["Fire and smoke", "18%", "$106m"],
+                ["Burglary and theft", "9%", "$53m"],
+                ["Liability", "8%", "$47m"],
+                ["Other causes", "10%", "$59m"],
+                ["Total", "100%", "$590m"]
+              ]
+            }
+          ]
+        },
+        { "number": "3.2", "title": "Faster settlement of home claims", "words": 130, "brief": "How improvement was achieved.", "must_mention": ["18 days", "23 days"] }
+      ]
+    },
+    {
+      "number": "4",
+      "title": "Auto claims",
+      "sections": [
+        { "number": "4.1", "title": "What caused auto claims", "words": 120, "brief": "Causes and table.", "must_mention": ["collision"],
+          "tables": [
+            {
+              "title": "Auto claims paid by cause",
+              "columns": ["Cause", "Share of cost", "Paid"],
+              "rows": [
+                ["Collision", "44%", "$246m"],
+                ["Liability to other people", "31%", "$174m"],
+                ["Theft", "9%", "$50m"],
+                ["Hail and weather", "8%", "$45m"],
+                ["Glass", "8%", "$45m"],
+                ["Total", "100%", "$560m"]
+              ]
+            }
+          ]
+        },
+        { "number": "4.2", "title": "Repair costs", "words": 130, "brief": "Confidential inflation, reasons.", "must_mention": ["9%", "6%"] },
+        { "number": "4.3", "title": "Our partner repair shops", "words": 140, "brief": "Confidential plan.", "must_mention": ["640", "500"] }
+      ]
+    },
+    {
+      "number": "5",
+      "title": "Travel claims",
+      "sections": [
+        { "number": "5.1", "title": "What caused travel claims", "words": 120, "brief": "Causes.", "must_mention": ["41%"],
+          "tables": [
+            {
+              "title": "Travel claims paid by cause",
+              "columns": ["Cause", "Share of cost", "Paid"],
+              "rows": [
+                ["Medical emergencies abroad", "41%", "$66m"],
+                ["Cancellation", "29%", "$46m"],
+                ["Baggage", "14%", "$22m"],
+                ["Delay", "10%", "$16m"],
+                ["Other causes", "6%", "$10m"],
+                ["Total", "100%", "$160m"]
+              ]
+            }
+          ]
+        },
+        { "number": "5.2", "title": "Medical assistance abroad", "words": 130, "brief": "How the assistance team works.", "must_mention": ["hospital"] }
+      ]
+    },
+    {
+      "number": "6",
+      "title": "Large events",
+      "sections": [
+        { "number": "6.1", "title": "Natural catastrophes in 2025", "words": 120, "brief": "List of events with table.", "must_mention": ["$96 million", "$38 million"],
+          "tables": [
+            {
+              "title": "Natural catastrophes in 2025",
+              "columns": ["Event", "Month", "Region", "Claims", "Cost"],
+              "rows": [
+                ["Winter freeze", "January", "United States", "2,600", "$17m"],
+                ["Windstorm", "February", "European Union", "4,800", "$21m"],
+                ["Hailstorm", "May", "United States", "5,900", "$38m"],
+                ["Wildfire", "August", "United States", "310", "$12m"],
+                ["Autumn storms", "November", "European Union", "2,100", "$8m"],
+                ["Total", "", "", "15,710", "$96m"]
+              ]
+            }
+          ]
+        },
+        { "number": "6.2", "title": "Reinsurance", "words": 130, "brief": "How it works and why it didn't pay.", "must_mention": ["$40 million", "$500 million"] }
+      ]
+    },
+    {
+      "number": "7",
+      "title": "Claims reserves",
+      "sections": [
+        { "number": "7.1", "title": "What reserves are", "words": 150, "brief": "Explain reserves types.", "must_mention": ["reserves"] },
+        { "number": "7.2", "title": "How reserves changed in 2025", "words": 130, "brief": "Movement table explained.", "must_mention": ["$1,733 million", "$22 million"],
+          "tables": [
+            {
+              "title": "Movement of claims reserves in 2025",
+              "columns": ["Product", "Reserves on January 1", "Claims from 2025 events", "Released", "Paid in 2025", "Reserves on December 31"],
+              "rows": [
+                ["Home", "$595m", "$624m", "$9m", "$590m", "$620m"],
+                ["Auto", "$872m", "$589m", "$11m", "$560m", "$890m"],
+                ["Travel", "$266m", "$166m", "$2m", "$160m", "$270m"],
+                ["Total", "$1,733m", "$1,379m", "$22m", "$1,310m", "$1,780m"]
+              ]
+            }
+          ]
+        },
+        { "number": "7.3", "title": "Reserves by age", "words": 120, "brief": "Age table.", "must_mention": ["2025"],
+          "tables": [
+            {
+              "title": "Reserves by year of the event",
+              "columns": ["Year of the event", "Reserves", "Share"],
+              "rows": [
+                ["2025", "$905m", "50.8%"],
+                ["2024", "$420m", "23.6%"],
+                ["2023", "$240m", "13.5%"],
+                ["2022", "$125m", "7.0%"],
+                ["2021 and earlier", "$90m", "5.1%"],
+                ["Total", "$1,780m", "100%"]
+              ]
+            }
+          ]
+        },
+        { "number": "7.4", "title": "How certain the reserves are", "words": 130, "brief": "Actuarial range.", "must_mention": ["$1,690 million", "$1,880 million"] }
+      ]
+    },
+    {
+      "number": "8",
+      "title": "Quality and fraud",
+      "sections": [
+        { "number": "8.1", "title": "Time to settle a claim", "words": 120, "brief": "Table by product with targets.", "must_mention": ["16 days"],
+          "tables": [
+            {
+              "title": "Average days to settle a claim",
+              "columns": ["Product", "2024", "2025", "Target for 2026"],
+              "rows": [
+                ["Home", "23", "18", "16"],
+                ["Auto", "15", "14", "12"],
+                ["Travel", "12", "10", "9"]
+              ]
+            }
+          ]
+        },
+        { "number": "8.2", "title": "Accepted and refused claims", "words": 130, "brief": "Outcome table.", "must_mention": ["in full"],
+          "tables": [
+            {
+              "title": "Results of closed claims",
+              "columns": ["Product", "Paid in full", "Paid in part", "Refused", "Withdrawn"],
+              "rows": [
+                ["Home", "79%", "14%", "5%", "2%"],
+                ["Auto", "86%", "8%", "4%", "2%"],
+                ["Travel", "74%", "13%", "10%", "3%"]
+              ]
+            }
+          ]
+        },
+        { "number": "8.3", "title": "Fraud", "words": 140, "brief": "Savings and approach.", "must_mention": ["$19 million", "4,100", "1,240"] }
+      ]
+    },
+    {
+      "number": "9",
+      "title": "Customer experience",
+      "sections": [
+        { "number": "9.1", "title": "What customers say after a claim", "words": 130, "brief": "Satisfaction by product table.", "must_mention": ["satisfied"],
+          "tables": [
+            {
+              "title": "Share of customers who were satisfied",
+              "columns": ["Part of the claim", "Home", "Auto", "Travel"],
+              "rows": [
+                ["First contact", "91%", "88%", "93%"],
+                ["Information during the claim", "74%", "66%", "79%"],
+                ["Time until payment", "82%", "71%", "87%"],
+                ["Amount paid", "80%", "77%", "81%"],
+                ["Overall", "83%", "74%", "86%"]
+              ]
+            }
+          ]
+        },
+        { "number": "9.2", "title": "Complaints", "words": 130, "brief": "Number, reasons and table.", "must_mention": ["complaints"],
+          "tables": [
+            {
+              "title": "Complaints by main reason",
+              "columns": ["Reason", "2024", "2025", "Change"],
+              "rows": [
+                ["Waiting too long", "2,140", "1,610", "-25%"],
+                ["Decision not understood", "1,280", "1,090", "-15%"],
+                ["Amount too low", "960", "930", "-3%"],
+                ["Quality of a repair", "610", "680", "11%"],
+                ["Behavior of an employee", "190", "150", "-21%"],
+                ["Total", "5,180", "4,460", "-14%"]
+              ]
+            }
+          ]
+        },
+        { "number": "9.3", "title": "Customers who need more support", "words": 130, "brief": "Vulnerable customers.", "must_mention": ["support"] }
+      ]
+    },
+    {
+      "number": "10",
+      "title": "People and technology",
+      "sections": [
+        { "number": "10.1", "title": "The new claims system", "words": 130, "brief": "System investment and progress.", "must_mention": ["$45 million"] },
+        { "number": "10.2", "title": "Our claims teams", "words": 130, "brief": "Staff, training, wellbeing.", "must_mention": ["training"] }
+      ]
+    },
+    {
+      "number": "11",
+      "title": "Prevention",
+      "sections": [
+        { "number": "11.1", "title": "Preventing losses at home", "words": 130, "brief": "Sensors, inspections, advice.", "must_mention": ["sensors"] },
+        { "number": "11.2", "title": "Safer driving", "words": 130, "brief": "Program for young drivers; hail warnings.", "must_mention": ["drivers"] },
+        { "number": "11.3", "title": "Working with others", "words": 120, "brief": "Fire service, cities, repair companies.", "must_mention": ["cities"] }
+      ]
+    },
+    {
+      "number": "12",
+      "title": "Outlook",
+      "sections": [
+        { "number": "12.1", "title": "What we expect in 2026", "words": 140, "brief": "Trends for claims.", "must_mention": ["16 days"] },
+        { "number": "12.2", "title": "Decisions for the board", "words": 130, "brief": "Three decisions requested.", "must_mention": ["500"] }
+      ]
+    }
+  ]
+}

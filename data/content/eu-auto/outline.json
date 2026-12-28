@@ -1,0 +1,313 @@
+{
+  "title": "Northwind Mutual Motor Insurance Policy for Europe",
+  "insurer": "Northwind Mutual",
+  "kind": "European motor insurance policy with two plans, Standard and Premium",
+  "style": "Write plain, realistic policy wording in British spelling. Call the insurer \"we\" and the customer \"you\". Give amounts in euros.",
+  "page_format": "A4",
+  "product_type": "auto",
+  "product_code": "AU-200",
+  "folder": "eu-policies",
+  "facts": [
+    "The policy period is 12 months.",
+    "There are two plans, Standard and Premium. Both include third-party liability.",
+    "A car is replaced at its new price for 12 months with Standard and 24 months with Premium.",
+    "You must report an accident within 7 days, and a theft to the police within 24 hours.",
+    "We reply within 10 working days of receiving claim documents.",
+    "We pay within 14 days of agreeing the amount.",
+    "A stolen car counts as lost when it isn't found within 30 days.",
+    "The no-claims class improves by one step for each calendar year without a claim.",
+    "A policy that you keep unused for up to 7 years doesn't lose its no-claims class.",
+    "Alcohol: we can ask you to pay back up to €5,000 of what we paid to other people.",
+    "You may withdraw within 14 days of receiving the policy and get a full refund.",
+    "You may cancel at the end of the policy period with 1 month of notice, and also within 1 month of a claim, a price rise or selling the car.",
+    "We give 60 days of written notice if we decide not to renew.",
+    "Legal action must start within 3 years of the accident.",
+    "A difference of up to 10% from the agreed yearly distance is accepted.",
+    "Claims phone line: 00 800 555 0191, open 24 hours a day.",
+    "Worked example: a €2,800 collision repair with Standard pays €2,300 at a partner garage and €2,000 at another garage.",
+    "Worked example: a premium of €600 for third-party liability in class 5 costs €330, because class 5 pays 55%."
+  ],
+  "chapters": [
+    {
+      "number": "1",
+      "title": "About this policy",
+      "sections": [
+        { "number": "1.1", "title": "The agreement between us", "words": 140, "brief": "What the policy is, documents.", "must_mention": ["AU-200"] },
+        { "number": "1.2", "title": "The two plans", "words": 140, "brief": "Compare Standard and Premium.", "must_mention": ["Standard", "Premium"] },
+        { "number": "1.3", "title": "Where you are covered", "words": 140, "brief": "Territory and green card.", "must_mention": ["green card"] },
+        { "number": "1.4", "title": "Who may drive", "words": 120, "brief": "Drivers named, age groups, license, and permission.", "must_mention": ["licence"] }
+      ]
+    },
+    {
+      "number": "2",
+      "title": "Words with special meanings",
+      "sections": [
+        { "number": "2.1", "title": "Car terms", "words": 140, "brief": "New price, current value, total loss, partner garage.", "must_mention": ["30 days"] },
+        { "number": "2.2", "title": "Claim terms", "words": 130, "brief": "Third party, own damage, deductible, no-claims class, careless.", "must_mention": ["deductible"] }
+      ]
+    },
+    {
+      "number": "3",
+      "title": "Your cover at a glance",
+      "sections": [
+        { "number": "3.1", "title": "The complete schedule of cover", "words": 140, "brief": "How to read it.", "must_mention": ["Not covered"],
+          "tables": [
+            {
+              "title": "Schedule of cover",
+              "groups": [{ "title": "", "span": 1 }, { "title": "Standard plan", "span": 2 }, { "title": "Premium plan", "span": 2 }],
+              "columns": ["Benefit", "Limit", "Deductible", "Limit", "Deductible"],
+              "rows": [
+                ["Injury to other people", "€100,000,000", "None", "€100,000,000", "None"],
+                ["Injury, each person", "€15,000,000", "None", "€15,000,000", "None"],
+                ["Damage to other people's property", "€20,000,000", "None", "€50,000,000", "None"],
+                ["Damage to the environment", "€5,000,000", "None", "€10,000,000", "None"],
+                ["Rental car abroad, liability", "€1,000,000", "None", "€5,000,000", "None"],
+                ["Collision", "Current value", "€500", "New price, first 24 months", "€300"],
+                ["Vandalism", "Current value", "€500", "New price, first 24 months", "€300"],
+                ["Theft of the car", "Current value", "€300", "New price, first 24 months", "€150"],
+                ["Theft of fixed parts", "€3,000", "€300", "€10,000", "€150"],
+                ["Fire and explosion", "Current value", "€300", "New price, first 24 months", "€150"],
+                ["Storm, hail and lightning", "Current value", "€300", "New price, first 24 months", "€150"],
+                ["Flood", "Current value", "€300", "New price, first 24 months", "€150"],
+                ["Collision with any animal", "Current value", "€300", "New price, first 24 months", "€150"],
+                ["Bites by martens and rodents", "€500", "€300", "€3,000", "€150"],
+                ["Damage that follows bites", "Not covered", "None", "€6,000", "€150"],
+                ["Glass replacement", "€2,500", "€150", "€5,000", "€100"],
+                ["Glass repair", "€150", "None", "€150", "None"],
+                ["Short circuit in cables", "€1,000", "€300", "€4,000", "€150"],
+                ["Battery of an electric car", "Current value", "€500", "New price, first 36 months", "€300"],
+                ["Charging cable and wall box", "€500", "€150", "€2,500", "€100"],
+                ["Child seats", "€200", "None", "€600", "None"],
+                ["Lost keys", "Not covered", "None", "€1,000", "€100"],
+                ["Wrong fuel", "Not covered", "None", "€1,500", "€150"],
+                ["Towing after an accident", "€300", "None", "€1,000", "None"],
+                ["Rental car after an accident, each day", "€35", "None", "€70", "None"],
+                ["Injury to the driver", "€1,000,000", "None", "€15,000,000", "None"],
+                ["Belongings in the car", "Not covered", "None", "€1,000", "€100"],
+                ["Registration costs after a total loss", "€100", "None", "€300", "None"],
+                ["Clearing the road", "€1,000", "None", "€5,000", "None"],
+                ["Trailer under 750 kg", "€1,000", "€300", "€5,000", "€150"]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": "4",
+      "title": "Liability to other people",
+      "sections": [
+        { "number": "4.1", "title": "What we pay when you cause damage", "words": 140, "brief": "Third party liability, defence.", "must_mention": ["passengers"] },
+        { "number": "4.2", "title": "When we ask for money back", "words": 130, "brief": "Alcohol, hit and run; recourse limits table.", "must_mention": ["€5,000"],
+          "tables": [
+            {
+              "title": "When a rule is broken",
+              "groups": [{ "title": "", "span": 1 }, { "title": "Damage to other people", "span": 2 }, { "title": "Your own car", "span": 1 }],
+              "columns": ["What happened", "We pay the victim", "We ask you to pay back", "Reduction of our payment"],
+              "rows": [
+                ["Alcohol or drugs", "Yes", "Up to €5,000", "100%"],
+                ["Leaving the scene", "Yes", "Up to €5,000", "50%"],
+                ["No valid licence", "Yes", "Up to €5,000", "100%"],
+                ["Late report of an accident", "Yes", "Up to €2,500", "25%"],
+                ["Use that wasn't agreed", "Yes", "Up to €2,500", "50%"],
+                ["Unsafe tyres or brakes", "Yes", "Nothing", "25%"]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": "5",
+      "title": "Damage to your own car",
+      "sections": [
+        { "number": "5.1", "title": "Events you can't control", "words": 130, "brief": "Theft, fire, storm, hail, animals, martens, glass.", "must_mention": ["martens"] },
+        { "number": "5.2", "title": "Collisions and vandalism", "words": 130, "brief": "Self-caused accidents, vandalism, careless.", "must_mention": ["red light"] },
+        { "number": "5.3", "title": "Deductibles by garage and driver", "words": 130, "brief": "How garage and age affect deductible, worked example and table.", "must_mention": ["€2,800", "€2,300", "€2,000"],
+          "tables": [
+            {
+              "title": "Collision deductible by driver and garage",
+              "groups": [{ "title": "", "span": 1 }, { "title": "Standard plan", "span": 2 }, { "title": "Premium plan", "span": 2 }],
+              "columns": ["Driver", "Partner garage", "Other garage", "Partner garage", "Other garage"],
+              "rows": [
+                ["Aged 25 or more", "€500", "€800", "€300", "€600"],
+                ["Aged 21 to 24", "€800", "€1,100", "€500", "€800"],
+                ["Aged 18 to 20", "€1,200", "€1,500", "€800", "€1,100"],
+                ["With a companion, aged 17", "€600", "€900", "€400", "€700"],
+                ["Not named, any age", "€1,500", "€1,800", "€1,000", "€1,300"]
+              ]
+            }
+          ]
+        },
+        { "number": "5.4", "title": "New price and current value", "words": 130, "brief": "How long new price applies, table.", "must_mention": ["12 months", "24 months"],
+          "tables": [
+            {
+              "title": "How long we pay more than the current value",
+              "groups": [{ "title": "", "span": 1 }, { "title": "Standard plan", "span": 2 }, { "title": "Premium plan", "span": 2 }],
+              "columns": ["Type of car", "Total loss", "Theft", "Total loss", "Theft"],
+              "rows": [
+                ["New car, petrol or diesel", "12 months", "12 months", "24 months", "24 months"],
+                ["New car, hybrid", "12 months", "12 months", "24 months", "24 months"],
+                ["New car, electric", "12 months", "12 months", "36 months", "36 months"],
+                ["Used car, from a dealer", "6 months", "6 months", "24 months", "24 months"],
+                ["Used car, from a private seller", "None", "None", "12 months", "12 months"],
+                ["Leased car", "12 months", "12 months", "24 months", "24 months"]
+              ]
+            }
+          ]
+        },
+        { "number": "5.5", "title": "Electric cars", "words": 140, "brief": "Battery, charging, special.", "must_mention": ["battery"] }
+      ]
+    },
+    {
+      "number": "6",
+      "title": "Repairing your car",
+      "sections": [
+        { "number": "6.1", "title": "Choosing a garage", "words": 130, "brief": "Partner garage vs. other garage; estimate; guarantee.", "must_mention": ["guarantee"] },
+        { "number": "6.2", "title": "Money instead of a repair", "words": 130, "brief": "Payment without repair.", "must_mention": ["estimate"] }
+      ]
+    },
+    {
+      "number": "7",
+      "title": "Help on the road",
+      "sections": [
+        { "number": "7.1", "title": "Breakdown help", "words": 130, "brief": "Included in Premium, zones table, option for Standard.", "must_mention": ["AU-210"],
+          "tables": [
+            {
+              "title": "Limits for breakdown help",
+              "groups": [{ "title": "", "span": 1 }, { "title": "In your own country", "span": 2 }, { "title": "Abroad", "span": 2 }],
+              "columns": ["Help", "Standard with AU-210", "Premium", "Standard with AU-210", "Premium"],
+              "rows": [
+                ["Repair at the roadside", "€100", "€200", "€150", "€300"],
+                ["Towing", "€250", "€400", "€400", "€800"],
+                ["Hotel, each person and night", "€60", "€90", "€80", "€120"],
+                ["Hotel, most nights", "1", "3", "3", "5"],
+                ["Rental car, each day", "€40", "€60", "€50", "€80"],
+                ["Rental car, most days", "3", "7", "5", "10"],
+                ["Transport of the car to your home", "€500", "€1,000", "€1,500", "€4,000"],
+                ["Spare parts sent to you", "Not covered", "Not covered", "€100", "€400"]
+              ]
+            }
+          ]
+        },
+        { "number": "7.2", "title": "Rental car after an accident", "words": 150, "brief": "Daily amount.", "must_mention": ["21 days"] },
+        { "number": "7.3", "title": "Optional cover you can add", "words": 120, "brief": "Optional codes with both plans, table.", "must_mention": ["AU-210", "AU-240"],
+          "tables": [
+            {
+              "title": "Optional cover by plan",
+              "groups": [{ "title": "Option", "span": 2 }, { "title": "Standard plan", "span": 2 }, { "title": "Premium plan", "span": 2 }],
+              "columns": ["Code", "Cover", "Limit", "Price", "Limit", "Price"],
+              "rows": [
+                ["AU-210", "Breakdown help", "See its table", "€48", "Included", "€0"],
+                ["AU-220", "Loan and lease gap", "€8,000", "€39", "€15,000", "€45"],
+                ["AU-230", "Legal help in traffic", "€100,000", "€72", "€300,000", "€79"],
+                ["AU-240", "No-claims protection", "1 claim a year", "€65", "1 claim a year", "€58"]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": "8",
+      "title": "What we don't cover",
+      "sections": [
+        { "number": "8.1", "title": "General exclusions", "words": 120, "brief": "Exclusions list.", "must_mention": ["races"] },
+        { "number": "8.2", "title": "Using the car for work", "words": 130, "brief": "Paid passengers, delivery.", "must_mention": ["taxi"] }
+      ]
+    },
+    {
+      "number": "9",
+      "title": "After an accident",
+      "sections": [
+        { "number": "9.1", "title": "What to do at the scene", "words": 130, "brief": "Steps, European accident report.", "must_mention": ["00 800 555 0191"] },
+        { "number": "9.2", "title": "Time limits and documents", "words": 120, "brief": "Report limits and table by type of claim.", "must_mention": ["7 days", "24 hours"],
+          "tables": [
+            {
+              "title": "Time limits by type of claim",
+              "groups": [{ "title": "", "span": 1 }, { "title": "You", "span": 2 }, { "title": "We", "span": 2 }],
+              "columns": ["Type of claim", "Report to us", "Send documents", "Reply", "Pay"],
+              "rows": [
+                ["Accident with another car", "7 days", "14 days", "10 working days", "14 days"],
+                ["Accident without another car", "7 days", "14 days", "10 working days", "14 days"],
+                ["Theft of the car", "24 hours", "14 days", "10 working days", "30 days after the theft"],
+                ["Glass", "Before the repair", "With the bill", "2 working days", "5 working days"],
+                ["Hail and storm", "7 days", "14 days", "10 working days", "14 days"],
+                ["Collision with an animal", "24 hours", "14 days", "10 working days", "14 days"],
+                ["Injury to the driver", "48 hours", "30 days", "15 working days", "14 days"]
+              ]
+            }
+          ]
+        },
+        { "number": "9.3", "title": "An accident in another country", "words": 130, "brief": "Representative in home country, guarantee fund.", "must_mention": ["representative"] },
+        { "number": "9.4", "title": "Worked examples", "words": 140, "brief": "The same accident in both plans, with table.", "must_mention": ["partner garage"],
+          "tables": [
+            {
+              "title": "The same loss in both plans",
+              "groups": [{ "title": "", "span": 1 }, { "title": "", "span": 1 }, { "title": "Standard plan", "span": 2 }, { "title": "Premium plan", "span": 2 }],
+              "columns": ["Example", "Loss", "Deductible", "We pay", "Deductible", "We pay"],
+              "rows": [
+                ["Collision in a car park", "€2,800", "€500", "€2,300", "€300", "€2,500"],
+                ["Deer on the road", "€5,100", "€300", "€4,800", "€150", "€4,950"],
+                ["Marten bites, cables", "€420", "€300", "€120", "€150", "€270"],
+                ["Engine damage after the bites", "€3,900", "Not covered", "€0", "None, same event", "€3,900"]
+              ]
+            }
+          ]
+        },
+        { "number": "9.5", "title": "If we disagree", "words": 120, "brief": "Experts, ombudsman, court.", "must_mention": ["3 years"] }
+      ]
+    },
+    {
+      "number": "10",
+      "title": "Looking after your car",
+      "sections": [
+        { "number": "10.1", "title": "Your duties", "words": 140, "brief": "Maintenance, tyres, keys, changes.", "must_mention": ["tyres"] },
+        { "number": "10.2", "title": "Before a long journey", "words": 140, "brief": "Checklist for trips across Europe.", "must_mention": ["vignette"] },
+        { "number": "10.3", "title": "When your car is stolen", "words": 140, "brief": "What to do, keys, 30 days.", "must_mention": ["30 days"] }
+      ]
+    },
+    {
+      "number": "11",
+      "title": "Your premium",
+      "sections": [
+        { "number": "11.1", "title": "No-claims classes", "words": 130, "brief": "How classes work, worked example, two level table.", "must_mention": ["€600", "€330", "55%"],
+          "tables": [
+            {
+              "title": "Share of the premium by no-claims class",
+              "groups": [{ "title": "", "span": 1 }, { "title": "Third-party liability", "span": 2 }, { "title": "Collision", "span": 2 }],
+              "columns": ["Class", "Share you pay", "Class after one claim", "Share you pay", "Class after one claim"],
+              "rows": [
+                ["0", "100%", "M", "90%", "M"],
+                ["1", "80%", "0", "75%", "0"],
+                ["2", "70%", "0", "68%", "1"],
+                ["3", "64%", "1", "62%", "1"],
+                ["4", "59%", "1", "58%", "2"],
+                ["5", "55%", "2", "54%", "3"],
+                ["6", "52%", "2", "51%", "3"],
+                ["7", "49%", "3", "48%", "4"],
+                ["8", "46%", "4", "45%", "5"],
+                ["10", "41%", "5", "40%", "6"],
+                ["15", "32%", "8", "31%", "10"],
+                ["20", "26%", "10", "25%", "13"],
+                ["25 or more", "22%", "13", "20%", "17"],
+                ["M, after several claims", "130%", "M", "120%", "M"]
+              ]
+            }
+          ]
+        },
+        { "number": "11.2", "title": "What else changes your premium", "words": 130, "brief": "Region, car, km, drivers.", "must_mention": ["kilometres"] },
+        { "number": "11.3", "title": "Paying your premium", "words": 120, "brief": "Payment choices and late payment.", "must_mention": ["warning"] }
+      ]
+    },
+    {
+      "number": "12",
+      "title": "Changing or ending the policy",
+      "sections": [
+        { "number": "12.1", "title": "Withdrawing and cancelling", "words": 110, "brief": "14 days, notice.", "must_mention": ["14 days", "1 month"] },
+        { "number": "12.2", "title": "Selling, changing or storing your car", "words": 130, "brief": "Transfer, new car, storage.", "must_mention": ["registration"] },
+        { "number": "12.3", "title": "Renewal", "words": 120, "brief": "Renew yearly, notice from us.", "must_mention": ["60 days"] }
+      ]
+    }
+  ]
+}

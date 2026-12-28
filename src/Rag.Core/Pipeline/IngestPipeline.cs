@@ -47,7 +47,7 @@ public sealed class IngestPipeline(FolderRules rules, Embedder embedder, ChunkSt
         var hash = Convert.ToHexStringLower(SHA256.HashData(await File.ReadAllBytesAsync(pdf)));
         var now = DateTimeOffset.UtcNow;
         var metadata = chunks
-            .Select(chunk => ChunkMetadata.Create(chunk, HeadingChunker.Strategy, sourceFile, hash, now, info, rule))
+            .Select(chunk => ChunkMetadata.Create(chunk, sourceFile, hash, now, info, rule))
             .ToList();
 
         // Embed before replacing anything, so an Azure error leaves the stored chunks as they were.

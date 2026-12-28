@@ -31,6 +31,7 @@ public sealed partial class DocumentWriter(ITextGenerator generator, string cont
         });
 
         var texts = outline.Sections.ToDictionary(section => section.Number, section => Normalise(File.ReadAllText(FileFor(section))));
+        CheckFigures(outline, texts);
         return new WrittenDocument(texts, calls);
     }
 
@@ -39,6 +40,18 @@ public sealed partial class DocumentWriter(ITextGenerator generator, string cont
     {
         foreach (var section in outline.Sections)
             File.Delete(FileFor(section));
+    }
+
+    /// <summary>Saved texts are checked too, because people can write or change them by hand.</summary>
+    private static void CheckFigures(DocumentOutline outline, Dictionary<string, string> texts)
+    {
+        var problems = texts
+            .Select(item => (Section: item.Key, Figures: FigureChecker.FindUnknown(item.Value, outline)))
+            .Where(item => item.Figures.Count > 0)
+            .Select(item => $"{item.Section}: {string.Join(", ", item.Figures)}")
+            .ToList();
+        if (problems.Count > 0)
+            throw new RagException($"{outline.FullTitle} contains figures that aren't in its outline.\n{AsList(problems)}\nCorrect the text or add the fact.");
     }
 
     private string FileFor(OutlineSection section) => Path.Combine(contentFolder, $"{section.Number}.md");
@@ -54,7 +67,7 @@ public sealed partial class DocumentWriter(ITextGenerator generator, string cont
             var correction = problems.Count == 0 ? "" : $"\n\nYour last answer had these problems. Fix them:\n{AsList(problems)}";
             var text = Normalise(await generator.GenerateAsync(instructions, request + correction));
 
-            problems = FindProblems(section, text);
+            problems = FindProblems(outline, section, text);
             if (problems.Count == 0)
                 return (text, attempt);
         }
@@ -88,10 +101,15 @@ public sealed partial class DocumentWriter(ITextGenerator generator, string cont
         Section: {section.Title}
         Content: {section.Brief}
         Length: about {section.Words} words
-        Exact words to include: {(section.MustMention.Length == 0 ? "none" : string.Join("; ", section.MustMention))}
+        Exact words to include: {(section.MustMention.Length == 0 ? "none" : string.Join("; ", section.MustMention))}{DescribeTables(section)}
         """;
 
-    private static List<string> FindProblems(OutlineSection section, string text)
+    private static string DescribeTables(OutlineSection section) => section.Tables is not { Length: > 0 } tables
+        ? ""
+        : "\n\nThese tables are printed after your text. Explain them without repeating every row:\n" + string.Join("\n\n", tables.Select(table =>
+            $"{table.Title}\n{string.Join(" | ", table.FullColumns)}\n{string.Join('\n', table.Rows.Select(row => string.Join(" | ", row)))}"));
+
+    private static List<string> FindProblems(DocumentOutline outline, OutlineSection section, string text)
     {
         if (text.Length == 0)
             return ["The text is empty."];
@@ -100,6 +118,8 @@ public sealed partial class DocumentWriter(ITextGenerator generator, string cont
             .Where(fact => !text.Contains(fact, StringComparison.OrdinalIgnoreCase))
             .Select(fact => $"\"{fact}\" is missing.")
             .ToList();
+
+        problems.AddRange(FigureChecker.FindUnknown(text, outline).Select(figure => $"\"{figure}\" isn't in the facts."));
 
         if (Formatting.IsMatch(text))
             problems.Add("It contains headings, bold text or a table.");

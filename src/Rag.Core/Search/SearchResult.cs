@@ -1,3 +1,4 @@
 namespace Rag.Core.Search;
 
-public sealed record SearchResult(float Score, string Title, int Page, string Section, string Text);
+/// <param name="ChunkStrategy">How the chunk was made. The rows of a "table" chunk are on separate lines.</param>
+public sealed record SearchResult(float Score, string Title, int Page, string Section, string Text, string ChunkStrategy);

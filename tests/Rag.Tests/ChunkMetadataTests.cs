@@ -61,5 +61,5 @@ public class ChunkMetadataTests
     }
 
     private static ChunkMetadata Create(DocumentInfo info) => ChunkMetadata.Create(
-        new Chunk(1, 2, "1.1 Fire", "text"), "heading", "us-policies/us-home.pdf", "hash", DateTimeOffset.UnixEpoch, info, Rule);
+        new Chunk(1, 2, "1.1 Fire", "text", "heading"), "us-policies/us-home.pdf", "hash", DateTimeOffset.UnixEpoch, info, Rule);
 }

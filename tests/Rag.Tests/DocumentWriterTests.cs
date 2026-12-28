@@ -55,6 +55,28 @@ public sealed class DocumentWriterTests : IDisposable
         Assert.Empty(Directory.GetFiles(_folder));
     }
 
+    [Fact]
+    public async Task An_invented_figure_is_not_saved()
+    {
+        var generator = new FakeTextGenerator("You pay $1,000, or $750 online.");
+
+        var error = await Assert.ThrowsAsync<RagException>(() => Writer(generator).WriteAsync(Outline));
+
+        Assert.Contains("$750", error.Message);
+        Assert.Empty(Directory.GetFiles(_folder));
+    }
+
+    [Fact]
+    public async Task A_figure_invented_by_hand_is_found_in_the_saved_text()
+    {
+        await Writer(new("You pay $1,000.")).WriteAsync(Outline);
+        File.WriteAllText(Path.Combine(_folder, "1.2.md"), "Your premium is $99.");
+
+        var error = await Assert.ThrowsAsync<RagException>(() => Writer(new("unused")).WriteAsync(Outline));
+
+        Assert.Contains("1.2: $99", error.Message);
+    }
+
     public void Dispose() => Directory.Delete(_folder, recursive: true);
 
     private DocumentWriter Writer(FakeTextGenerator generator) => new(generator, _folder);

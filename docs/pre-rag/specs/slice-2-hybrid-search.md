@@ -115,7 +115,7 @@ Start with the sample, which shows the three queries together. From slice 3 on, 
 
 ## Expected output
 
-Step 3, with the document title left out here. Slice 3 added `--user`. Scores may differ slightly.
+Step 3, with the document title left out here. Slice 3 added `--user`. Scores may differ slightly, and the weaker matches come from the policies added in slice 4.
 
 ```text
 User:     US business user
@@ -126,17 +126,15 @@ Question: My toilet overflowed because the sewer backed up
   score 0.261 | page 12 | 5.1 General exclusions
 
 ===== Keyword =====
-  score 7.877 | page 21 | 9.4 Optional cover you can add
-  score 4.187 | page 8 | 4.2 Water damage
-  score 2.396 | page 6 | 3.5 Additional living expenses
-  score 2.003 | page 11 | 5.1 General exclusions
+  score 8.682 | page 21 | 9.4 Optional cover you can add
+  score 4.322 | page 8 | 4.2 Water damage
+  ...
 
 ===== Hybrid =====
   score 0.0331 | page 8 | 4.2 Water damage
   score 0.0167 | page 21 | 9.4 Optional cover you can add
   score 0.0164 | page 12 | 5.1 General exclusions
-  score 0.0161 | page 6 | 3.5 Additional living expenses
-  score 0.0159 | page 11 | 5.1 General exclusions
+  ...
 ```
 
 The customer needs both 4.2 (water damage) and 9.4 (the optional water backup cover). Semantic search misses 9.4. Hybrid shows both at the top.
@@ -151,7 +149,7 @@ Add `--user us` to each search.
 | Semantic search copes with different words | `--mode all "Where will my family sleep while the house is being rebuilt?"`: 3.5 is first in semantic, third in keyword |
 | Hybrid makes up for a weak list | `--mode all "How long do I have to report a loss?"`: 8.1 is not in the keyword top 5, but first in hybrid |
 | Slice 1's questions still work | The expected section is first in hybrid for all five |
-| No duplicates | Run `ingest` twice. There are still 35 points |
+| No duplicates | Run `ingest` twice. The number of points stays the same |
 | Tests pass | `dotnet test` ends with exit code 0 |
 
 ## Common questions

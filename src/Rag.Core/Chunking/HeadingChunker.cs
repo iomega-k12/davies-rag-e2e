@@ -2,7 +2,7 @@ using Rag.Core.Parsing;
 
 namespace Rag.Core.Chunking;
 
-/// <summary>Makes one chunk per section, and splits sections that are too long.</summary>
+/// <summary>Makes one chunk per section, and splits sections that are too long. Each table gets its own chunk.</summary>
 public static class HeadingChunker
 {
     public const string Strategy = "heading";
@@ -16,10 +16,13 @@ public static class HeadingChunker
         var chunks = new List<Chunk>();
         var headings = new List<Heading>();
         var paragraphs = new List<List<PageWord>>();
+        var tables = new List<(ParsedTable Table, string Title)>();
+        var waiting = new Queue<ParsedTable>(document.Tables);
         var bodySize = document.BodyFontSize;
 
-        foreach (var line in document.Lines)
+        foreach (var (index, line) in document.Lines.Index())
         {
+            TakeTables(before: index);
             if (HeadingDetector.Detect(line, bodySize) is { } heading)
             {
                 AddSection();
@@ -35,8 +38,25 @@ public static class HeadingChunker
             AddLine(paragraphs[^1], line);
         }
 
+        TakeTables(before: document.Lines.Count);
         AddSection();
         return chunks;
+
+        void TakeTables(int before)
+        {
+            while (waiting.TryPeek(out var table) && table.AfterLine <= before)
+                tables.Add((waiting.Dequeue(), TakeTitle(table)));
+        }
+
+        // A bold line directly above a table is its title, unless it is a heading. It moves from the text to the table.
+        string TakeTitle(ParsedTable table)
+        {
+            if (table.AfterLine == 0 || document.Lines[table.AfterLine - 1] is not { IsBold: true, StartsParagraph: true } line
+                || paragraphs.Count == 0 || HeadingDetector.Detect(line, bodySize) is not null)
+                return "";
+            paragraphs.RemoveAt(paragraphs.Count - 1);
+            return line.Text;
+        }
 
         void AddSection()
         {
@@ -47,9 +67,13 @@ public static class HeadingChunker
             {
                 var body = string.Join("\n\n", part.Select(paragraph => string.Join(' ', paragraph.Select(word => word.Text))));
                 var text = start.Length == 0 ? body : $"{start}\n{body}";
-                chunks.Add(new Chunk(chunks.Count + 1, part[0][0].Page, section, text));
+                chunks.Add(new Chunk(chunks.Count + 1, part[0][0].Page, section, text, Strategy));
             }
+
+            foreach (var (page, text) in tables.SelectMany(item => TableChunker.Split(item.Table, start, item.Title)))
+                chunks.Add(new Chunk(chunks.Count + 1, page, section, text, TableChunker.Strategy));
             paragraphs.Clear();
+            tables.Clear();
         }
     }
 

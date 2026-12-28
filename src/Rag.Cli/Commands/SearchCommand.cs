@@ -1,6 +1,7 @@
 using Qdrant.Client;
 using Rag.Core;
 using Rag.Core.Access;
+using Rag.Core.Chunking;
 using Rag.Core.Configuration;
 using Rag.Core.Embeddings;
 using Rag.Core.Search;
@@ -45,15 +46,19 @@ internal static class SearchCommand
         {
             Console.WriteLine($"  score {result.Score.ToString(format)} | {result.Title} | page {result.Page} | {result.Section}");
             if (withText)
-                Console.WriteLine($"  {Shorten(result.Text)}\n");
+                Console.WriteLine($"  {(result.ChunkStrategy == TableChunker.Strategy ? ShowRows(result.Text) : Shorten(result.Text))}\n");
         }
     }
 
-    /// <summary>The headings are already shown above the text, so only the body is printed.</summary>
+    /// <summary>Tables are shown in full, because the figure you need may be in any row.</summary>
+    private static string ShowRows(string text) => BodyOf(text).Trim().Replace("\n", "\n  ");
+
     private static string Shorten(string text)
     {
-        var body = text[(text.IndexOf("\n\n", StringComparison.Ordinal) + 1)..];
-        var words = body.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        var words = BodyOf(text).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         return string.Join(' ', words.Take(WordsShown)) + (words.Length > WordsShown ? " ..." : "");
     }
+
+    /// <summary>The headings are already shown above the text, so only the body is printed.</summary>
+    private static string BodyOf(string text) => text[(text.IndexOf("\n\n", StringComparison.Ordinal) + 1)..];
 }

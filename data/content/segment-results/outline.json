@@ -1,0 +1,354 @@
+{
+  "title": "Northwind Mutual Segment Results 2025",
+  "insurer": "Northwind Mutual",
+  "kind": "internal report on results by segment",
+  "style": "Write in the clear, factual style of a financial report for managers. Call the company \"we\". Give amounts in US dollars.",
+  "page_format": "Letter",
+  "folder": "financial",
+  "facts": [
+    "The financial year is 2025. Comparisons are with 2024. The figures agree with the annual report.",
+    "There are six segments: home, auto and travel in the United States, and the same three products in the European Union.",
+    "Group: gross written premium $2,400 million, up 6% from $2,264 million. Earned premium $2,050 million.",
+    "Group: combined ratio 96.4%, improved from 98.1%. Underwriting profit $74 million, up from $37 million.",
+    "US home is the largest segment, with premium of $790 million and an underwriting profit of $25 million.",
+    "US auto lost $7 million, after a loss of $5 million in 2024. Its combined ratio is 101.3%.",
+    "EU travel grew 12% to $210 million. Its combined ratio improved from 95.5% to 91.6%.",
+    "US travel has the best combined ratio, 82.8%.",
+    "Exchange rate used for both years: 1.10 US dollars for 1 euro.",
+    "Group targets for 2026: premium growth of 4% to 5% and a combined ratio between 95% and 97%.",
+    "The group's expense ratio is about 30%.",
+    "A different way to divide shared costs would change each segment's result by less than $2 million.",
+    "The target combined ratio for US auto in 2026 is 99% to 101%.",
+    "Confidential: US auto prices will rise by 8% on average from April 1, 2026.",
+    "Confidential: we will stop selling new auto policies in the Northeast if the loss ratio there stays above 74% until the end of 2026.",
+    "Confidential: US home insurance prices will rise by 7% on average from July 1, 2026."
+  ],
+  "chapters": [
+    {
+      "number": "1",
+      "title": "Summary",
+      "sections": [
+        { "number": "1.1", "title": "The year by segment", "words": 130, "brief": "Key messages.", "must_mention": ["$74 million", "$37 million"] },
+        { "number": "1.2", "title": "Earned premium and result", "words": 130, "brief": "Explain two level table.", "must_mention": ["$25 million"],
+          "tables": [
+            {
+              "title": "Earned premium and underwriting result",
+              "groups": [{ "title": "", "span": 1 }, { "title": "2024", "span": 2 }, { "title": "2025", "span": 2 }],
+              "columns": ["Segment", "Earned premium", "Result", "Earned premium", "Result"],
+              "rows": [
+                ["US home", "$640m", "$6m", "$672m", "$25m"],
+                ["US auto", "$512m", "-$5m", "$534m", "-$7m"],
+                ["US travel", "$121m", "$20m", "$128m", "$22m"],
+                ["United States", "$1,273m", "$21m", "$1,334m", "$40m"],
+                ["EU home", "$234m", "$1m", "$246m", "$5m"],
+                ["EU auto", "$276m", "$8m", "$291m", "$14m"],
+                ["EU travel", "$157m", "$7m", "$179m", "$15m"],
+                ["European Union", "$667m", "$16m", "$716m", "$34m"],
+                ["Group", "$1,940m", "$37m", "$2,050m", "$74m"]
+              ]
+            }
+          ]
+        },
+        { "number": "1.3", "title": "How we define the segments", "words": 130, "brief": "Segments, allocations and currency.", "must_mention": ["1.10"] }
+      ]
+    },
+    {
+      "number": "2",
+      "title": "Premium",
+      "sections": [
+        { "number": "2.1", "title": "Written premium by segment", "words": 120, "brief": "Growth.", "must_mention": ["$2,400 million", "$2,264 million"],
+          "tables": [
+            {
+              "title": "Gross written premium by segment",
+              "columns": ["Segment", "2024", "2025", "Growth", "Share of the group in 2025"],
+              "rows": [
+                ["US home", "$745m", "$790m", "6.0%", "32.9%"],
+                ["US auto", "$592m", "$620m", "4.7%", "25.8%"],
+                ["US travel", "$142m", "$150m", "5.6%", "6.2%"],
+                ["United States", "$1,479m", "$1,560m", "5.5%", "65.0%"],
+                ["EU home", "$276m", "$290m", "5.1%", "12.1%"],
+                ["EU auto", "$321m", "$340m", "5.9%", "14.2%"],
+                ["EU travel", "$188m", "$210m", "11.7%", "8.8%"],
+                ["European Union", "$785m", "$840m", "7.0%", "35.0%"],
+                ["Group", "$2,264m", "$2,400m", "6.0%", "100.0%"]
+              ]
+            }
+          ]
+        },
+        { "number": "2.2", "title": "Premium and claims by quarter", "words": 150, "brief": "Explain seasons and long table.", "must_mention": ["quarter"],
+          "tables": [
+            {
+              "title": "Written premium and claims by quarter",
+              "groups": [{ "title": "", "span": 1 }, { "title": "2024", "span": 2 }, { "title": "2025", "span": 2 }],
+              "columns": ["Segment and quarter", "Written premium", "Claims", "Written premium", "Claims"],
+              "rows": [
+                ["US home, quarter 1", "$171m", "$98m", "$182m", "$99m"],
+                ["US home, quarter 2", "$194m", "$148m", "$205m", "$149m"],
+                ["US home, quarter 3", "$201m", "$107m", "$213m", "$108m"],
+                ["US home, quarter 4", "$179m", "$94m", "$190m", "$96m"],
+                ["US auto, quarter 1", "$148m", "$97m", "$155m", "$102m"],
+                ["US auto, quarter 2", "$148m", "$89m", "$155m", "$94m"],
+                ["US auto, quarter 3", "$148m", "$89m", "$155m", "$94m"],
+                ["US auto, quarter 4", "$148m", "$97m", "$155m", "$101m"],
+                ["US travel, quarter 1", "$44m", "$14m", "$46m", "$15m"],
+                ["US travel, quarter 2", "$47m", "$15m", "$50m", "$16m"],
+                ["US travel, quarter 3", "$31m", "$18m", "$33m", "$19m"],
+                ["US travel, quarter 4", "$20m", "$12m", "$21m", "$12m"],
+                ["EU home, quarter 1", "$63m", "$46m", "$67m", "$47m"],
+                ["EU home, quarter 2", "$72m", "$33m", "$75m", "$34m"],
+                ["EU home, quarter 3", "$75m", "$32m", "$78m", "$33m"],
+                ["EU home, quarter 4", "$66m", "$47m", "$70m", "$49m"],
+                ["EU auto, quarter 1", "$80m", "$49m", "$85m", "$50m"],
+                ["EU auto, quarter 2", "$80m", "$42m", "$85m", "$43m"],
+                ["EU auto, quarter 3", "$80m", "$42m", "$85m", "$43m"],
+                ["EU auto, quarter 4", "$81m", "$48m", "$85m", "$51m"],
+                ["EU travel, quarter 1", "$58m", "$20m", "$65m", "$21m"],
+                ["EU travel, quarter 2", "$62m", "$24m", "$69m", "$26m"],
+                ["EU travel, quarter 3", "$41m", "$32m", "$46m", "$35m"],
+                ["EU travel, quarter 4", "$27m", "$18m", "$30m", "$20m"],
+                ["Group, quarter 1", "$564m", "$324m", "$600m", "$334m"],
+                ["Group, quarter 2", "$603m", "$351m", "$639m", "$362m"],
+                ["Group, quarter 3", "$576m", "$320m", "$610m", "$332m"],
+                ["Group, quarter 4", "$521m", "$316m", "$551m", "$329m"]
+              ]
+            }
+          ]
+        },
+        { "number": "2.3", "title": "Customers and retention", "words": 140, "brief": "Policies and retention table.", "must_mention": ["3.1 million"],
+          "tables": [
+            {
+              "title": "Policies in force and customer retention",
+              "groups": [{ "title": "", "span": 1 }, { "title": "Policies", "span": 2 }, { "title": "Retention", "span": 2 }],
+              "columns": ["Segment", "2024", "2025", "2024", "2025"],
+              "rows": [
+                ["US home", "790,000", "800,000", "87%", "88%"],
+                ["US auto", "640,000", "650,000", "84%", "85%"],
+                ["US travel", "310,000", "320,000", "78%", "79%"],
+                ["EU home", "410,000", "420,000", "91%", "91%"],
+                ["EU auto", "480,000", "490,000", "90%", "91%"],
+                ["EU travel", "390,000", "420,000", "90%", "92%"],
+                ["Group", "3,020,000", "3,100,000", "87%", "88%"]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": "3",
+      "title": "Profitability",
+      "sections": [
+        { "number": "3.1", "title": "From premium to result", "words": 120, "brief": "Table 2025 full.", "must_mention": ["$74 million"],
+          "tables": [
+            {
+              "title": "Earned premium, claims, expenses and result in 2025",
+              "columns": ["Segment", "Earned premium", "Claims", "Expenses", "Result"],
+              "rows": [
+                ["US home", "$672m", "$452m", "$195m", "$25m"],
+                ["US auto", "$534m", "$391m", "$150m", "-$7m"],
+                ["US travel", "$128m", "$62m", "$44m", "$22m"],
+                ["United States", "$1,334m", "$905m", "$389m", "$40m"],
+                ["EU home", "$246m", "$163m", "$78m", "$5m"],
+                ["EU auto", "$291m", "$187m", "$90m", "$14m"],
+                ["EU travel", "$179m", "$102m", "$62m", "$15m"],
+                ["European Union", "$716m", "$452m", "$230m", "$34m"],
+                ["Group", "$2,050m", "$1,357m", "$619m", "$74m"]
+              ]
+            }
+          ]
+        },
+        { "number": "3.2", "title": "Loss, expense and combined ratios", "words": 120, "brief": "Explain ratios with 2-level table.", "must_mention": ["96.4%", "98.1%"],
+          "tables": [
+            {
+              "title": "Ratios by segment",
+              "groups": [{ "title": "", "span": 1 }, { "title": "Loss ratio", "span": 2 }, { "title": "Expense ratio", "span": 2 }, { "title": "Combined ratio", "span": 2 }],
+              "columns": ["Segment", "2024", "2025", "2024", "2025", "2024", "2025"],
+              "rows": [
+                ["US home", "69.8%", "67.3%", "29.2%", "29.0%", "99.1%", "96.3%"],
+                ["US auto", "72.7%", "73.2%", "28.3%", "28.1%", "101.0%", "101.3%"],
+                ["US travel", "48.8%", "48.4%", "34.7%", "34.4%", "83.5%", "82.8%"],
+                ["United States", "69.0%", "67.8%", "29.4%", "29.2%", "98.4%", "97.0%"],
+                ["EU home", "67.5%", "66.3%", "32.1%", "31.7%", "99.6%", "98.0%"],
+                ["EU auto", "65.6%", "64.3%", "31.5%", "30.9%", "97.1%", "95.2%"],
+                ["EU travel", "59.9%", "57.0%", "35.7%", "34.6%", "95.5%", "91.6%"],
+                ["European Union", "64.9%", "63.1%", "32.7%", "32.1%", "97.6%", "95.3%"],
+                ["Group", "67.6%", "66.2%", "30.5%", "30.2%", "98.1%", "96.4%"]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": "4",
+      "title": "United States",
+      "sections": [
+        { "number": "4.1", "title": "US home", "words": 130, "brief": "Result and drivers.", "must_mention": ["$790 million", "$25 million"] },
+        { "number": "4.2", "title": "US auto", "words": 130, "brief": "Loss and recovery plan.", "must_mention": ["$7 million", "101.3%"] },
+        { "number": "4.3", "title": "US travel", "words": 130, "brief": "Best ratio, small.", "must_mention": ["82.8%"] },
+        { "number": "4.4", "title": "Results by US region", "words": 120, "brief": "Table home and auto by region.", "must_mention": ["South"],
+          "tables": [
+            {
+              "title": "US results by region in 2025",
+              "groups": [{ "title": "", "span": 1 }, { "title": "Home", "span": 2 }, { "title": "Auto", "span": 2 }],
+              "columns": ["Region", "Premium", "Loss ratio", "Premium", "Loss ratio"],
+              "rows": [
+                ["Northeast", "$182m", "61.4%", "$118m", "74.8%"],
+                ["Midwest", "$168m", "72.5%", "$122m", "71.9%"],
+                ["South", "$276m", "73.8%", "$214m", "74.6%"],
+                ["West", "$164m", "58.7%", "$166m", "71.2%"],
+                ["United States", "$790m", "67.3%", "$620m", "73.2%"]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": "5",
+      "title": "European Union",
+      "sections": [
+        { "number": "5.1", "title": "EU home", "words": 130, "brief": "Result and drivers.", "must_mention": ["$290 million"] },
+        { "number": "5.2", "title": "EU auto", "words": 130, "brief": "Result and drivers.", "must_mention": ["$340 million"] },
+        { "number": "5.3", "title": "EU travel", "words": 120, "brief": "Growth and improvement.", "must_mention": ["12%", "$210 million", "91.6%", "95.5%"] },
+        { "number": "5.4", "title": "Results by EU region", "words": 120, "brief": "Table by product.", "must_mention": ["Southern Europe"],
+          "tables": [
+            {
+              "title": "EU written premium and growth by region",
+              "groups": [{ "title": "", "span": 1 }, { "title": "Home", "span": 2 }, { "title": "Auto", "span": 2 }, { "title": "Travel", "span": 2 }],
+              "columns": ["Region", "2025", "Growth", "2025", "Growth", "2025", "Growth"],
+              "rows": [
+                ["Northern Europe", "$74m", "4.2%", "$82m", "5.1%", "$61m", "10.9%"],
+                ["Western Europe", "$118m", "5.4%", "$141m", "6.8%", "$84m", "11.3%"],
+                ["Southern Europe", "$63m", "6.8%", "$72m", "5.9%", "$41m", "13.9%"],
+                ["Central and Eastern Europe", "$35m", "2.9%", "$45m", "4.7%", "$24m", "14.3%"],
+                ["European Union", "$290m", "5.1%", "$340m", "5.9%", "$210m", "11.7%"]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": "6",
+      "title": "Expenses",
+      "sections": [
+        { "number": "6.1", "title": "What we spend and where", "words": 130, "brief": "Discussion with expense types table.", "must_mention": ["expense ratio"],
+          "tables": [
+            {
+              "title": "Expenses by type, as a share of all expenses",
+              "groups": [{ "title": "", "span": 1 }, { "title": "United States", "span": 2 }, { "title": "European Union", "span": 2 }],
+              "columns": ["Type of expense", "2024", "2025", "2024", "2025"],
+              "rows": [
+                ["Commission", "41%", "40%", "38%", "38%"],
+                ["Salaries", "33%", "32%", "35%", "34%"],
+                ["Technology", "11%", "13%", "10%", "12%"],
+                ["Advertising", "8%", "8%", "6%", "6%"],
+                ["Buildings and other costs", "7%", "7%", "11%", "10%"],
+                ["Total", "100%", "100%", "100%", "100%"]
+              ]
+            }
+          ]
+        },
+        { "number": "6.2", "title": "How shared costs are divided", "words": 140, "brief": "Method, keys.", "must_mention": ["shared"] }
+      ]
+    },
+    {
+      "number": "7",
+      "title": "Sales channels",
+      "sections": [
+        { "number": "7.1", "title": "How customers buy from us", "words": 130, "brief": "Channels with table by region.", "must_mention": ["online"],
+          "tables": [
+            {
+              "title": "New policies by sales channel",
+              "groups": [{ "title": "", "span": 1 }, { "title": "United States", "span": 2 }, { "title": "European Union", "span": 2 }],
+              "columns": ["Channel", "2024", "2025", "2024", "2025"],
+              "rows": [
+                ["Agents", "58%", "54%", "31%", "28%"],
+                ["Online", "24%", "29%", "27%", "31%"],
+                ["Phone", "13%", "11%", "6%", "5%"],
+                ["Partners", "5%", "6%", "36%", "36%"],
+                ["Total", "100%", "100%", "100%", "100%"]
+              ]
+            }
+          ]
+        },
+        { "number": "7.2", "title": "Agents", "words": 140, "brief": "Role and changes for agents.", "must_mention": ["agents"] },
+        { "number": "7.3", "title": "Partners and travel websites", "words": 130, "brief": "Partners, dependence risk.", "must_mention": ["websites"] }
+      ]
+    },
+    {
+      "number": "8",
+      "title": "Plans for 2026",
+      "sections": [
+        { "number": "8.1", "title": "Targets by segment", "words": 130, "brief": "Table of targets.", "must_mention": ["4% to 5%", "95% and 97%"],
+          "tables": [
+            {
+              "title": "Targets for 2026",
+              "groups": [{ "title": "", "span": 1 }, { "title": "Premium growth", "span": 2 }, { "title": "Combined ratio", "span": 2 }],
+              "columns": ["Segment", "Lowest", "Highest", "Best", "Worst"],
+              "rows": [
+                ["US home", "5%", "6%", "95%", "98%"],
+                ["US auto", "0%", "2%", "99%", "101%"],
+                ["US travel", "4%", "6%", "82%", "85%"],
+                ["EU home", "4%", "5%", "96%", "99%"],
+                ["EU auto", "4%", "6%", "94%", "97%"],
+                ["EU travel", "8%", "10%", "90%", "93%"],
+                ["Group", "4%", "5%", "95%", "97%"]
+              ]
+            }
+          ]
+        },
+        { "number": "8.2", "title": "Planned price changes for auto and home", "words": 120, "brief": "Confidential.", "must_mention": ["8%", "April 1, 2026", "7%", "July 1, 2026"] },
+        { "number": "8.3", "title": "US auto in the Northeast", "words": 130, "brief": "Confidential condition for stopping.", "must_mention": ["74%"] }
+      ]
+    },
+    {
+      "number": "9",
+      "title": "Customers and service",
+      "sections": [
+        { "number": "9.1", "title": "Customer satisfaction by segment", "words": 120, "brief": "Table.", "must_mention": ["satisfied"],
+          "tables": [
+            {
+              "title": "Customer satisfaction, from 0 to 10",
+              "groups": [{ "title": "", "span": 1 }, { "title": "Without a claim", "span": 2 }, { "title": "After a claim", "span": 2 }],
+              "columns": ["Segment", "2024", "2025", "2024", "2025"],
+              "rows": [
+                ["US home", "7.4", "7.5", "7.6", "8.2"],
+                ["US auto", "7.1", "7.0", "6.7", "6.6"],
+                ["US travel", "7.5", "7.6", "7.7", "7.9"],
+                ["EU home", "7.8", "7.9", "8.0", "8.1"],
+                ["EU auto", "7.9", "7.9", "8.0", "8.1"],
+                ["EU travel", "7.6", "7.9", "7.8", "8.5"]
+              ]
+            }
+          ]
+        },
+        { "number": "9.2", "title": "Why customers leave", "words": 140, "brief": "Reasons for leaving.", "must_mention": ["price"] },
+        { "number": "9.3", "title": "New products", "words": 140, "brief": "Changes to products in each segment.", "must_mention": ["plans"] }
+      ]
+    },
+    {
+      "number": "10",
+      "title": "Risks",
+      "sections": [
+        { "number": "10.1", "title": "What could change the results", "words": 130, "brief": "Main risks by segment.", "must_mention": ["hail"] },
+        { "number": "10.2", "title": "A severe but possible year", "words": 120, "brief": "Stress test with table.", "must_mention": ["1 in 20"],
+          "tables": [
+            {
+              "title": "Effect of a severe year on the underwriting result",
+              "groups": [{ "title": "", "span": 1 }, { "title": "United States", "span": 2 }, { "title": "European Union", "span": 2 }],
+              "columns": ["Product", "Normal year", "Severe year", "Normal year", "Severe year"],
+              "rows": [
+                ["Home", "$25m", "-$61m", "$5m", "-$24m"],
+                ["Auto", "-$7m", "-$48m", "$14m", "-$12m"],
+                ["Travel", "$22m", "$3m", "$15m", "-$9m"],
+                ["Total", "$40m", "-$106m", "$34m", "-$45m"]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

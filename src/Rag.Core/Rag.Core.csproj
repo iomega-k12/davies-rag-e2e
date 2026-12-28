@@ -4,6 +4,7 @@
     <PackageReference Include="PdfPig" />
     <PackageReference Include="PDFsharp-MigraDoc" />
     <PackageReference Include="Qdrant.Client" />
+    <PackageReference Include="Tabula" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Rag.Tests" />

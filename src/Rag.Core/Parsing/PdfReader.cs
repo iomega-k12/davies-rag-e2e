@@ -4,68 +4,76 @@ using UglyToad.PdfPig.DocumentLayoutAnalysis.WordExtractor;
 
 namespace Rag.Core.Parsing;
 
-/// <summary>Reads a PDF line by line. A PDF stores words and positions, not lines, paragraphs or headings.</summary>
+/// <summary>Reads a PDF line by line. A PDF stores words and positions, not lines, paragraphs, headings or tables.</summary>
 public static class PdfReader
 {
     // Positions are in points (72 per inch), measured from the bottom of the page.
     private const double FooterHeight = 60;
-    private const double SameLineTolerance = 2;
 
     // Lines of one paragraph are about 1.15 font sizes apart. A larger gap means a new paragraph.
     private const double ParagraphGap = 1.5;
 
-    public static ParsedDocument Read(string path)
+    /// <param name="findTables">False reads tables as ordinary text. Only the slice 4 sample does this, to show what goes wrong.</param>
+    public static ParsedDocument Read(string path, bool findTables = true)
     {
-        using var pdf = PdfDocument.Open(path);
+        using var pdf = PdfDocument.Open(path, TableReader.Options);
         var lines = new List<TextLine>();
+        var tables = new List<ParsedTable>();
         foreach (var page in pdf.GetPages())
-            AddPage(lines, page);
-        return new ParsedDocument(lines, pdf.NumberOfPages);
+        {
+            // PdfPig's default word finder can miss the space after a single digit, so "1 Events" becomes "1Events".
+            var words = page.GetWords(NearestNeighbourWordExtractor.Instance)
+                .Where(word => !string.IsNullOrWhiteSpace(word.Text) && WordLines.Baseline(word) > FooterHeight)
+                .ToList();
+            AddPage(lines, tables, page.Number, words, findTables ? TableReader.Read(pdf, page.Number, words) : []);
+        }
+        return new ParsedDocument(lines, pdf.NumberOfPages, tables);
     }
 
-    private static void AddPage(List<TextLine> lines, Page page)
+    private static void AddPage(
+        List<TextLine> lines, List<ParsedTable> tables, int page, List<Word> words, List<PageTable> pageTables)
     {
+        // Words inside a table are removed, so its figures aren't also stored as loose text.
+        var tableWords = pageTables.SelectMany(table => TableReader.WordsInside(table.Box, words)).ToHashSet();
+        var waiting = new Queue<PageTable>(pageTables);
         double? previousY = null;
-        foreach (var words in GroupIntoLines(page))
+
+        foreach (var line in WordLines.Group(words.Where(word => !tableWords.Contains(word))))
         {
-            var first = words[0].Letters[0];
-            var y = Baseline(words[0]);
-            var size = Math.Round(first.PointSize, 1);
+            var y = WordLines.Baseline(line[0]);
+            var followsTable = false;
+            while (waiting.TryPeek(out var table) && table.Box.Bottom > y)
+            {
+                AddTable(tables, waiting.Dequeue(), lines.Count);
+                followsTable = true;
+            }
+
+            var size = Math.Round(line[0].Letters[0].PointSize, 1);
 
             // At the top of a page there is no gap to measure. A finished sentence is the best sign of a new paragraph.
-            var startsParagraph = previousY is { } above
+            var startsParagraph = followsTable || (previousY is { } above
                 ? above - y > ParagraphGap * size
-                : lines.Count == 0 || lines[^1].Text[^1] is '.' or ':' or ';' or '?' or '!';
+                : lines.Count == 0 || lines[^1].Text[^1] is '.' or ':' or ';' or '?' or '!');
 
-            var isBold = words.All(word => word.FontName?.Contains("Bold", StringComparison.OrdinalIgnoreCase) == true);
-            lines.Add(new TextLine(string.Join(' ', words.Select(word => word.Text)), page.Number, size, isBold, startsParagraph));
+            lines.Add(new TextLine(string.Join(' ', line.Select(word => word.Text)), page, size, WordLines.AreBold(line), startsParagraph));
             previousY = y;
         }
+
+        while (waiting.TryDequeue(out var table))
+            AddTable(tables, table, lines.Count);
     }
 
-    private static IEnumerable<List<Word>> GroupIntoLines(Page page)
+    private static void AddTable(List<ParsedTable> tables, PageTable found, int afterLine)
     {
-        var line = new List<Word>();
-        // PdfPig's default word finder can miss the space after a single digit, so "1 Events" becomes "1Events".
-        var words = page.GetWords(NearestNeighbourWordExtractor.Instance)
-            .Where(word => !string.IsNullOrWhiteSpace(word.Text) && Baseline(word) > FooterHeight)
-            .OrderByDescending(Baseline);
-
-        foreach (var word in words)
+        // The rest of a table: on a later page, no text in between, and the same columns.
+        if (tables is [.., var last]
+            && last.AfterLine == afterLine
+            && last.Rows[^1].Page < found.Rows[0].Page
+            && last.Columns.SequenceEqual(found.Columns))
         {
-            if (line.Count > 0 && Baseline(line[0]) - Baseline(word) > SameLineTolerance)
-            {
-                yield return LeftToRight(line);
-                line = [];
-            }
-            line.Add(word);
+            tables[^1] = last with { Rows = [.. last.Rows, .. found.Rows] };
+            return;
         }
-
-        if (line.Count > 0)
-            yield return LeftToRight(line);
+        tables.Add(new ParsedTable(afterLine, found.Columns, found.Rows));
     }
-
-    private static List<Word> LeftToRight(List<Word> line) => [.. line.OrderBy(word => word.BoundingBox.Left)];
-
-    private static double Baseline(Word word) => word.Letters[0].StartBaseLine.Y;
 }

@@ -20,6 +20,8 @@ Add an EU policy and a restricted financial report, and make sure each user find
 | EU travel policy, `TR-100` | `eu-policies` | No | Yes | Yes |
 | Annual report 2025 | `financial` | No | No | Yes |
 
+Slice 4 added two more documents to each folder. The same rules apply to them, and the results below include them.
+
 The users are simulated. They are `us`, `eu` and `exec`, defined in `users.json`.
 
 ## How access works
@@ -81,7 +83,7 @@ Start with `AccessRules.cs`. It is the shortest and the most important.
 
 ## Steps to run
 
-1. Start Qdrant and store all three documents:
+1. Start Qdrant and store all the documents:
 
    ```powershell
    docker compose up -d
@@ -123,23 +125,26 @@ Start with `AccessRules.cs`. It is the shortest and the most important.
 Step 1:
 
 ```text
+...
 Stored  eu-policies/eu-travel.pdf: 20 pages, 35 chunks
 Stored  financial/annual-report.pdf: 21 pages, 34 chunks
+...
 Stored  us-policies/us-home.pdf: 21 pages, 35 chunks
-Done: 3 stored, 0 skipped
+...
+Done: 9 stored, 0 skipped
 ```
 
 The other steps:
 
 | Command | First result |
 |---|---|
-| Deductible, `us` | Home policy, 7.1 ($1,000) |
-| Deductible, `eu` | Travel policy, 9.3 (€100) |
-| Deductible, `exec` | Both: home 7.1, then travel 9.3 |
+| Deductible, `us` | US home policy, 7.1 ($1,000) |
+| Deductible, `eu` | EU home policy, 9.1 |
+| Deductible, `exec` | Policies of both regions, with US home 7.1 first |
 | Prices, `exec` | Annual report, 10.2 Planned price changes |
-| Prices, `us` | Only home policy sections. None answers the question |
-| `exec --product travel` | Travel policy, 9.3 |
-| `exec --category financial` | Only the annual report |
+| Prices, `us` | Only US policy sections. None answers the question |
+| `exec --product travel` | Only the two travel policies |
+| `exec --category financial` | Only the three financial reports |
 | `us --category financial` | No relevant results |
 
 The sample, shortened:
@@ -156,21 +161,22 @@ The sample, shortened:
   ...
 
 ===== Executive, product: any =====
-  0.598 | Northwind Mutual Home Insurance Policy | 7.1 Your deductible
-  0.542 | Northwind Mutual Travel Insurance Policy | 9.3 Your deductible
+  0.637 | Northwind Mutual Home Insurance Policy for Europe | 9.1 Your deductible
+  0.607 | Northwind Mutual Auto Insurance Policy | 6.3 Deductibles for each vehicle cover
   ...
 ===== Executive, product: travel =====
   0.542 | Northwind Mutual Travel Insurance Policy | 9.3 Your deductible
   ...
 ===== US business user, product: travel =====
-  No relevant results
+  0.508 | Northwind Mutual Travel Protection Policy | 3.1 The complete schedule of benefits
+  ...
 ```
 
 ## Acceptance checks
 
 | Check | How |
 |---|---|
-| Nobody gets a restricted result | Ask any question as `us` and `eu` with `--mode all`. Only their own policy appears |
+| Nobody gets a restricted result | Ask any question as `us` and `eu` with `--mode all`. Only policies of their own region appear |
 | The same question gives different results | Step 2 |
 | Filters narrow the results | Step 4 |
 | Filters never widen access | The last command in step 4 finds nothing |
@@ -196,7 +202,7 @@ Yes. Users are simulated here. In production, the sign-in supplies the role and 
 No. Search shows the closest text the user may see, even if it doesn't answer the question. Nothing hints that a better answer exists.
 
 **Why does a product filter hide the annual report?**
-The report covers the whole company, so it has no product. With `--product home`, only chunks marked as home are left. Use `--category financial` to search the report.
+The report covers the whole company, so it has no product. With `--product home`, only chunks marked as home are left. Use `--category financial` to search the reports.
 
 **Are an executive's keyword scores comparable between documents?**
 Only roughly. BM25 counts how rare a word is within each collection. "Flood" is common in the home policy and rare in the annual report, so the same match scores differently.

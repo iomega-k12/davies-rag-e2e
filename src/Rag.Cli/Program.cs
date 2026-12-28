@@ -15,9 +15,12 @@ const string Help = """
 
     Search options, before the question:
       --mode semantic|keyword|hybrid|all              How to search. The default is hybrid.
-      --product home|travel                           Only one product.
+      --product home|auto|travel                      Only one product.
       --category us_policy|eu_policy|financial        Only one category.
     """;
+
+// Without this, some consoles print "?" instead of "€".
+Console.OutputEncoding = System.Text.Encoding.UTF8;
 
 try
 {

@@ -71,7 +71,7 @@ try
     await ShowProductAsync(executive, "home");
     await ShowProductAsync(executive, "travel");
 
-    // The US user may not see the travel policy, and asking for that product doesn't change it.
+    // There are two travel policies. The US user finds only the US one, and asking for that product doesn't change it.
     await ShowProductAsync(usUser, "travel");
     return 0;
 

@@ -1,0 +1,283 @@
+{
+  "title": "Northwind Mutual Auto Insurance Policy",
+  "insurer": "Northwind Mutual",
+  "kind": "US auto insurance policy",
+  "style": "Write plain, realistic policy wording. Call the insurer \"we\" and the customer \"you\". Give amounts in US dollars.",
+  "page_format": "Letter",
+  "product_type": "auto",
+  "product_code": "AU-100",
+  "folder": "us-policies",
+  "facts": [
+    "The policy period is 6 months.",
+    "The policy covers private passenger cars, pickups and vans that weigh less than 10,000 pounds.",
+    "A newly bought vehicle is covered automatically for 14 days.",
+    "Collision and comprehensive cover pay up to the actual cash value of the vehicle.",
+    "A vehicle is a total loss when repairs would cost more than 75% of its actual cash value.",
+    "Custom equipment limit: $1,500 for each vehicle.",
+    "You must report an accident within 7 days, and a theft to the police within 24 hours.",
+    "We reply within 10 business days of receiving claim documents.",
+    "We pay within 30 days of agreeing the amount.",
+    "Towing after an accident is paid up to $150, and storage up to $40 for each day.",
+    "In an appraisal, each side chooses an appraiser within 20 days.",
+    "We give 10 days of written notice before cancelling for non-payment, and 30 days for any other reason.",
+    "We refund the unused premium within 21 days of cancellation.",
+    "Claims phone line: 1-800-555-0163, open 24 hours a day.",
+    "All discounts together can lower the premium by 30% at most.",
+    "Worked example: a $4,200 collision repair pays $3,700 after the $500 deductible.",
+    "Worked example: a car worth $16,000 with $12,400 of damage is a total loss, because the damage is above $12,000."
+  ],
+  "chapters": [
+    {
+      "number": "1",
+      "title": "About this policy",
+      "sections": [
+        { "number": "1.1", "title": "The agreement between us", "words": 150, "brief": "What the policy is, the promises on each side and the documents that form the contract.", "must_mention": ["AU-100"] },
+        { "number": "1.2", "title": "When and where you are covered", "words": 140, "brief": "The policy period and the territory.", "must_mention": ["6 months"] },
+        { "number": "1.3", "title": "Who is insured", "words": 150, "brief": "Named driver, family, permitted drivers, and who isn't insured.", "must_mention": [] }
+      ]
+    },
+    {
+      "number": "2",
+      "title": "Words with special meanings",
+      "sections": [
+        { "number": "2.1", "title": "Vehicle terms", "words": 180, "brief": "Define listed vehicle, trailer, custom equipment, total loss and actual cash value.", "must_mention": ["75%"] },
+        { "number": "2.2", "title": "People and claim terms", "words": 180, "brief": "Define relative, permission, accident, limit, deductible and proof of loss.", "must_mention": ["deductible"] }
+      ]
+    },
+    {
+      "number": "3",
+      "title": "Vehicles and drivers",
+      "sections": [
+        { "number": "3.1", "title": "Vehicles we insure", "words": 130, "brief": "Types of vehicle, listed vehicles and vehicle use, with a table of use classes.", "must_mention": ["10,000 pounds"],
+          "tables": [
+            {
+              "title": "Vehicle use classes",
+              "columns": ["Class", "Typical use", "Miles in a year", "Covered by the basic policy"],
+              "rows": [
+                ["Pleasure", "Shopping, visits and vacations", "Up to 7,500", "Yes"],
+                ["Commuter", "Driving to work or school", "Up to 15,000", "Yes"],
+                ["High mileage", "Long daily journeys", "Above 15,000", "Yes"],
+                ["Business", "Visits to customers", "Any", "Yes, but not deliveries"],
+                ["Farm", "Work on your own farm", "Any", "Yes"],
+                ["Delivery and ride sharing", "Carrying goods or passengers for pay", "Any", "No, add AU-130"]
+              ]
+            }
+          ]
+        },
+        { "number": "3.2", "title": "Newly bought and temporary vehicles", "words": 140, "brief": "Automatic cover for a new vehicle, and for a rental or a borrowed car.", "must_mention": ["14 days"] },
+        { "number": "3.3", "title": "Electric and hybrid vehicles", "words": 150, "brief": "Batteries, charging equipment, special repair needs.", "must_mention": ["battery"] }
+      ]
+    },
+    {
+      "number": "4",
+      "title": "Liability to other people",
+      "sections": [
+        { "number": "4.1", "title": "Bodily injury and property damage", "words": 140, "brief": "Injury to others and damage to their property, legal defense, and the limits table.", "must_mention": [],
+          "tables": [
+            {
+              "title": "Liability limits by level",
+              "columns": ["Level", "Injury to one person", "All injuries in one accident", "Property damage in one accident"],
+              "rows": [
+                ["Basic", "$50,000", "$100,000", "$50,000"],
+                ["Standard", "$100,000", "$300,000", "$100,000"],
+                ["Plus", "$250,000", "$500,000", "$150,000"],
+                ["Premium", "$500,000", "$1,000,000", "$250,000"]
+              ]
+            }
+          ]
+        },
+        { "number": "4.2", "title": "What liability cover doesn't pay", "words": 150, "brief": "Exclusions specific to liability.", "must_mention": [] }
+      ]
+    },
+    {
+      "number": "5",
+      "title": "Medical costs and uninsured drivers",
+      "sections": [
+        { "number": "5.1", "title": "Medical payments", "words": 120, "brief": "Medical costs for people in your vehicle, whoever caused the accident, with table.", "must_mention": ["3 years"],
+          "tables": [
+            {
+              "title": "Medical payments limits for each person",
+              "columns": ["Level", "Total limit", "Ambulance, within the total", "Funeral, within the total"],
+              "rows": [
+                ["Basic", "$2,000", "$500", "$1,000"],
+                ["Standard", "$5,000", "$1,000", "$2,500"],
+                ["Plus", "$10,000", "$1,500", "$5,000"],
+                ["Premium", "$25,000", "$2,500", "$7,500"]
+              ]
+            }
+          ]
+        },
+        { "number": "5.2", "title": "Uninsured and underinsured drivers", "words": 150, "brief": "What we pay when the driver at fault has no or too little insurance, or drives away.", "must_mention": ["24 hours"] }
+      ]
+    },
+    {
+      "number": "6",
+      "title": "Damage to your vehicle",
+      "sections": [
+        { "number": "6.1", "title": "Collision", "words": 130, "brief": "Damage from hitting something, whoever is at fault, and actual cash value.", "must_mention": ["actual cash value"] },
+        { "number": "6.2", "title": "Comprehensive", "words": 140, "brief": "Theft, fire, hail, flood, animals, glass.", "must_mention": ["hail"] },
+        { "number": "6.3", "title": "Deductibles for each vehicle cover", "words": 130, "brief": "Explain that deductible depends on cover and option, with worked example and table.", "must_mention": ["$4,200", "$3,700", "$500"],
+          "tables": [
+            {
+              "title": "Deductibles by cover",
+              "columns": ["Cover", "Low option", "Medium option", "High option"],
+              "rows": [
+                ["Collision", "$250", "$500", "$1,000"],
+                ["Comprehensive, except hail and glass", "$100", "$250", "$500"],
+                ["Hail", "$250", "$500", "$1,500"],
+                ["Glass replacement", "$50", "$100", "$250"],
+                ["Glass repair", "None", "None", "None"],
+                ["Theft of the whole vehicle", "$250", "$500", "$1,000"],
+                ["Custom equipment", "$100", "$100", "$100"]
+              ]
+            }
+          ]
+        },
+        { "number": "6.4", "title": "Custom equipment and belongings", "words": 120, "brief": "Limit for custom equipment and items not covered.", "must_mention": ["$1,500"] }
+      ]
+    },
+    {
+      "number": "7",
+      "title": "Extra help and optional cover",
+      "sections": [
+        { "number": "7.1", "title": "Rental car while yours is repaired", "words": 130, "brief": "Daily limits by vehicle class, with table.", "must_mention": ["rental"],
+          "tables": [
+            {
+              "title": "Rental car limits",
+              "columns": ["Class of your vehicle", "Limit for each day", "Most days", "Limit for each loss"],
+              "rows": [
+                ["Compact car", "$35", "30", "$1,050"],
+                ["Midsize car", "$45", "30", "$1,350"],
+                ["SUV or van", "$60", "30", "$1,800"],
+                ["Pickup", "$65", "30", "$1,950"],
+                ["Electric vehicle, any size", "$70", "45", "$3,150"]
+              ]
+            }
+          ]
+        },
+        { "number": "7.2", "title": "Towing and storage", "words": 110, "brief": "Towing and storage after an accident.", "must_mention": ["$150", "$40"] },
+        { "number": "7.3", "title": "Optional cover you can add", "words": 120, "brief": "The four optional covers with codes, limits and prices in a table.", "must_mention": ["AU-110", "AU-130"],
+          "tables": [
+            {
+              "title": "Optional cover",
+              "columns": ["Code", "Cover", "Limit", "Deductible", "Price for 6 months"],
+              "rows": [
+                ["AU-110", "Loan and lease gap", "$10,000 for each vehicle", "None", "$24"],
+                ["AU-120", "Roadside assistance", "$125 for each breakdown", "None", "$15"],
+                ["AU-130", "Delivery and ride sharing", "Same limits as the policy", "$1,000", "$145"],
+                ["AU-140", "New car replacement", "Price of a new car, in its first 2 years", "Same as collision", "$62"]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": "8",
+      "title": "What we don't cover",
+      "sections": [
+        { "number": "8.1", "title": "General exclusions", "words": 130, "brief": "Exclusions that apply to the entire policy.", "must_mention": ["wear"] },
+        { "number": "8.2", "title": "Business use, deliveries and sharing your car", "words": 130, "brief": "Which paid uses aren't covered and how to be covered.", "must_mention": ["AU-130"] }
+      ]
+    },
+    {
+      "number": "9",
+      "title": "Making a claim",
+      "sections": [
+        { "number": "9.1", "title": "What to do after an accident", "words": 140, "brief": "Steps at the scene and time limits, with table of deadlines.", "must_mention": ["7 days", "24 hours"],
+          "tables": [
+            {
+              "title": "Time limits for claims",
+              "columns": ["Step", "Who", "Time limit", "Starts from"],
+              "rows": [
+                ["Report an accident", "You", "7 days", "The accident"],
+                ["Report a theft to the police", "You", "24 hours", "When you notice it"],
+                ["Send proof of loss", "You", "60 days", "Our request"],
+                ["Reply to your documents", "We", "10 business days", "When we receive them"],
+                ["Pay the claim", "We", "30 days", "When we agree the amount"],
+                ["Ask for an appraisal", "You or we", "60 days", "Our offer"],
+                ["Start legal action", "You", "2 years", "The accident"]
+              ]
+            }
+          ]
+        },
+        { "number": "9.2", "title": "How we repair or replace your vehicle", "words": 130, "brief": "Choice of shop, parts, and total loss rule with worked example.", "must_mention": ["75%", "$16,000", "$12,400"] },
+        { "number": "9.3", "title": "Who receives the money", "words": 140, "brief": "Payment to owner, lender, shop, or injured person.", "must_mention": ["lender"] },
+        { "number": "9.4", "title": "Three worked examples", "words": 130, "brief": "Three examples with table showing loss, deductible and payment.", "must_mention": ["medium deductible option"],
+          "tables": [
+            {
+              "title": "Worked examples with the medium option",
+              "columns": ["Example", "Cover used", "Loss", "Deductible", "We pay"],
+              "rows": [
+                ["Your car after sliding on ice", "Collision", "$4,200", "$500", "$3,700"],
+                ["The parked car you hit", "Liability", "$2,900", "None", "$2,900"],
+                ["Hail on the roof and rear window", "Comprehensive", "$3,600", "$500", "$3,100"],
+                ["Your treatment after the third accident", "Medical payments", "$1,800", "None", "$1,800"],
+                ["Your car after the third accident", "Collision", "$6,400", "$500", "$5,900"]
+              ]
+            }
+          ]
+        },
+        { "number": "9.5", "title": "False claims", "words": 130, "brief": "What we do about fraud.", "must_mention": ["false"] },
+        { "number": "9.6", "title": "If we disagree", "words": 130, "brief": "Appraisal and legal action.", "must_mention": ["20 days"] }
+      ]
+    },
+    {
+      "number": "10",
+      "title": "Caring for your vehicle",
+      "sections": [
+        { "number": "10.1", "title": "Your duties", "words": 150, "brief": "Reasonable care, maintenance, keys.", "must_mention": ["keys"] },
+        { "number": "10.2", "title": "Safety recalls", "words": 120, "brief": "What to do when the manufacturer recalls.", "must_mention": ["recall"] },
+        { "number": "10.3", "title": "Bad weather", "words": 150, "brief": "Practical advice on hail, flood and ice.", "must_mention": ["hail"] }
+      ]
+    },
+    {
+      "number": "11",
+      "title": "Your premium",
+      "sections": [
+        { "number": "11.1", "title": "How we set your premium", "words": 110, "brief": "Factors and discount table.", "must_mention": ["discount"],
+          "tables": [
+            {
+              "title": "Discounts",
+              "columns": ["Discount", "Saving", "Applies to", "What we need"],
+              "rows": [
+                ["Safe driver, 3 years without an accident", "15%", "The whole premium", "Nothing, we check"],
+                ["More than one vehicle", "10%", "The whole premium", "Nothing, we check"],
+                ["Home policy with us", "8%", "The whole premium", "Your home policy number"],
+                ["Good student under 25", "7%", "Collision and liability", "A school report each year"],
+                ["Anti-theft device", "5%", "Comprehensive", "A receipt or photo"],
+                ["Payment in full", "4%", "The whole premium", "One payment before the start"]
+              ]
+            }
+          ]
+        },
+        { "number": "11.2", "title": "Paying your premium", "words": 120, "brief": "Payment choices, late payment.", "must_mention": ["10 days"] }
+      ]
+    },
+    {
+      "number": "12",
+      "title": "Changing or ending the policy",
+      "sections": [
+        { "number": "12.1", "title": "Changes you must tell us about", "words": 120, "brief": "Changes and when to report them.", "must_mention": ["30 days"] },
+        { "number": "12.2", "title": "Cancelling and refunds", "words": 100, "brief": "How either side can cancel, with refund table.", "must_mention": ["21 days"],
+          "tables": [
+            {
+              "title": "Refund when a policy is cancelled",
+              "columns": ["When it is cancelled", "You cancel", "We cancel"],
+              "rows": [
+                ["Before the policy starts", "100%", "100%"],
+                ["In the first month", "80%", "83%"],
+                ["In the second month", "62%", "67%"],
+                ["In the third month", "45%", "50%"],
+                ["In the fourth month", "28%", "33%"],
+                ["In the fifth month", "12%", "17%"],
+                ["In the sixth month", "0%", "0%"]
+              ]
+            }
+          ]
+        },
+        { "number": "12.3", "title": "Renewal", "words": 120, "brief": "How the policy renews.", "must_mention": ["6 months"] }
+      ]
+    }
+  ]
+}

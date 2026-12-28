@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using MigraDoc.DocumentObjectModel;
+using MigraDoc.DocumentObjectModel.Tables;
 using MigraDoc.Rendering;
 using PdfSharp.Fonts;
 
@@ -12,6 +13,11 @@ public static partial class DocumentPdfBuilder
     private const string CoverTitle = "CoverTitle";
     private const string CoverText = "CoverText";
     private const string ListItem = "ListItem";
+    private const string TableTitle = "TableTitle";
+    private const string TableText = "TableText";
+
+    // The first column holds the row labels, which are longer than the figures.
+    private const double FirstColumnWeight = 1.8;
 
     public static void Save(DocumentOutline outline, IReadOnlyDictionary<string, string> texts, string path)
     {
@@ -59,6 +65,17 @@ public static partial class DocumentPdfBuilder
         item.ParagraphFormat.TabStops.AddTabStop(Unit.FromCentimeter(1));
         item.ParagraphFormat.SpaceAfter = 6;
 
+        var tableTitle = document.Styles.AddStyle(TableTitle, StyleNames.Normal);
+        tableTitle.Font.Bold = true;
+        tableTitle.ParagraphFormat.KeepWithNext = true;
+        tableTitle.ParagraphFormat.SpaceBefore = 6;
+        tableTitle.ParagraphFormat.SpaceAfter = 4;
+
+        var tableText = document.Styles.AddStyle(TableText, StyleNames.Normal);
+        tableText.Font.Size = 9;
+        tableText.ParagraphFormat.SpaceBefore = 2;
+        tableText.ParagraphFormat.SpaceAfter = 2;
+
         var title = document.Styles.AddStyle(CoverTitle, StyleNames.Normal);
         title.Font.Size = 26;
         title.Font.Bold = true;
@@ -103,6 +120,8 @@ public static partial class DocumentPdfBuilder
             {
                 document.LastSection.AddParagraph($"{section.Number} {section.Title}", StyleNames.Heading2);
                 AddBody(document.LastSection, texts[section.Number]);
+                foreach (var table in section.Tables ?? [])
+                    AddTable(document.LastSection, table);
             }
         }
     }
@@ -124,6 +143,62 @@ public static partial class DocumentPdfBuilder
             paragraph.AddText(item.Groups["text"].Value);
         }
     }
+
+    private static void AddTable(Section target, OutlineTable source)
+    {
+        target.AddParagraph(source.Title, TableTitle);
+        var table = target.AddTable();
+        table.Borders.Width = 0.5;
+        table.Style = TableText;
+
+        var setup = target.PageSetup;
+        var width = setup.PageWidth.Point - setup.LeftMargin.Point - setup.RightMargin.Point;
+        var unit = width / (source.Columns.Length - 1 + FirstColumnWeight);
+        for (var i = 0; i < source.Columns.Length; i++)
+            table.AddColumn(Unit.FromPoint(i == 0 ? unit * FirstColumnWeight : unit));
+
+        if (source.Groups is { } groups)
+            AddGroupRow(table, groups, source.Columns);
+        AddRow(table, source.Columns.Select((name, i) => IsAlone(source.Groups, i) ? "" : name), isHeader: true);
+        foreach (var row in source.Rows)
+            AddRow(table, row, isHeader: false);
+
+        // Space after the table. MigraDoc has no setting for it.
+        target.AddParagraph().Format.SpaceAfter = 2;
+    }
+
+    private static void AddGroupRow(Table table, OutlineGroup[] groups, string[] columns)
+    {
+        var row = AddRow(table, [], isHeader: true);
+        var column = 0;
+        foreach (var group in groups)
+        {
+            var cell = row.Cells[column];
+            if (group.Title.Length == 0)
+                cell.MergeDown = 1;
+            else
+                cell.MergeRight = group.Span - 1;
+            cell.AddParagraph(group.Title.Length == 0 ? columns[column] : group.Title);
+            column += group.Span;
+        }
+    }
+
+    /// <summary>A header row is bold, shaded and repeated on every page the table reaches.</summary>
+    private static Row AddRow(Table table, IEnumerable<string> cells, bool isHeader)
+    {
+        var row = table.AddRow();
+        row.HeadingFormat = isHeader;
+        row.Format.Font.Bold = isHeader;
+        if (isHeader)
+            row.Shading.Color = Colors.LightGray;
+        foreach (var (i, text) in cells.Index())
+            row.Cells[i].AddParagraph(text);
+        return row;
+    }
+
+    /// <summary>A column without a group fills both header rows, so its name is already in the upper one.</summary>
+    private static bool IsAlone(OutlineGroup[]? groups, int column) =>
+        groups is not null && groups.SelectMany(group => Enumerable.Repeat(group.Title, group.Span)).ElementAt(column).Length == 0;
 
     [GeneratedRegex(@"^(?<mark>-|\d+\.)\s+(?<text>.+)$")]
     private static partial Regex ListLine { get; }

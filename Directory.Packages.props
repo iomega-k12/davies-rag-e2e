@@ -5,13 +5,14 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="OpenAI" Version="2.15.0" />
-    <!-- 0.1.14 is the version Tabula 1.0.1 (slice 4) was built against. -->
+    <!-- 0.1.14 is the version Tabula 1.0.1 was built against. Upgrade them together. -->
     <PackageVersion Include="PdfPig" Version="0.1.14" />
     <!-- Do not upgrade: 6.2.4 is the last stable MIT release. 6.5+ is AGPL or paid. -->
     <PackageVersion Include="PDFsharp-MigraDoc" Version="[6.2.4]" />
     <!-- Replaces the vulnerable 8.0.1 that MigraDoc 6.2.4 brings in. -->
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
     <PackageVersion Include="Qdrant.Client" Version="1.21.0" />
+    <PackageVersion Include="Tabula" Version="1.0.1" />
   </ItemGroup>
   <ItemGroup Label="Tests">
     <PackageVersion Include="xunit.v3" Version="4.0.4" />

@@ -1,0 +1,298 @@
+{
+  "title": "Northwind Mutual Home Insurance Policy for Europe",
+  "insurer": "Northwind Mutual",
+  "kind": "European home insurance policy",
+  "style": "Write plain, realistic policy wording in British spelling. Call the insurer \"we\" and the customer \"you\". Give amounts in euros.",
+  "page_format": "A4",
+  "product_type": "home",
+  "product_code": "HO-200",
+  "folder": "eu-policies",
+  "facts": [
+    "The policy period is 12 months.",
+    "Buildings limit: €400,000 for each event. Contents limit: €80,000 for each event.",
+    "The buildings limit is raised every year with the national building cost index.",
+    "If the contents are insured for less than 85% of their value, we reduce the payment in the same proportion.",
+    "Worked example: contents worth €80,000 but insured for €60,000 are insured for 75% of their value, so a €4,000 loss pays €3,000 before the deductible.",
+    "A home is unoccupied when nobody has lived in it for more than 45 days in a row.",
+    "Keep the heating at 12 degrees or more when you are away in winter.",
+    "You must report burglary to the police within 24 hours and any other loss to us within 5 working days.",
+    "We reply within 10 working days of receiving claim documents.",
+    "We pay within 14 days of agreeing the amount.",
+    "If an event makes your home unlivable, we pay for another home for up to 12 months.",
+    "You may withdraw within 14 days of receiving the policy and get a full refund.",
+    "You may cancel at the end of each policy period with 1 month of notice. After the first year, you may cancel at any time with 1 month of notice.",
+    "We give 60 days of written notice if we decide not to renew.",
+    "Legal action must start within 3 years of the loss.",
+    "Claims phone line: 00 800 555 0175, open 24 hours a day."
+  ],
+  "chapters": [
+    {
+      "number": "1",
+      "title": "About this policy",
+      "sections": [
+        { "number": "1.1", "title": "The agreement between us", "words": 130, "brief": "What the policy is and which documents form it.", "must_mention": ["HO-200"] },
+        { "number": "1.2", "title": "When and where you are covered", "words": 140, "brief": "Period, address, and cover away from home.", "must_mention": ["12 months"] },
+        { "number": "1.3", "title": "Who is insured", "words": 130, "brief": "Household members, students, guests, lodgers.", "must_mention": [] }
+      ]
+    },
+    {
+      "number": "2",
+      "title": "Words with special meanings",
+      "sections": [
+        { "number": "2.1", "title": "Property terms", "words": 140, "brief": "Buildings, contents, outbuildings, valuables, unoccupied.", "must_mention": ["45 days"] },
+        { "number": "2.2", "title": "Claim terms", "words": 150, "brief": "Event, sum insured, new value, current value, deductible.", "must_mention": [] }
+      ]
+    },
+    {
+      "number": "3",
+      "title": "Events we cover",
+      "sections": [
+        { "number": "3.1", "title": "Fire, lightning and explosion", "words": 130, "brief": "Fire cover, smoke, surge, exclusions.", "must_mention": ["smoke"] },
+        { "number": "3.2", "title": "Water from pipes", "words": 140, "brief": "Burst pipe, hidden leak, frost, exclusions.", "must_mention": ["12 degrees"] },
+        { "number": "3.3", "title": "Storm, hail and natural events", "words": 120, "brief": "Storm definition, hail, flood, snow, table with waiting periods.", "must_mention": ["63 kilometres"],
+          "tables": [
+            {
+              "title": "Natural events",
+              "columns": ["Event", "Waiting period", "Deductible", "Most we pay for each event"],
+              "rows": [
+                ["Storm and hail", "None", "€500", "€400,000"],
+                ["River flood", "30 days", "€2,000", "€200,000"],
+                ["Heavy rain and backflow from drains", "30 days", "€1,000", "€100,000"],
+                ["Earthquake", "30 days", "€4,000", "€400,000"],
+                ["Landslide", "30 days", "€2,000", "€200,000"],
+                ["Weight of snow", "30 days", "€1,000", "€200,000"]
+              ]
+            }
+          ]
+        },
+        { "number": "3.4", "title": "Burglary, robbery and vandalism", "words": 140, "brief": "Definition of burglary, forced entry, vandalism and bikes.", "must_mention": ["forced"] }
+      ]
+    },
+    {
+      "number": "4",
+      "title": "What we pay for",
+      "sections": [
+        { "number": "4.1", "title": "Buildings", "words": 130, "brief": "Rebuild cost, index, extra costs.", "must_mention": ["€400,000"] },
+        { "number": "4.2", "title": "Contents limits", "words": 130, "brief": "Contents limit and special limits by type, table.", "must_mention": ["€80,000"],
+          "tables": [
+            {
+              "title": "Special limits within the contents limit",
+              "columns": ["Type of contents", "Limit for each event", "Condition"],
+              "rows": [
+                ["Valuables, not in a safe", "€5,000", "Home was locked"],
+                ["Valuables in a locked safe", "€25,000", "Safe is fixed or weighs 200 kg"],
+                ["Cash", "€1,000", "Home was locked"],
+                ["Bicycles, each", "€1,500", "Locked to a fixed object"],
+                ["Contents of outbuildings", "€4,000", "Outbuilding was locked"],
+                ["Garden furniture and tools", "€2,500", "On your own land"],
+                ["Tools and equipment for work", "€6,000", "Used by you"],
+                ["Belongings of guests", "€2,000", "Guest has no insurance"],
+                ["Belongings away from home", "€8,000", "Inside a locked building"],
+                ["Damage from power surges", "€10,000", "Device was connected"],
+                ["Food in a freezer", "€500", "Power cut wasn't planned"]
+              ]
+            }
+          ]
+        },
+        { "number": "4.3", "title": "If your sum insured is too low", "words": 130, "brief": "Underinsurance rule and worked example.", "must_mention": ["85%", "75%", "€3,000"] },
+        { "number": "4.4", "title": "Living somewhere else and other costs", "words": 130, "brief": "Other costs with limits in a table.", "must_mention": ["12 months"],
+          "tables": [
+            {
+              "title": "Other costs we pay",
+              "columns": ["Cost", "Limit", "Longest time"],
+              "rows": [
+                ["Similar home for your family", "€2,500 for each month", "12 months"],
+                ["Staying with friends or family", "€40 for each day", "6 months"],
+                ["Lost rent from lodgers", "€800 for each month", "12 months"],
+                ["Storage of your furniture", "€300 for each month", "12 months"],
+                ["Moving costs", "€3,000 for each event", "None"],
+                ["Clearing and cleaning", "€10,000 for each event", "None"],
+                ["New locks after a burglary", "€1,000 for each event", "None"],
+                ["Emergency repairs", "€750 for each event", "None"]
+              ]
+            }
+          ]
+        },
+        { "number": "4.5", "title": "Glass and technical equipment", "words": 140, "brief": "Glass; solar panels; heating.", "must_mention": ["glass"] }
+      ]
+    },
+    {
+      "number": "5",
+      "title": "Liability to other people",
+      "sections": [
+        { "number": "5.1", "title": "When you are responsible for damage", "words": 120, "brief": "Private liability, limits table.", "must_mention": ["children"],
+          "tables": [
+            {
+              "title": "Liability limits",
+              "columns": ["Type of damage", "Limit for each event", "Deductible"],
+              "rows": [
+                ["Injury to people", "€5,000,000", "None"],
+                ["Damage to property", "€1,000,000", "€150"],
+                ["Damage to a rented home", "€300,000", "€150"],
+                ["Damage by children under 7", "€10,000", "€150"],
+                ["Lost keys of a rented building", "€15,000", "€150"],
+                ["Damage by a dog or other pet", "€500,000", "€250"],
+                ["Injury to a domestic worker", "€1,000,000", "None"]
+              ]
+            }
+          ]
+        },
+        { "number": "5.2", "title": "What liability cover doesn't include", "words": 130, "brief": "Exclusions for liability.", "must_mention": [] }
+      ]
+    },
+    {
+      "number": "6",
+      "title": "Special situations",
+      "sections": [
+        { "number": "6.1", "title": "Building work and renovation", "words": 140, "brief": "Notify, risks, contractor liability.", "must_mention": ["scaffolding"] },
+        { "number": "6.2", "title": "Working from home", "words": 140, "brief": "Office at home, equipment, visitors, stock.", "must_mention": ["visitors"] },
+        { "number": "6.3", "title": "Holiday homes and letting rooms", "words": 140, "brief": "Second homes, short lets.", "must_mention": ["guests"] }
+      ]
+    },
+    {
+      "number": "7",
+      "title": "What we don't cover",
+      "sections": [
+        { "number": "7.1", "title": "General exclusions", "words": 120, "brief": "Exclusions for all chapters.", "must_mention": ["wear"] },
+        { "number": "7.2", "title": "When nobody lives in your home", "words": 120, "brief": "Unoccupied rules table.", "must_mention": ["45 days"],
+          "tables": [
+            {
+              "title": "Rules while your home is empty",
+              "columns": ["Length of absence", "What you must do", "Burglary cover", "Water cover"],
+              "rows": [
+                ["Up to 3 days", "Lock doors and close windows", "Full", "Full"],
+                ["4 to 14 days", "Also turn off the water to machines", "Full", "Full"],
+                ["15 to 45 days", "Also have the home checked every week", "Full", "Full"],
+                ["46 to 90 days", "Also tell us in advance", "Half of the limit", "Full, if the water is off"],
+                ["More than 90 days", "Agree special terms with us", "None", "None"]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": "8",
+      "title": "If the building is shared",
+      "sections": [
+        { "number": "8.1", "title": "Flats in shared buildings", "words": 140, "brief": "Who insures what in an owners' association.", "must_mention": ["association"] },
+        { "number": "8.2", "title": "Tenants and landlords", "words": 130, "brief": "Landlord and tenant responsibilities.", "must_mention": ["landlord"] },
+        { "number": "8.3", "title": "Damage caused by neighbours", "words": 130, "brief": "What to do when neighbour causes damage.", "must_mention": ["neighbour"] }
+      ]
+    },
+    {
+      "number": "9",
+      "title": "Your deductible and optional cover",
+      "sections": [
+        { "number": "9.1", "title": "Your deductible", "words": 120, "brief": "Table by option and event.", "must_mention": ["deductible"],
+          "tables": [
+            {
+              "title": "Deductibles by option",
+              "columns": ["Event", "Option A", "Option B", "Option C"],
+              "rows": [
+                ["Fire, lightning and explosion", "€150", "€300", "€750"],
+                ["Water from pipes", "€250", "€500", "€1,000"],
+                ["Burglary and robbery", "€150", "€300", "€750"],
+                ["Glass", "None", "€50", "€100"],
+                ["Power surge", "€150", "€300", "€750"],
+                ["Change in premium", "None", "12% lower", "25% lower"]
+              ]
+            }
+          ]
+        },
+        { "number": "9.2", "title": "Optional cover you can add", "words": 120, "brief": "Optional covers with table.", "must_mention": ["HO-210", "HO-230"],
+          "tables": [
+            {
+              "title": "Optional cover",
+              "columns": ["Code", "Cover", "Limit", "Deductible", "Price for each year"],
+              "rows": [
+                ["HO-210", "Bicycles outside the home", "€4,000 for each bicycle", "€100", "€68"],
+                ["HO-220", "Accidental damage to contents", "€10,000 for each event", "€150", "€54"],
+                ["HO-230", "Legal help for home disputes", "€50,000 for each case", "€250", "€96"],
+                ["HO-240", "Home equipment breakdown", "€20,000 for each event", "€250", "€84"],
+                ["HO-250", "Garden and pool", "€15,000 for each event", "€200", "€47"]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": "10",
+      "title": "Making a claim",
+      "sections": [
+        { "number": "10.1", "title": "What to do after a loss", "words": 120, "brief": "Steps, deadline and phone.", "must_mention": ["24 hours", "5 working days"] },
+        { "number": "10.2", "title": "Proving and settling your claim", "words": 110, "brief": "Documents, times, table of deadlines.", "must_mention": ["€5,000"],
+          "tables": [
+            {
+              "title": "Steps in a claim",
+              "columns": ["Step", "Who", "Time limit"],
+              "rows": [
+                ["Report a burglary to the police", "You", "24 hours"],
+                ["Report any other loss to us", "You", "5 working days"],
+                ["Send the list of losses", "You", "30 days after the report"],
+                ["Reply to your documents", "We", "10 working days"],
+                ["Expert visit for larger losses", "We", "7 working days after the report"],
+                ["Pay the agreed amount", "We", "14 days"],
+                ["Start legal action", "You", "3 years after the loss"]
+              ]
+            }
+          ]
+        },
+        { "number": "10.3", "title": "Three worked examples", "words": 130, "brief": "Examples with table.", "must_mention": ["option B"],
+          "tables": [
+            {
+              "title": "Worked examples with option B",
+              "columns": ["Example", "Loss", "Deductible", "Limit that applies", "We pay"],
+              "rows": [
+                ["Burst hose, floor and carpet", "€3,800", "€500", "None", "€3,300"],
+                ["Stolen jewellery", "€7,400", "€300", "€5,000", "€5,000"],
+                ["Door broken by burglars", "€1,200", "None, same event", "None", "€1,200"],
+                ["Flooded cellar", "€18,500", "€2,000", "€200,000", "€16,500"]
+              ]
+            }
+          ]
+        },
+        { "number": "10.4", "title": "If we disagree", "words": 120, "brief": "Experts, ombudsman, court.", "must_mention": ["3 years"] }
+      ]
+    },
+    {
+      "number": "11",
+      "title": "Looking after your home",
+      "sections": [
+        { "number": "11.1", "title": "Your duties", "words": 140, "brief": "Maintenance, smoke alarms, locks, law.", "must_mention": ["smoke alarms"] },
+        { "number": "11.2", "title": "Preventing water damage", "words": 150, "brief": "Practical tips.", "must_mention": ["hose"] },
+        { "number": "11.3", "title": "Preventing burglary", "words": 140, "brief": "Practical tips on burglars.", "must_mention": ["burglars"] }
+      ]
+    },
+    {
+      "number": "12",
+      "title": "Your premium",
+      "sections": [
+        { "number": "12.1", "title": "How we set your premium", "words": 110, "brief": "Factors and zone table.", "must_mention": ["flood"],
+          "tables": [
+            {
+              "title": "Flood zones",
+              "columns": ["Zone", "How often a flood is expected", "Change in natural events premium", "What we need"],
+              "rows": [
+                ["1", "Less than once in 200 years", "None", "Nothing"],
+                ["2", "Once in 100 to 200 years", "15% higher", "Nothing"],
+                ["3", "Once in 10 to 100 years", "60% higher", "A valve in the drains"],
+                ["4", "More than once in 10 years", "Individual price", "A visit by our expert"]
+              ]
+            }
+          ]
+        },
+        { "number": "12.2", "title": "Paying your premium", "words": 130, "brief": "Annual or monthly, late payment.", "must_mention": ["reminder"] }
+      ]
+    },
+    {
+      "number": "13",
+      "title": "Changing or ending the policy",
+      "sections": [
+        { "number": "13.1", "title": "Your right to withdraw", "words": 120, "brief": "14 days.", "must_mention": ["14 days"] },
+        { "number": "13.2", "title": "Changes, cancellation and renewal", "words": 130, "brief": "Changes to report, notice.", "must_mention": ["60 days", "1 month"] }
+      ]
+    }
+  ]
+}
