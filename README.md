@@ -31,7 +31,7 @@ flowchart LR
     P[PDF] --> C[Chunks and<br/>embeddings] --> Q
 ```
 
-Two documents show all the parts, and how they work together step by step: [searching](docs/pre-rag-architecture.md) and [answering](docs/rag-post-rag/architecture.md).
+Two documents show all the parts, and how they work together step by step: [searching](docs/pre-rag-architecture.md) and [answering](docs/post-rag-architecture.md).
 
 **Status:** complete. Stage A is the search, and Stage B the assistant. It was built in 10 phases, and each has a branch that you can switch to. The [overview](docs/rag-post-rag/specs/overview.md) lists them all.
 
@@ -187,7 +187,7 @@ Stage B was built in phases, and each one has its own finished branch. In Claude
 | `tests` | Tests for the library and for the API. They need neither Azure nor Docker. Those of the user interface are in `src\ui\tests` |
 | `samples` | One single-file demo for each of slices 0 to 5, `06-grounded-answer.cs` for phase 1, `07-query-planning.cs` for phase 2, `08-reranking.cs` for phase 3, `09-guardrails.cs` for phase 4, `10-semantic-cache.cs` for phase 5, `11-sql-rag.cs` for phase 6 and `12-agentic-loop.cs` for phase 7 |
 | `data` | The PDFs, their texts, the test questions and the OCR language file |
-| `docs` | The [student guide](docs/student-guide.md), the [questions to try](docs/questions-to-try.md) and the [architecture diagrams](docs/pre-rag-architecture.md) |
+| `docs` | The [student guide](docs/student-guide.md), the [questions to try](docs/questions-to-try.md) and the architecture diagrams for [Stage A](docs/pre-rag-architecture.md) and [Stage B](docs/post-rag-architecture.md) |
 | `docs\pre-rag` | [Business](docs/pre-rag/business-requirements.md), [technical](docs/pre-rag/technical-requirements.md) and [non-functional](docs/pre-rag/non-functional-requirements.md) requirements, and the specifications |
 | `docs\rag-post-rag` | Stage B: [requirements](docs/rag-post-rag/requirements.md), [architecture](docs/rag-post-rag/architecture.md) and a specification for each phase |
 | `docs\plans` | The [plan for Stage B](docs/plans/stage-b-plan.md) |

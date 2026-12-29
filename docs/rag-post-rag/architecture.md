@@ -1,6 +1,6 @@
 # Architecture: Stage B (RAG and Post-RAG)
 
-**Status:** planned. This is the design after phase 10. Each phase adds a part, see the [overview](specs/overview.md).
+**Status:** built. This is the design after phase 10. More detailed diagrams, with the names of the classes, are in the [post-RAG architecture](../post-rag-architecture.md). Each phase adds a part, see the [overview](specs/overview.md).
 
 How documents are read, split and stored is in the [Stage A architecture](../pre-rag-architecture.md).
 
