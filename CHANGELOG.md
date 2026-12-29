@@ -5,6 +5,7 @@ The project has no numbered releases yet. Each entry is one slice, newest first.
 ## Unreleased
 
 ### Added
+- A step-by-step [student guide](docs/student-guide.md), and [questions to try](docs/questions-to-try.md) in the chat for every feature
 - The commands `/phase-00` to `/phase-10` and `/demo-prepare` for GitHub Copilot in VS Code, on every branch
 - Phase 10: `scripts\setup.ps1` starts the whole system on a computer that has only Docker. After that, `docker compose up -d` is enough
 - The databases and the first documents are stored by two jobs that run once. Each service waits until the ones it needs are ready, and has a memory limit
