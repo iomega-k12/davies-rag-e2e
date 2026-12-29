@@ -17,6 +17,10 @@ public sealed class Settings
     private const string RedisHostName = "REDIS_HOST";
     private const string RedisPortName = "REDIS_PORT";
 
+    private const string SqlHostName = "SQL_HOST";
+    private const string SqlPortName = "SQL_PORT";
+    private const string SqlReaderName = "SQL_READER_PASSWORD";
+
     private const string ScheduleName = "PIPELINE_SCHEDULE";
     private const string TimeZoneName = "PIPELINE_TIME_ZONE";
 
@@ -31,10 +35,17 @@ public sealed class Settings
     public int QdrantPort { get; }
     public string RedisHost { get; }
     public int RedisPort { get; }
+    public string SqlHost { get; }
+    public int SqlPort { get; }
+
+    /// <summary>The read-only login of the customer database. Only needed to ask it.</summary>
+    public string SqlReaderPassword => _sqlReader ?? throw new RagException($"Missing in .env: {SqlReaderName}. This creates it, and the customer database too: pwsh scripts\\database\\initialize.ps1");
+
     public string PipelineSchedule { get; }
     public string PipelineTimeZone { get; }
 
     private readonly string? _guard;
+    private readonly string? _sqlReader;
 
     private Settings(Dictionary<string, string> values)
     {
@@ -52,6 +63,10 @@ public sealed class Settings
         QdrantPort = ReadPort(values, QdrantPortName, 6334);
         RedisHost = values.GetValueOrDefault(RedisHostName) is { Length: > 0 } redis ? redis : "127.0.0.1";
         RedisPort = ReadPort(values, RedisPortName, 6379);
+
+        SqlHost = values.GetValueOrDefault(SqlHostName) is { Length: > 0 } sql ? sql : "127.0.0.1";
+        SqlPort = ReadPort(values, SqlPortName, 14330);
+        _sqlReader = values.GetValueOrDefault(SqlReaderName) is { Length: > 0 } reader ? reader : null;
 
         PipelineSchedule = values.GetValueOrDefault(ScheduleName) is { Length: > 0 } schedule ? schedule : "0 2 * * *";
         PipelineTimeZone = values.GetValueOrDefault(TimeZoneName) is { Length: > 0 } timeZone ? timeZone : "UTC";
@@ -85,7 +100,7 @@ public sealed class Settings
     /// <summary>A container has no .env file. Docker Compose passes its values as environment variables.</summary>
     private static Dictionary<string, string> ReadEnvironment()
     {
-        string[] names = [EndpointName, ApiKeyName, ChatName, EmbeddingName, GuardName, QdrantHostName, QdrantPortName, RedisHostName, RedisPortName, ScheduleName, TimeZoneName];
+        string[] names = [EndpointName, ApiKeyName, ChatName, EmbeddingName, GuardName, QdrantHostName, QdrantPortName, RedisHostName, RedisPortName, SqlHostName, SqlPortName, SqlReaderName, ScheduleName, TimeZoneName];
         return names
             .Select(name => (Name: name, Value: Environment.GetEnvironmentVariable(name)))
             .Where(setting => setting.Value is not null)

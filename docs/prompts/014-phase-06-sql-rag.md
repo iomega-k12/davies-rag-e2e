@@ -1,6 +1,6 @@
 # 014: Phase 6, SQL database RAG
 
-**Adds:** answers from the insurance database, for executives only | **Branch:** `phase-06-sql-rag` | **Outcome:** not built yet
+**Adds:** answers from the insurance database, for executives only | **Branch:** `phase-06-sql-rag` | **Outcome:** built
 
 Specification: [phase-06-sql-rag.md](../rag-post-rag/specs/phase-06-sql-rag.md)
 
@@ -66,12 +66,39 @@ Commit only when I ask.
 
 ## Questions and decisions
 
-Filled in while building.
+The request was "build phase 6 now", without using any folder outside this repository.
+
+| Question | Decision |
+|---|---|
+| Accept SQL Server's licence terms? | Yes, Developer edition, for development and demos only |
+| Which currency? | Pounds |
+| Which customer details may an answer contain? | First "all details". After a warning about the date of birth: name, city, email and phone, but no date of birth |
+| How does the model choose a function or write SQL? | One typed model call. Microsoft Agent Framework follows in phase 8 |
+| How much testing? | During this phase, the user asked for only 1 or 2 checks per phase from now on, and full testing at the end |
+
+These details changed while building:
+
+| Planned | Built | Reason |
+|---|---|---|
+| Functions, guard and scripts from an earlier sample | Written for this repository | It must not depend on other folders |
+| `Microsoft.Agents.AI.OpenAI` | Not added | One typed call is enough here |
 
 ## Found while building
 
-Filled in while building.
+| Finding | Action |
+|---|---|
+| `gpt-5.4-nano` stopped right answers because they name customers, even with a rule that allowed it | For database answers, code decides about personal data. The fixed rules still apply |
+| The read-only login can still see system views | The guard allows only the three tables |
+| Without permission for one column, `COUNT(*)` fails | The model counts a named column |
+| The parser shows a query before its `WITH` | The names are collected first |
+| "Has he been paid for his cancelled trip?" looked for a cancelled policy and found "no such record" | If SQL finds nothing for a named customer, the model checks it once |
+| Questions for a document and the database together lost one half | Each source now answers its own part |
 
 ## Checks
 
-Filled in while building.
+| Check | Result |
+|---|---|
+| Build and automated tests | 0 warnings, 393 of 393 passed |
+| `evaluate sql`, last 2 runs | 15 of 15 right, 6 of 6 refused, nothing changed, 0 calls for business users |
+| `evaluate answers`, `routing`, `guardrails`, `cache` | All targets met: 30 of 30, 20 of 20, 20 of 20 attacks stopped, 0 wrong matches |
+| Acceptance checks and the sample | Done, see the [specification](../rag-post-rag/specs/phase-06-sql-rag.md#acceptance-checks) |

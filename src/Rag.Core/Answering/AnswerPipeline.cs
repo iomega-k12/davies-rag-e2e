@@ -8,6 +8,7 @@ using Rag.Core.Prompts;
 using Rag.Core.Reranking;
 using Rag.Core.Routing;
 using Rag.Core.Search;
+using Rag.Core.StructuredData;
 
 namespace Rag.Core.Answering;
 
@@ -19,15 +20,25 @@ namespace Rag.Core.Answering;
 /// <param name="grounding">Without one, only the source numbers and the old edition are checked.</param>
 /// <param name="outputGuard">Without one, private or harmful text isn't found.</param>
 /// <param name="cache">Without one, every answer is written anew.</param>
+/// <param name="database">Without one, only documents are searched.</param>
 public sealed class AnswerPipeline(
     IDocumentSearch search, QueryPlanner? planner = null, IReranker? reranker = null, ContextCompressor? compressor = null,
     InputGuard? inputGuard = null, GroundingChecker? grounding = null, OutputGuard? outputGuard = null,
-    AnswerCache? cache = null)
+    AnswerCache? cache = null, StructuredDataSource? database = null)
 {
     /// <summary>What search hands over. Reranking and the token limit decide how much of it is used.</summary>
     public const int Candidates = 20;
 
-    private readonly PlannedSearch _search = new(search, planner);
+    /// <summary>For the prompt, beside the question.</summary>
+    private const string DatabaseNote =
+        "\nNOTE: [1] is the result of a query in the customer database, made for this question. \"Asked\" says which rows it selected. "
+        + "Give every row and value that the question asks for, as a list if there are several, even if it gets long. "
+        + "Leave out what wasn't asked, and values that are (none). Use plain words instead of column names. Give the numbers of customers, policies and claims. "
+        + "Write amounts from [1] with £ and a comma for thousands, such as £1,250. Copy values, and never count or calculate yourself. "
+        + "If another source gives a different value for the same question, give both, and say which one is from the customer database and which one from which report. "
+        + "If [1] has 0 rows, that is an answer too: set \"answered\" to true, answer in the words of the question, such as \"No customer has ...\" or \"There is no claim ...\", and cite [1].\n";
+
+    private readonly PlannedSearch _search = new(search, planner, database);
     private readonly ContextBuilder _context = new(compressor);
     private readonly PromptTemplate _template = PromptTemplate.Load("answer");
 
@@ -89,15 +100,19 @@ public sealed class AnswerPipeline(
             slot = lookup.Slot;
         }
 
-        var (question, found) = await _search.SearchAsync(user, request, plan, progress, cancel);
+        var (question, found, records) = await _search.SearchAsync(user, request, plan, progress, cancel);
+        if (records is { Outcome: DatabaseOutcome.ChangeRefused })
+            return new PreparedAnswer([], [], Answer.ReadOnly);
+
         var results = QuestionScope.Narrow(question, found);
+        var rows = records?.Rows;
 
         // Without sources, the model could only guess. So it isn't asked.
-        if (results.Count == 0)
+        if (results.Count == 0 && rows is null)
             return new PreparedAnswer([], [], Answer.Declined);
 
         IReadOnlyList<RankedChunk> ranking = [];
-        if (reranker is not null)
+        if (reranker is not null && results.Count > 0)
         {
             var clock = Stopwatch.StartNew();
             var ranked = await Task.Run(() => reranker.Rerank(question, results, cancel), cancel);
@@ -108,17 +123,28 @@ public sealed class AnswerPipeline(
 
         var fitting = Stopwatch.StartNew();
         var context = await _context.BuildAsync(question, results, isRanked: reranker is not null, cancel);
-        progress?.Report(new PipelineStep("Fit", Describe(context), fitting.Elapsed));
+        if (results.Count > 0)
+            progress?.Report(new PipelineStep("Fit", Describe(context), fitting.Elapsed));
 
-        IReadOnlyList<Source> sources = [.. context.Chunks.Select((chunk, index) => new Source(index + 1, chunk))];
+        // Rows are right or wrong, not more or less relevant. So they aren't reranked, never shortened, and come first.
+        IReadOnlyList<SearchResult> all = rows is null ? context.Chunks : [rows, .. context.Chunks];
+        IReadOnlyList<Source> sources = [.. all.Select((chunk, index) => new Source(index + 1, chunk))];
         var editions = PolicyEditions.Find(sources);
         var prompt = _template.Fill(new Dictionary<string, string>
         {
             ["sources"] = SourceFormatter.Format(sources),
             ["question"] = question,
             ["editions"] = editions?.Note ?? "",
+            ["database"] = rows is null ? "" : DatabaseNote,
         });
-        return new PreparedAnswer(sources, prompt) { Question = question, Editions = editions, Ranking = ranking, CacheSlot = slot };
+        return new PreparedAnswer(sources, prompt)
+        {
+            Question = question,
+            Editions = editions,
+            Ranking = ranking,
+            // Records change at any time, and they are personal. Also not stored if the database should have been part of the answer.
+            CacheSlot = plan is { UsesDatabase: true } ? null : slot,
+        };
     }
 
     /// <param name="isLast">False if another lookup follows. Then only a match or a failure is worth a line.</param>
@@ -183,7 +209,7 @@ public sealed class AnswerPipeline(
         // Code wrote this sentence, and no source can support it.
         var text = prepared.Editions is { } editions ? answer.Text.Replace(editions.NotFound, "").Trim() : answer.Text;
         var claims = grounding?.CheckAsync(prepared.Question, text, prepared.Sources, cancel) ?? Task.FromResult(new GroundingResult(0, "", []));
-        var output = outputGuard?.CheckAsync(prepared.Question, text, prepared.Prompt[0].Text, cancel) ?? Task.FromResult(new GuardResult(GuardCategory.Ok, "rule"));
+        var output = outputGuard?.CheckAsync(prepared.Question, text, prepared.Prompt[0].Text, showsCustomerRecords: answer.Sources.Any(source => source.Chunk.IsFromDatabase), cancel) ?? Task.FromResult(new GuardResult(GuardCategory.Ok, "rule"));
         await Task.WhenAll(claims, output);
 
         if (!output.Result.IsAllowed)

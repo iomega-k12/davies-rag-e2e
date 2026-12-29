@@ -8,7 +8,8 @@ using Rag.Core.Search;
 namespace Rag.Core.Routing;
 
 /// <summary>Completes a follow-up question, finds other words for it, and chooses where to search. All in one model call.</summary>
-public sealed class QueryPlanner(IChatClient model, FolderRules rules)
+/// <param name="hasDatabase">True if the customer database can be chosen too, by users who may see it.</param>
+public sealed class QueryPlanner(IChatClient model, FolderRules rules, bool hasDatabase = false)
 {
     /// <summary>Long answers in the chat add little to a follow-up question.</summary>
     private const int MessageLength = 800;
@@ -20,7 +21,7 @@ public sealed class QueryPlanner(IChatClient model, FolderRules rules)
     public async Task<QueryPlan> PlanAsync(
         UserAccess user, SearchRequest request, IReadOnlyList<ChatMessage> history, CancellationToken cancel = default)
     {
-        var allowed = SourceCatalog.For(user, request, rules);
+        var allowed = SourceCatalog.For(user, request, rules, hasDatabase);
         var everything = QueryPlan.Everything(request.Question, allowed) with { IsComplete = history.Count == 0 };
         if (allowed.Count == 0)
             return everything;

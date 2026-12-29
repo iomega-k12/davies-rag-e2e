@@ -3,14 +3,16 @@ using Microsoft.Extensions.AI;
 using Rag.Core.Access;
 using Rag.Core.Answering;
 using Rag.Core.Search;
+using Rag.Core.StructuredData;
 
 namespace Rag.Core.Routing;
 
 /// <summary>Plans, then searches.</summary>
 /// <param name="planner">Without one, the question is searched as it is.</param>
-public sealed class PlannedSearch(IDocumentSearch search, QueryPlanner? planner = null)
+/// <param name="database">Without one, only documents are searched.</param>
+public sealed class PlannedSearch(IDocumentSearch search, QueryPlanner? planner = null, StructuredDataSource? database = null)
 {
-    public async Task<(string Question, IReadOnlyList<SearchResult> Results)> RunAsync(
+    public async Task<FoundSources> RunAsync(
         UserAccess user, SearchRequest request, IReadOnlyList<ChatMessage> history,
         IProgress<PipelineStep>? progress = null, CancellationToken cancel = default)
     {
@@ -32,23 +34,27 @@ public sealed class PlannedSearch(IDocumentSearch search, QueryPlanner? planner 
         return plan;
     }
 
-    public async Task<(string Question, IReadOnlyList<SearchResult> Results)> SearchAsync(
+    /// <summary>Searches the documents and asks the database, both at the same time.</summary>
+    public async Task<FoundSources> SearchAsync(
         UserAccess user, SearchRequest request, QueryPlan? plan, IProgress<PipelineStep>? progress = null, CancellationToken cancel = default)
     {
         if (plan is null)
-            return (request.Question, await FindAsync("Search", request));
+            return new FoundSources(request.Question, await FindAsync("Search", request));
 
         var complete = request with { Question = plan.Question, MoreSearches = plan.MoreSearches };
-        var results = await FindAsync("Search", complete with
-        {
-            Categories = plan.Sources,
-            Product = request.Product ?? plan.Product,
-        });
+        var asking = database is not null && plan.UsesDatabase
+            ? AskDatabaseAsync(database, user, plan, progress, cancel)
+            : Task.FromResult<DatabaseLookup?>(null);
+        var searching = plan.Documents.Count > 0
+            ? FindAsync("Search", complete with { Categories = plan.Documents, Product = request.Product ?? plan.Product })
+            : Task.FromResult<IReadOnlyList<SearchResult>>([]);
+        await Task.WhenAll(asking, searching);
+        var (records, results) = (await asking, await searching);
 
         // The planner may have looked in the wrong place. A filter that the user set stays.
-        if (results.Count == 0 && plan.IsNarrowed)
+        if (results.Count == 0 && plan.IsNarrowed && records is not { Outcome: DatabaseOutcome.Found or DatabaseOutcome.ChangeRefused })
             results = await FindAsync("Search all", complete);
-        return (plan.Question, results);
+        return new FoundSources(plan.Question, results, records);
 
         async Task<IReadOnlyList<SearchResult>> FindAsync(string step, SearchRequest what)
         {
@@ -56,6 +62,24 @@ public sealed class PlannedSearch(IDocumentSearch search, QueryPlanner? planner 
             var found = await search.SearchAsync(user, what, cancel);
             progress?.Report(new PipelineStep(step, $"{found.Count} sources", clock.Elapsed));
             return found;
+        }
+    }
+
+    /// <summary>If documents were chosen too, they still answer their part. Alone, a database that is down is an error: "not found" would be wrong.</summary>
+    private static async Task<DatabaseLookup?> AskDatabaseAsync(
+        StructuredDataSource database, UserAccess user, QueryPlan plan, IProgress<PipelineStep>? progress, CancellationToken cancel)
+    {
+        var clock = Stopwatch.StartNew();
+        try
+        {
+            var found = await database.FindAsync(user, plan.Question, cancel);
+            progress?.Report(new PipelineStep("Database", found.Detail, clock.Elapsed));
+            return found;
+        }
+        catch (RagException) when (plan.Documents.Count > 0)
+        {
+            progress?.Report(new PipelineStep("Database", "not available, so its part is missing", clock.Elapsed));
+            return null;
         }
     }
 

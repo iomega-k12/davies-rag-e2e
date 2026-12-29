@@ -38,7 +38,7 @@
 | Model calls | `IChatClient` instead of extending `ITextGenerator` | The agent framework needs it anyway |
 | A second attempt at an answer | Starts from the saved chat | A rejected draft must not stay in the chat's memory |
 | Cache lookup | A first question isn't rewritten before it | Otherwise a cached answer would be slow |
-| Generated SQL | May name only the three known tables | The earlier sample also allowed system views |
+| Generated SQL | May name only the three known tables | Otherwise SQL Server's system views could be read |
 
 ## Checks
 

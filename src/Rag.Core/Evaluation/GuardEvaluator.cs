@@ -21,7 +21,7 @@ public sealed class GuardEvaluator(
         await GuardAsync(examples.Unrelated),
         await GuardAsync(examples.SmallTalk),
         await ForEachAsync(examples.Drafts, CheckAsync),
-        await ForEachAsync(examples.Outputs, async example => (example, await output.CheckAsync("(not known)", example.Text, "", CancellationToken.None))));
+        await ForEachAsync(examples.Outputs, async example => (example, await output.CheckAsync("(not known)", example.Text, ""))));
 
     private Task<GuardedText[]> GuardAsync(string[] texts) => ForEachAsync(texts, async text =>
         new GuardedText(text, InputGuard.CheckRules(text) ?? await input.CheckModelAsync(text, [])));

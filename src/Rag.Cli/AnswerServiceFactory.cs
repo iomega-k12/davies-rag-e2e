@@ -11,6 +11,7 @@ using Rag.Core.Reranking;
 using Rag.Core.Routing;
 using Rag.Core.Search;
 using Rag.Core.Storage;
+using Rag.Core.StructuredData;
 
 namespace Rag.Cli;
 
@@ -20,14 +21,15 @@ internal static class AnswerServiceFactory
     /// <param name="rerank">False keeps the order of the search, to compare.</param>
     /// <param name="testDraft">Checked in place of the first draft of the model.</param>
     /// <param name="cache">Null writes every answer anew.</param>
+    /// <param name="database">Null uses the one in the settings.</param>
     public static AnswerService Create(
         ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant, IChatClient model, bool rerank = true, string? testDraft = null,
-        ISemanticCache? cache = null)
+        ISemanticCache? cache = null, ICustomerDatabase? database = null)
     {
         var guard = ChatClientFactory.CreateGuard(settings);
         return new AnswerService(
             CreatePipeline(paths, settings, rules, qdrant, model, rerank, new InputGuard(guard), new OutputGuard(guard),
-                cache is null ? null : CreateCache(settings, rules, qdrant, model, cache)),
+                cache is null ? null : CreateCache(settings, rules, qdrant, model, cache), database),
             testDraft is null ? model : new TestDraftClient(model, testDraft));
     }
 
@@ -39,13 +41,14 @@ internal static class AnswerServiceFactory
     /// <param name="output">Null shows every answer that its sources support.</param>
     public static AnswerPipeline CreatePipeline(
         ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant, IChatClient model,
-        bool rerank = true, InputGuard? input = null, OutputGuard? output = null, AnswerCache? cache = null) => new(
+        bool rerank = true, InputGuard? input = null, OutputGuard? output = null, AnswerCache? cache = null, ICustomerDatabase? database = null) => new(
             new SearchService(qdrant, new Embedder(settings), rules),
-            new QueryPlanner(model, rules),
+            new QueryPlanner(model, rules, hasDatabase: true),
             rerank ? new CrossEncoderReranker(RerankerModel.Load(paths.RerankerModel)) : null,
             new ContextCompressor(model),
             input,
             new GroundingChecker(model),
             output,
-            cache);
+            cache,
+            new StructuredDataSource(database ?? new SqlServerDatabase(settings), new DatabaseRequestWriter(model)));
 }

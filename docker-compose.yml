@@ -29,6 +29,30 @@ services:
       timeout: 2s
       retries: 15
 
+  # The customer database. Run scripts\database\initialize.ps1 once: it creates the passwords, the tables and the data.
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2025-CU9-GDR1-ubuntu-24.04
+    restart: unless-stopped
+    environment:
+      # Accepts Microsoft's licence terms. The Developer edition is for development and demos, not for production.
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+      # Empty until the script has run. The other services then still start.
+      MSSQL_SA_PASSWORD: ${SQL_SA_PASSWORD:-}
+      SQL_READER_PASSWORD: ${SQL_READER_PASSWORD:-}
+    # Reachable from this machine only. 14330, because other projects often use the normal port 1433.
+    ports:
+      - "127.0.0.1:14330:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+      - ./scripts/database:/database:ro
+    healthcheck:
+      test: ["CMD-SHELL", "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q 'SELECT 1' > /dev/null"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
   # Starts only when asked, because it calls Azure: docker compose --profile pipeline up -d --build
   pipeline:
     profiles: [pipeline]
@@ -36,10 +60,13 @@ services:
     restart: unless-stopped
     depends_on: [qdrant]
     env_file: .env
-    # Inside Docker, Qdrant is reached by its service name. These two win over the values in .env.
+    # Inside Docker, Qdrant is reached by its service name. These values win over the values in .env.
     environment:
       QDRANT_HOST: qdrant
       QDRANT_PORT: "6334"
+      # The pipeline never uses the customer database, so it doesn't get the passwords from .env.
+      SQL_SA_PASSWORD: ""
+      SQL_READER_PASSWORD: ""
     # Read only: the pipeline can never change or delete a document.
     volumes:
       - ./data:/rag/data:ro
@@ -48,3 +75,4 @@ services:
 
 volumes:
   qdrant_data:
+  sqlserver_data:

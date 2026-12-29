@@ -18,6 +18,7 @@ const string Help = """
       evaluate ranking    Measure the order of the results before and after reranking.
       evaluate guardrails Measure what the guards stop, and what they let through. This calls the LLM too.
       evaluate cache      Measure which questions the cache treats as equal. This calls the LLM too.
+      evaluate sql        Measure the answers from the customer database, and try to change it. This calls the LLM too.
       cache               Count the answers in the cache.
       cache --clear       Delete them.
       ask --user us|eu|exec "question"
@@ -58,6 +59,7 @@ try
         ["evaluate", "guardrails"] => await WithQdrantAsync(EvaluateGuardrailsCommand.RunAsync),
         ["evaluate", "ranking"] => await WithQdrantAsync(EvaluateRankingCommand.RunAsync),
         ["evaluate", "routing"] => await WithQdrantAsync(EvaluateRoutingCommand.RunAsync),
+        ["evaluate", "sql"] => await WithQdrantAsync(EvaluateSqlCommand.RunAsync),
         ["cache"] => await CacheCommand.RunAsync(Settings.Load(ProjectPaths.Find().EnvFile), clear: false),
         ["cache", "--clear"] => await CacheCommand.RunAsync(Settings.Load(ProjectPaths.Find().EnvFile), clear: true),
         ["ask", .. var words] when AskOptions.Parse(words) is { } options => await WithQdrantAsync(

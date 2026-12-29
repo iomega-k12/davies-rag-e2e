@@ -17,7 +17,7 @@ internal static class EvaluateRoutingCommand
         var questions = TestQuestions.Load(paths.TestQuestions);
         await qdrant.HealthAsync();
 
-        var planner = new QueryPlanner(ChatClientFactory.Create(settings), rules);
+        var planner = new QueryPlanner(ChatClientFactory.Create(settings), rules, hasDatabase: true);
         var search = new SearchService(qdrant, new Embedder(settings), rules);
         var report = await new RoutingEvaluator(planner, search, routing, questions, rules, SimulatedUsers.Load()).RunAsync();
 

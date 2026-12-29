@@ -5,6 +5,8 @@ The project has no numbered releases yet. Each entry is one slice, newest first.
 ## Unreleased
 
 ### Added
+- Phase 6: executives can ask about customers, policies and claims in SQL Server, with seven fixed functions or generated SQL that is checked and shown
+- `scripts\database\initialize.ps1`, `evaluate sql`, and a read-only login that can't see dates of birth
 - Phase 5: a semantic cache in Redis. A repeated question is answered in 0.1 seconds, and one in other words in about 3
 - Answers are kept apart by access group, and become unusable when a document changes
 - `evaluate cache`, the `cache` command and `--no-cache`

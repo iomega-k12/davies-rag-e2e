@@ -63,7 +63,7 @@ public sealed class RoutingEvaluator(
 
     private async Task<IReadOnlyList<SearchResult>> SearchAsync(PlannedSearch planned, string user, string question)
     {
-        var (_, results) = await planned.RunAsync(users[user], new SearchRequest(question), []);
+        var results = (await planned.RunAsync(users[user], new SearchRequest(question), [])).Documents;
         foreach (var result in results.Where(result => !questions.MaySee(user, result.SourceFile)))
             _leaks.Add($"{user} saw {result.SourceFile}: {question}");
         return results;

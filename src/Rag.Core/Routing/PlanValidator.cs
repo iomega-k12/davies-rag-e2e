@@ -29,17 +29,20 @@ internal static class PlanValidator
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .Take(MoreSearches);
 
+        IReadOnlyList<DocumentSource> documents = [.. allowed.Where(source => !source.IsDatabase)];
+
         // Searching too much is only slow. Searching nothing would give a wrong "I don't know".
         var chosen = allowed.Where(source => draft.Sources?.Contains(source.Name) == true).ToList();
         if (chosen.Count == 0)
-            chosen = [.. allowed];
+            chosen = [.. documents];   // customer records are only read on purpose
+        var chosenDocuments = chosen.Where(source => !source.IsDatabase).ToList();
 
         // The financial reports have no product, so this filter would hide all of them.
-        var product = userProduct is null && chosen.All(source => source.Products.Contains(draft.Product)) ? draft.Product : null;
+        var product = userProduct is null && chosenDocuments.Count > 0 && chosenDocuments.All(source => source.Products.Contains(draft.Product)) ? draft.Product : null;
 
         return new QueryPlan(
             complete, [.. searches], [.. chosen.Select(source => source.Name)], product,
-            IsNarrowed: product is not null || chosen.Count < allowed.Count) { IsComplete = isComplete };
+            IsNarrowed: product is not null || chosenDocuments.Count < documents.Count) { IsComplete = isComplete };
 
         // "And the year before?" after a question about 2025 rightly becomes 2024.
         bool IsKnown(string value) => known.Contains(value)

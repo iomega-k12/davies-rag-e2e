@@ -134,12 +134,12 @@ The demo prompt comes first and the build prompt carries a clear "this starts a 
 | `src\Rag.Core\` | New folders: `Answering`, `Prompts`, `Routing`, `Reranking`, `Context`, `Guardrails`, `Caching`, `Federation`, `WebSearch`, `StructuredData`. One class per file, as in Stage A |
 | `src\api\Rag.Api\` | `Program.cs`, `Endpoints\`, `Agent\` (factory, context provider, tools), `Chats\`, `Health\`, `Dockerfile` |
 | `src\ui\` | React, Vite, JavaScript, CSS modules: `api\`, `components\`, `screens\`, `styles\tokens.css`, nginx, `Dockerfile` |
-| `scripts\database\` | Schema, seed data and logins, adapted from your SQL sample |
+| `scripts\database\` | Schema, seed data and logins |
 | `scripts\demo\` | Phase switching and preparation |
 | `tests\Rag.Tests\`, `tests\Rag.Api.Tests\` | Tests with fake models. They never call Azure, Serper or Open-Meteo |
 | `.claude\commands\` | The phase commands (new top-level folder, approved) |
 
-**Reused:** `SearchService`, `AccessRules`, `UserAccess`, `RankFusion`, `Settings`, `Embedder`, `FigureChecker`, `Evaluator`, `ErrorMessages` and `JsonLog` in `src`. From your SQL sample: the tools, `SqlGuard`, `SqlQueryTool` and the scripts. Model calls go through `IChatClient`, which the agent framework needs too.
+**Reused:** `SearchService`, `AccessRules`, `UserAccess`, `RankFusion`, `Settings`, `Embedder`, `FigureChecker`, `Evaluator`, `ErrorMessages` and `JsonLog` in `src`. Phase 6 was written without the external SQL sample. Model calls go through `IChatClient`, which the agent framework needs too.
 
 **New packages, versions checked when each phase starts:** Microsoft Agent Framework 1.29.0, EF Core 10 for SQL Server, SQL ScriptDom, NRedisStack, ONNX Runtime, ML Tokenizers, HTTP resilience, ASP.NET Core OpenAPI.
 

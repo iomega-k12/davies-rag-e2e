@@ -21,8 +21,11 @@ Find the message you see, or the closest one.
 |---|---|
 | `Can't reach Qdrant` | Run `docker compose up -d`. Then check `QDRANT_HOST` and `QDRANT_PORT`, if you set them |
 | `Can't reach Redis` | Run `docker compose up -d`. Then check `REDIS_HOST` and `REDIS_PORT`, if you set them. `ask` also works without Redis |
+| `Can't use the customer database` | Run `docker compose up -d`. The first time, run `pwsh scripts\database\initialize.ps1`. Only questions about customers need it |
+| `Missing in .env: SQL_READER_PASSWORD` | Run `pwsh scripts\database\initialize.ps1` |
+| SQL Server never becomes ready | If you changed or lost `SQL_SA_PASSWORD`, the stored database still has the old one. `docker compose rm -sf sqlserver`, then `docker volume rm enterprise-rag_sqlserver_data` deletes it. Then run the script again |
 | Docker can't connect, or mentions a missing pipe or daemon | Start Docker Desktop and wait until it is ready |
-| `port is already allocated` | Another program uses port 6333, 6334 or 6379. `docker ps` shows whether it is another Qdrant or Redis |
+| `port is already allocated` | Another program uses port 6333, 6334, 6379 or 14330. `docker ps` shows whether it is another Qdrant or Redis |
 | Compose can't find `.env` | Create it first. The pipeline container needs it |
 
 ## Storing documents
@@ -72,11 +75,12 @@ docker compose logs -f pipeline
 
 ## Start again from nothing
 
-This deletes everything stored in Qdrant. Your PDFs stay, and `ingest` stores them again:
+This deletes everything stored in Qdrant and the customer database. Your PDFs stay, and `ingest` stores them again:
 
 ```powershell
 docker compose --profile pipeline down -v
-docker compose up -d
+docker compose up -d qdrant redis
+pwsh scripts\database\initialize.ps1
 dotnet run --project src\Rag.Cli -- ingest
 ```
 

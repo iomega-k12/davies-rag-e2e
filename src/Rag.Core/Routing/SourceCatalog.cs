@@ -7,8 +7,19 @@ namespace Rag.Core.Routing;
 /// <summary>Lists the sources that this user may search. Code makes the list, so the model never hears of the others.</summary>
 public static class SourceCatalog
 {
-    public static IReadOnlyList<DocumentSource> For(UserAccess user, SearchRequest request, FolderRules rules) =>
+    private static readonly DocumentSource Database = new(DocumentSource.CustomerDatabase,
+        "Live records of single customers: their names and contact details, the policies they hold with type, status, end date, premium and limit, "
+        + "and their claims with status and amounts. Numbers start with CUS-, POL- or CLM-. "
+        + "Choose it for questions about such records, also to list, count or add them up. "
+        + "It can also compare them, for example by city, type or status. The reports of the company have some totals too: "
+        + "if a question about numbers, sums, averages or rankings of customers, policies or claims names no year, choose both. "
+        + "It doesn't say what a policy covers, and nothing about the results of the company.", []);
+
+    /// <param name="hasDatabase">False if there is no customer database to ask.</param>
+    public static IReadOnlyList<DocumentSource> For(UserAccess user, SearchRequest request, FolderRules rules, bool hasDatabase = false) =>
         [.. AccessRules.AllowedFolders(user, rules)
             .Where(folder => request.Category is null || folder.Category == request.Category)
-            .Select(folder => new DocumentSource(folder.Category, folder.Description, folder.Products))];
+            .Select(folder => new DocumentSource(folder.Category, folder.Description, folder.Products)),
+            // The user's filters are about documents. Whoever sets one doesn't want customer records.
+            .. hasDatabase && AccessRules.MaySeeCustomers(user) && request is { Category: null, Product: null } ? [Database] : Array.Empty<DocumentSource>()];
 }

@@ -35,7 +35,7 @@ public class PromptTests
     public void The_answer_template_can_be_loaded_and_filled()
     {
         var messages = PromptTemplate.Load("answer").Fill(
-            new Dictionary<string, string> { ["sources"] = "S", ["question"] = "Flood?", ["editions"] = "" });
+            new Dictionary<string, string> { ["sources"] = "S", ["question"] = "Flood?", ["editions"] = "", ["database"] = "" });
 
         Assert.DoesNotContain("{{", string.Concat(messages.Select(message => message.Text)));
     }

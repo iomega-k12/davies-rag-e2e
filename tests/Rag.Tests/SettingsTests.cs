@@ -44,6 +44,16 @@ public sealed class SettingsTests : IDisposable
     }
 
     [Fact]
+    public void The_database_password_is_only_missed_when_it_is_needed()
+    {
+        var settings = Load(Azure);
+
+        Assert.Equal(("127.0.0.1", 14330), (settings.SqlHost, settings.SqlPort));
+        Assert.Contains("SQL_READER_PASSWORD", Assert.Throws<RagException>(() => settings.SqlReaderPassword).Message);
+        Assert.Equal("secret", Load($"{Azure}\nSQL_READER_PASSWORD=secret").SqlReaderPassword);
+    }
+
+    [Fact]
     public void An_invalid_port_is_reported_by_name_only()
     {
         var error = Assert.Throws<RagException>(() => Load($"{Azure}\nQDRANT_PORT=wrong"));

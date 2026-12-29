@@ -5,14 +5,20 @@ namespace Rag.Core.Routing;
 /// <param name="MoreSearches">Up to 2 versions in the words that insurance documents use.</param>
 /// <param name="Sources">Names from the <see cref="SourceCatalog"/>.</param>
 /// <param name="Product">A filter that the question implies, or null.</param>
-/// <param name="IsNarrowed">True if the planner left something out that the user may see.</param>
+/// <param name="IsNarrowed">True if the planner left out documents that the user may see.</param>
 public sealed record QueryPlan(
     string Question, IReadOnlyList<string> MoreSearches, IReadOnlyList<string> Sources, string? Product, bool IsNarrowed)
 {
     /// <summary>False if the question may still need the chat before it, such as "What about travel?". Then its answer can't be reused.</summary>
     public bool IsComplete { get; init; } = true;
 
-    /// <summary>The question as it is, in everything the user may see.</summary>
+    /// <summary>True if the customer database is asked too.</summary>
+    public bool UsesDatabase => Sources.Contains(DocumentSource.CustomerDatabase);
+
+    /// <summary>The sources that are searched in Qdrant.</summary>
+    public IReadOnlyList<string> Documents => [.. Sources.Where(source => source != DocumentSource.CustomerDatabase)];
+
+    /// <summary>The question as it is, in all documents the user may see. Customer records are only read if a plan asks for them.</summary>
     public static QueryPlan Everything(string question, IReadOnlyList<DocumentSource> allowed) =>
-        new(question, [], [.. allowed.Select(source => source.Name)], null, IsNarrowed: false);
+        new(question, [], [.. allowed.Where(source => !source.IsDatabase).Select(source => source.Name)], null, IsNarrowed: false);
 }

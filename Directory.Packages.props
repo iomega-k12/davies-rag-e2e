@@ -5,12 +5,15 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Cronos" Version="0.13.0" />
-    <!-- The version that Microsoft Agent Framework 1.29.0 uses, which is added in phase 6. -->
+    <!-- Version 10 belongs to .NET 10. -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+    <!-- The version that Microsoft Agent Framework 1.29.0 uses, which is added in phase 8. -->
     <PackageVersion Include="Microsoft.Extensions.AI" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.1" />
     <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
     <PackageVersion Include="Microsoft.ML.Tokenizers" Version="3.0.0" />
     <PackageVersion Include="Microsoft.ML.Tokenizers.Data.O200kBase" Version="3.0.0" />
+    <PackageVersion Include="Microsoft.SqlServer.TransactSql.ScriptDom" Version="180.154.0" />
     <PackageVersion Include="NRedisStack" Version="1.9.0" />
     <PackageVersion Include="OpenAI" Version="2.15.0" />
     <!-- 0.1.14 is the version Tabula 1.0.1 was built against. Upgrade them together. -->

@@ -3,9 +3,14 @@ using Rag.Core.Configuration;
 
 namespace Rag.Core.Access;
 
-/// <summary>Decides what a user may see. Both methods are always used, so one mistake isn't enough to leak a document.</summary>
+/// <summary>Decides what a user may see. For documents, two layers are always used, so one mistake isn't enough to leak a document.</summary>
 public static class AccessRules
 {
+    private const string CustomerDatabaseRole = "executive";
+
+    /// <summary>The customer database holds personal data, so business users never see it.</summary>
+    public static bool MaySeeCustomers(UserAccess user) => user.Role == CustomerDatabaseRole;
+
     /// <summary>The first layer: only the folders this user may see are searched at all.</summary>
     public static IReadOnlyList<FolderRule> AllowedFolders(UserAccess user, FolderRules rules) =>
         [.. rules.All.Where(rule =>

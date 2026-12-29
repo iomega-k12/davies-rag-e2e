@@ -12,6 +12,9 @@ public sealed record Answer(bool Answered, string Text, IReadOnlyList<Source> So
 
     public static Answer Declined { get; } = new(false, NotFound, []);
 
+    /// <summary>The user asked to change customer records. Saying so is more useful than "not found".</summary>
+    public static Answer ReadOnly { get; } = new(false, "I can only read the customer database. I can't change anything in it, and nothing was changed.", []);
+
     /// <summary>True if a guard stopped the question or the answer. Then it isn't kept in the chat either.</summary>
     public bool IsStopped { get; init; }
 

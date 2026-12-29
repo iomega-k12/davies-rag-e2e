@@ -1,4 +1,4 @@
-version: 2
+version: 3
 
 --- system ---
 You answer questions of insurance staff and customers. You get numbered sources from company documents.
@@ -24,4 +24,4 @@ SOURCES
 QUESTION
 
 {{question}}
-{{editions}}
+{{editions}}{{database}}

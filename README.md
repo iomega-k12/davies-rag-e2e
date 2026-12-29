@@ -25,7 +25,7 @@ flowchart LR
 
 The [architecture](docs/pre-rag-architecture.md) shows all the parts, and how they work together step by step.
 
-**Status:** Stage A, the search, is complete. Stage B, an assistant that writes checked answers from the results, is being built in 10 phases. Phases 1 to 5 are ready to try: written answers with sources, follow-up questions, a reranker, checks for attacks and mistakes, and a cache for repeated questions. The [overview](docs/rag-post-rag/specs/overview.md) lists them all.
+**Status:** Stage A, the search, is complete. Stage B, an assistant that writes checked answers from the results, is being built in 10 phases. Phases 1 to 6 are ready to try: written answers with sources, follow-up questions, a reranker, checks for attacks and mistakes, a cache for repeated questions, and answers from a customer database. The [overview](docs/rag-post-rag/specs/overview.md) lists them all.
 
 All 10 sample documents are synthetic. The insurer "Northwind Mutual" and everything in its documents are fictional.
 
@@ -49,7 +49,13 @@ Run these commands from the repository's root folder.
 2. Start Qdrant, the vector database, and Redis, the cache:
 
    ```powershell
-   docker compose up -d
+   docker compose up -d qdrant redis
+   ```
+
+   For questions about customers, also create the database once. This starts SQL Server and accepts its licence terms, for development and demos only:
+
+   ```powershell
+   pwsh scripts\database\initialize.ps1
    ```
 
 3. Store the sample documents. This calls Azure and takes about 30 seconds:
@@ -103,6 +109,7 @@ Start each one with `dotnet run --project src\Rag.Cli --`.
 | `evaluate ranking` | Measures the order of the results before and after reranking |
 | `evaluate guardrails` | Measures what the guards stop, and what they let through |
 | `evaluate cache` | Measures which questions the cache treats as equal |
+| `evaluate sql` | Measures the answers from the customer database, and tries to change it |
 | `cache` | Counts the stored answers. `cache --clear` deletes them |
 | `purge` | Counts the hidden chunks. `purge --yes` deletes them for good |
 | `schedule` | Runs `ingest` now and then every day, until you stop it |

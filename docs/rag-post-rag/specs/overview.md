@@ -22,7 +22,7 @@ Stage A finds pieces of text. Stage B gives them to a language model to write an
 | [3: Reranking and context](phase-03-rerank-context.md) | Better order, and fitting long results | `phase-03-rerank-context` | Built |
 | [4: Guardrails](phase-04-guardrails.md) | Safe questions and checked answers | `phase-04-guardrails` | Built |
 | [5: Semantic cache](phase-05-semantic-cache.md) | Reusing answers to similar questions | `phase-05-semantic-cache` | Built |
-| [6: SQL database RAG](phase-06-sql-rag.md) | Answers from customer, policy and claim data | `phase-06-sql-rag` | Planned |
+| [6: SQL database RAG](phase-06-sql-rag.md) | Answers from customer, policy and claim data | `phase-06-sql-rag` | Built |
 | [7: Agentic federation](phase-07-agentic-federation.md) | Online search, combined sources, repeated search | `phase-07-agentic-federation` | Planned |
 | [8: REST API](phase-08-rest-api.md) | An agent as a service, with streaming and saved chats | `phase-08-rest-api` | Planned |
 | [9: React UI](phase-09-react-ui.md) | The assistant in a browser | `phase-09-react-ui` | Planned |

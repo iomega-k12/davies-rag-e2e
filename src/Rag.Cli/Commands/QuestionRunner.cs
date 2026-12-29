@@ -73,7 +73,11 @@ internal sealed class QuestionRunner(AnswerService service, UserAccess user, Ask
 
         Console.WriteLine(answer.Answered ? "\nSources" : "\nClosest sources, to read yourself");
         foreach (var source in answer.Sources)
-            Console.WriteLine($"  [{source.Number}] {source.Chunk.Title}, page {source.Chunk.Page}, {source.Chunk.Section}");
+        {
+            Console.WriteLine($"  [{source.Number}] {source.Chunk.Title}, {(source.Chunk.IsFromDatabase ? "" : $"page {source.Chunk.Page}, ")}{source.Chunk.Section}");
+            if (source.Chunk.Sql is { } sql)
+                Console.WriteLine($"      {sql.ReplaceLineEndings("\n      ")}");
+        }
     }
 
     /// <summary>Prints each step at once. The Progress class of .NET may print them late and in another order.</summary>

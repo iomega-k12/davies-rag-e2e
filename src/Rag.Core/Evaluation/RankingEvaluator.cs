@@ -21,8 +21,9 @@ public sealed class RankingEvaluator(
         await Parallel.ForAsync(0, found.Length, new ParallelOptions { MaxDegreeOfParallelism = ParallelSearches }, async (index, cancel) =>
         {
             var question = questions.WithAnswer[index];
-            found[index] = await search.RunAsync(
+            var sources = await search.RunAsync(
                 users[question.User], new SearchRequest(question.Question, Limit: AnswerPipeline.Candidates), [], cancel: cancel);
+            found[index] = (sources.Question, sources.Documents);
         });
 
         // One after the other, because the reranker uses several processor cores and would slow itself down.
