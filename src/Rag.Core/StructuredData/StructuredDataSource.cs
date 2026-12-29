@@ -80,6 +80,7 @@ public sealed class StructuredDataSource(ICustomerDatabase database, DatabaseReq
             ChunkStrategy: SearchResult.DatabaseStrategy, SourceFile: "", Region: "Global")
         {
             Sql = request.Action == DatabaseAction.Query ? request.Sql : null,
+            Table = table,
         };
     }
 }

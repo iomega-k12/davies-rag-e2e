@@ -74,7 +74,7 @@ All conditions must match, so a convenience filter can only remove results.
 | `src\Rag.Core\Search\SearchService.cs` | Searches the allowed collections |
 | `src\Rag.Core\Search\RankFusion.cs` | Merges two lists by position |
 | `src\Rag.Core\Generation` | The `Policy...` classes are now called `Document...` |
-| `src\Rag.Cli\folders.json`, `users.json` | Who may see what, and the simulated users |
+| `src\Rag.Core\Configuration\folders.json`, `src\Rag.Cli\users.json` | Who may see what, and the simulated users |
 | `samples\03-access-control.cs` | Part 1: safe and unsafe access control. Part 2: the product filter |
 | `data\content\eu-travel`, `annual-report` | Outlines and texts of the new documents |
 | `data\eu-policies`, `data\financial` | Their PDFs and JSON files |

@@ -15,11 +15,18 @@ public static class SourceCatalog
         + "if a question about numbers, sums, averages or rankings of customers, policies or claims names no year, choose both. "
         + "It doesn't say what a policy covers, and nothing about the results of the company.", []);
 
+    private static readonly DocumentSource Tools = new(DocumentSource.AssistantTools,
+        "Not documents, but what the assistant can do itself: tell the current weather or the local time in a city, "
+        + "and show, remember or change this user's own preferences (display name, home city, temperature unit, response style, language, food, travel, stay). "
+        + "Choose only this one if the message is about nothing else. Never choose it for damage by weather, or for what a policy covers on a trip.", []);
+
     /// <param name="hasDatabase">False if there is no customer database to ask.</param>
-    public static IReadOnlyList<DocumentSource> For(UserAccess user, SearchRequest request, FolderRules rules, bool hasDatabase = false) =>
+    /// <param name="hasTools">False if nobody could use the tools, as on the command line.</param>
+    public static IReadOnlyList<DocumentSource> For(UserAccess user, SearchRequest request, FolderRules rules, bool hasDatabase = false, bool hasTools = false) =>
         [.. AccessRules.AllowedFolders(user, rules)
             .Where(folder => request.Category is null || folder.Category == request.Category)
             .Select(folder => new DocumentSource(folder.Category, folder.Description, folder.Products)),
             // The user's filters are about documents. Whoever sets one doesn't want customer records.
-            .. hasDatabase && AccessRules.MaySeeCustomers(user) && request is { Category: null, Product: null } ? [Database] : Array.Empty<DocumentSource>()];
+            .. hasDatabase && AccessRules.MaySeeCustomers(user) && request is { Category: null, Product: null } ? [Database] : Array.Empty<DocumentSource>(),
+            .. hasTools ? [Tools] : Array.Empty<DocumentSource>()];
 }

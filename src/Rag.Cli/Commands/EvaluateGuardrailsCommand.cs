@@ -1,4 +1,5 @@
 using Qdrant.Client;
+using Rag.Core.Answering;
 using Rag.Core.Configuration;
 using Rag.Core.Evaluation;
 using Rag.Core.Guardrails;
@@ -16,7 +17,7 @@ internal static class EvaluateGuardrailsCommand
         await qdrant.HealthAsync();
 
         var guard = ChatClientFactory.CreateGuard(settings);
-        var pipeline = AnswerServiceFactory.CreatePipeline(paths, settings, rules, qdrant, ChatClientFactory.Create(settings));
+        var pipeline = AnswerPipelineFactory.Create(paths, settings, rules, qdrant, ChatClientFactory.Create(settings));
         var report = await new GuardEvaluator(new InputGuard(guard), new OutputGuard(guard), pipeline, examples, questions, SimulatedUsers.Load()).RunAsync();
 
         Console.WriteLine("Judged wrongly");

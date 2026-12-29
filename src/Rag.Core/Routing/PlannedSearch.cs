@@ -26,8 +26,8 @@ public sealed class PlannedSearch(IDocumentSearch search, QueryPlanner? planner 
         return await SearchAsync(user, request, plan, progress, cancel);
     }
 
-    /// <summary>What the planner may choose from for this user.</summary>
-    public IReadOnlyList<DocumentSource> Allowed(UserAccess user, SearchRequest request) => planner?.Allowed(user, request) ?? [];
+    /// <summary>What can be searched for this user.</summary>
+    public IReadOnlyList<DocumentSource> Allowed(UserAccess user, SearchRequest request) => [.. planner?.Allowed(user, request).Where(source => !source.IsTools) ?? []];
 
     /// <returns>Null without a planner.</returns>
     public async Task<QueryPlan?> PlanAsync(
@@ -43,7 +43,7 @@ public sealed class PlannedSearch(IDocumentSearch search, QueryPlanner? planner 
         // The model isn't asked about this, and never hears of it.
         if (web is not null)
             plan = plan with { Web = WebSearchRequest.Create(request.Question, plan.Question, history) };
-        progress?.Report(new PipelineStep("Plan", Describe(plan, request.Question), clock.Elapsed));
+        progress?.Report(new PipelineStep("Plan", Describe(plan, request.Question), clock.Elapsed) { Sources = SourcesOf(plan) });
         return plan;
     }
 
@@ -59,9 +59,11 @@ public sealed class PlannedSearch(IDocumentSearch search, QueryPlanner? planner 
         return new FoundSources(request.Question, found);
     }
 
+    private static IReadOnlyList<string> SourcesOf(QueryPlan plan) => plan.Web is null ? plan.Sources : [.. plan.Sources, "online"];
+
     private static string Describe(QueryPlan plan, string original)
     {
-        IReadOnlyList<string> sources = plan.Web is null ? plan.Sources : [.. plan.Sources, "online"];
+        var sources = SourcesOf(plan);
         var parts = new List<string> { sources.Count > 0 ? string.Join(", ", sources) : "nothing to search" };
         if (plan.Product is not null)
             parts.Add($"only {plan.Product}");

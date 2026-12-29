@@ -1,4 +1,5 @@
 using Qdrant.Client;
+using Rag.Core.Answering;
 using Rag.Core.Caching;
 using Rag.Core.Configuration;
 using Rag.Core.Embeddings;
@@ -19,7 +20,7 @@ internal static class EvaluateCacheCommand
         await using var redis = await RedisSemanticCache.ConnectAsync(settings, Lifetime);
         await redis.CountAsync();   // a clear message if Redis is down
 
-        var cache = AnswerServiceFactory.CreateCache(settings, rules, qdrant, ChatClientFactory.Create(settings), redis);
+        var cache = AnswerPipelineFactory.CreateCache(settings, rules, qdrant, ChatClientFactory.Create(settings), redis);
         var report = await new CacheEvaluator(cache, new Embedder(settings), pairs).RunAsync();
 
         Console.WriteLine("Same meaning, not found");

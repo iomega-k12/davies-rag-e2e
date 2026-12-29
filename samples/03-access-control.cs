@@ -28,7 +28,7 @@ try
     var question = ownQuestion ?? "Will home insurance prices go up?";
     var paths = ProjectPaths.Find();
     var settings = Settings.Load(paths.EnvFile);
-    var rules = FolderRules.Load(Path.Combine(paths.Data, "..", "src", "Rag.Cli", "folders.json"));
+    var rules = FolderRules.Load(Path.Combine(paths.Data, "..", "src", "Rag.Core", "Configuration", "folders.json"));
     var embedder = new Embedder(settings);
     using var qdrant = new QdrantClient(settings.QdrantHost, settings.QdrantPort);
 

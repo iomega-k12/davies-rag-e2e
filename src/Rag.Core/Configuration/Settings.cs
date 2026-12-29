@@ -21,6 +21,8 @@ public sealed class Settings
     private const string SqlPortName = "SQL_PORT";
     private const string SqlReaderName = "SQL_READER_PASSWORD";
 
+    private const string SqlAppName = "SQL_APP_PASSWORD";
+
     private const string SerperName = "SERPER_API_KEY";
 
     private const string ScheduleName = "PIPELINE_SCHEDULE";
@@ -43,6 +45,9 @@ public sealed class Settings
     /// <summary>The read-only login of the customer database. Only needed to ask it.</summary>
     public string SqlReaderPassword => _sqlReader ?? throw new RagException($"Missing in .env: {SqlReaderName}. This creates it, and the customer database too: pwsh scripts\\database\\initialize.ps1");
 
+    /// <summary>The login of the chat database. Only the API needs it.</summary>
+    public string SqlAppPassword => _sqlApp ?? throw new RagException($"Missing in .env: {SqlAppName}. This creates it, and the chat database too: pwsh scripts\\database\\initialize.ps1");
+
     /// <summary>Null switches online search off. Everything else works without it.</summary>
     public string? SerperApiKey { get; }
 
@@ -51,6 +56,7 @@ public sealed class Settings
 
     private readonly string? _guard;
     private readonly string? _sqlReader;
+    private readonly string? _sqlApp;
 
     private Settings(Dictionary<string, string> values)
     {
@@ -72,6 +78,8 @@ public sealed class Settings
         SqlHost = values.GetValueOrDefault(SqlHostName) is { Length: > 0 } sql ? sql : "127.0.0.1";
         SqlPort = ReadPort(values, SqlPortName, 14330);
         _sqlReader = values.GetValueOrDefault(SqlReaderName) is { Length: > 0 } reader ? reader : null;
+
+        _sqlApp = values.GetValueOrDefault(SqlAppName) is { Length: > 0 } app ? app : null;
 
         SerperApiKey = values.GetValueOrDefault(SerperName) is { Length: > 0 } serper ? serper : null;
 
@@ -107,7 +115,7 @@ public sealed class Settings
     /// <summary>A container has no .env file. Docker Compose passes its values as environment variables.</summary>
     private static Dictionary<string, string> ReadEnvironment()
     {
-        string[] names = [EndpointName, ApiKeyName, ChatName, EmbeddingName, GuardName, QdrantHostName, QdrantPortName, RedisHostName, RedisPortName, SqlHostName, SqlPortName, SqlReaderName, SerperName, ScheduleName, TimeZoneName];
+        string[] names = [EndpointName, ApiKeyName, ChatName, EmbeddingName, GuardName, QdrantHostName, QdrantPortName, RedisHostName, RedisPortName, SqlHostName, SqlPortName, SqlReaderName, SqlAppName, SerperName, ScheduleName, TimeZoneName];
         return names
             .Select(name => (Name: name, Value: Environment.GetEnvironmentVariable(name)))
             .Where(setting => setting.Value is not null)

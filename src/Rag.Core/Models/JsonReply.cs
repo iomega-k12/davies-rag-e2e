@@ -3,7 +3,7 @@ using Microsoft.Extensions.AI;
 namespace Rag.Core.Models;
 
 /// <summary>The options for every call that needs JSON back.</summary>
-internal static class JsonReply
+public static class JsonReply
 {
     public static ChatOptions Options { get; } = new()
     {

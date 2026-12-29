@@ -1,9 +1,11 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/api/Rag.Api/Rag.Api.csproj" />
     <Project Path="src/Rag.Cli/Rag.Cli.csproj" />
     <Project Path="src/Rag.Core/Rag.Core.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Rag.Api.Tests/Rag.Api.Tests.csproj" />
     <Project Path="tests/Rag.Tests/Rag.Tests.csproj" />
   </Folder>
 </Solution>

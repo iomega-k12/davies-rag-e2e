@@ -23,7 +23,7 @@ try
     var question = args.Length > 0 ? string.Join(' ', args) : "What happens if I insure my belongings for too little?";
     var paths = ProjectPaths.Find();
     var settings = Settings.Load(paths.EnvFile);
-    var rules = FolderRules.Load(Path.Combine(paths.Data, "..", "src", "Rag.Cli", "folders.json"));
+    var rules = FolderRules.Load(Path.Combine(paths.Data, "..", "src", "Rag.Core", "Configuration", "folders.json"));
     using var qdrant = new QdrantClient(settings.QdrantHost, settings.QdrantPort);
 
     // 1. Fast: search compares numbers that were made earlier, and finds 20 candidates among all chunks.

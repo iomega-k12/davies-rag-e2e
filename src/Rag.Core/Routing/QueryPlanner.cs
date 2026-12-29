@@ -9,7 +9,8 @@ namespace Rag.Core.Routing;
 
 /// <summary>Completes a follow-up question, finds other words for it, and chooses where to search. All in one model call.</summary>
 /// <param name="hasDatabase">True if the customer database can be chosen too, by users who may see it.</param>
-public sealed class QueryPlanner(IChatClient model, FolderRules rules, bool hasDatabase = false)
+/// <param name="hasTools">True if the assistant can also use tools, for example for the weather.</param>
+public sealed class QueryPlanner(IChatClient model, FolderRules rules, bool hasDatabase = false, bool hasTools = false)
 {
     /// <summary>Long answers in the chat add little to a follow-up question.</summary>
     private const int MessageLength = 800;
@@ -17,7 +18,7 @@ public sealed class QueryPlanner(IChatClient model, FolderRules rules, bool hasD
     private readonly PromptTemplate _template = PromptTemplate.Load("plan");
 
     /// <summary>The sources that this user may search.</summary>
-    public IReadOnlyList<DocumentSource> Allowed(UserAccess user, SearchRequest request) => SourceCatalog.For(user, request, rules, hasDatabase);
+    public IReadOnlyList<DocumentSource> Allowed(UserAccess user, SearchRequest request) => SourceCatalog.For(user, request, rules, hasDatabase, hasTools);
 
     /// <summary>Never fails because of the model. Then the question is searched as it is, everywhere the user may look.</summary>
     /// <param name="history">The last messages before this question, oldest first.</param>

@@ -24,7 +24,7 @@ try
     var question = args.Length > 0 ? string.Join(' ', args) : "How long can my house stand empty before you treat it as vacant?";
     var paths = ProjectPaths.Find();
     var settings = Settings.Load(paths.EnvFile);
-    var rules = FolderRules.Load(Path.Combine(paths.Data, "..", "src", "Rag.Cli", "folders.json"));
+    var rules = FolderRules.Load(Path.Combine(paths.Data, "..", "src", "Rag.Core", "Configuration", "folders.json"));
     using var qdrant = new QdrantClient(settings.QdrantHost, settings.QdrantPort);
     var model = ChatClientFactory.Create(settings);
 

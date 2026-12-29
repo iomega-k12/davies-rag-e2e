@@ -17,6 +17,9 @@ public sealed record PreparedAnswer(IReadOnlyList<Source> Sources, IReadOnlyList
     /// <summary>How often it was searched.</summary>
     public int Rounds { get; init; } = 1;
 
+    /// <summary>True if the writer may use its tools for this question, for example to look up the weather.</summary>
+    public bool UsesTools { get; init; }
+
     /// <summary>The reply if the sources hold no answer.</summary>
     internal Answer Declined { get; init; } = Answer.Declined;
 

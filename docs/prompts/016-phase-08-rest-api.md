@@ -1,6 +1,6 @@
 # 016: Phase 8, REST API
 
-**Adds:** the assistant as a REST API with an agent | **Branch:** `phase-08-rest-api` | **Outcome:** not built yet
+**Adds:** the assistant as a REST API with an agent | **Branch:** `phase-08-rest-api` | **Outcome:** built
 
 Specification: [phase-08-rest-api.md](../rag-post-rag/specs/phase-08-rest-api.md)
 
@@ -68,12 +68,39 @@ Commit only when I ask.
 
 ## Questions and decisions
 
-Filled in while building.
+The request was "build phase 8 now". Testing stays short in each phase, with a full test at the end.
+
+| Question | Decision |
+|---|---|
+| A page to browse the API, or only the OpenAPI file? | A Swagger UI page |
+| What does the Language preference do? | It is only stored, and answers stay in English. So nobody takes that for a mistake, the assistant says it when a language is saved |
+| Is a message kept if a guard stopped it? | The user sees it again in the chat, but the model never does |
+
+These details changed while building:
+
+| Planned | Built | Reason |
+|---|---|---|
+| MAF filters found text out of the session | Only the question and the checked answer are written into it | Rejected drafts and results of tools stay out too |
+| Tools return text to the agent | Every result is a numbered source | The check for hallucinations then works for them without a change |
+| A separate tool for the location | The home city, among the preferences | It is the only location that the assistant knows |
+| Events without cards | An event `cards` | The UI of phase 9 needs the values, not the text |
 
 ## Found while building
 
-Filled in while building.
+| Finding | Action |
+|---|---|
+| "Weather in Chennai?" was declined, although the tool had listed the five cities | If the model gives up on a question that only needs tools, code shows the tool's own words |
+| Saving a preference was answered with "Done" | The prompt asks for the preference and its new value |
+| The command line would allow questions about the weather, but has no tools | The guard and the planner only know about tools in the API |
 
 ## Checks
 
-Filled in while building.
+| Check | Result |
+|---|---|
+| Build and automated tests | 0 warnings, 437 of 437 and 27 of 27 passed |
+| Six real messages to the container | All as expected, 0.6 to 13.0 seconds |
+| A chat from before the container started | Continued |
+| Container log | No question or answer in it |
+| `evaluate` commands after the changes to the prompts | Not run. Left for the full test in phase 10 |
+
+Real output and the known weak spots are in the [specification](../rag-post-rag/specs/phase-08-rest-api.md#real-results).

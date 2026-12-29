@@ -89,7 +89,7 @@ public sealed class AnswerPipeline(
         }
 
         var plan = await planning;
-        if (usesCache && history.Count > 0 && plan is { IsComplete: true })
+        if (usesCache && history.Count > 0 && plan is { IsComplete: true, UsesTools: false })
         {
             var lookup = await LookUpAsync(() => cache!.FindSameAsync(user, request, plan.Question, cancel), progress, isLast: false);
             if (lookup is { Answer: null, Slot: { } next })
@@ -99,25 +99,30 @@ public sealed class AnswerPipeline(
             slot = lookup.Slot;
         }
 
-        var found = await _research.RunAsync(user, request, plan, progress, cancel);
+        // Weather, time and preferences aren't in any document, so there is nothing to search.
+        var usesTools = plan is { UsesTools: true };
+        var found = plan is { NeedsSearch: false }
+            ? new ResearchResult(plan.Question, []) { UsedLiveData = true }
+            : await _research.RunAsync(user, request, plan, progress, cancel);
         if (found.ChangeRefused)
             return new PreparedAnswer([], [], Answer.ReadOnly);
 
         // Whoever got an online search doesn't need to hear about it.
         var declined = web is { IsAvailable: true } && !isOnline ? Answer.DeclinedWithHint : Answer.Declined;
 
-        // Without sources, the model could only guess. So it isn't asked.
-        if (found.Sources.Count == 0)
+        // Without sources and tools, the model could only guess. So it isn't asked.
+        if (found.Sources.Count == 0 && !usesTools)
             return new PreparedAnswer([], [], WithNotes(declined, found.Notes));
 
         var sources = ResearchLoop.Number(found.Sources);
         var editions = PolicyEditions.Find([.. sources.Where(source => source.Chunk is { IsFromDatabase: false, IsFromWeb: false })]);
         var prompt = _template.Fill(new Dictionary<string, string>
         {
-            ["sources"] = SourceFormatter.Format(sources),
+            ["sources"] = sources.Count > 0 ? SourceFormatter.Format(sources) : "(none yet)",
             ["question"] = found.Question,
             ["editions"] = editions?.Note ?? "",
-            ["notes"] = SourceNotes.For(sources, isIncomplete: found.Notes.Count > 0),
+            ["notes"] = SourceNotes.For(sources, isIncomplete: found.Notes.Count > 0, usesTools),
+            ["style"] = Describe(request.Style),
         });
         return new PreparedAnswer(sources, prompt)
         {
@@ -127,10 +132,18 @@ public sealed class AnswerPipeline(
             Declined = declined,
             Notes = found.Notes,
             Rounds = found.Rounds,
-            // Records and websites change at any time, and records are personal. An answer with a gap would hide the full one later.
-            CacheSlot = found.UsedLiveData || found.Notes.Count > 0 ? null : slot,
+            UsesTools = usesTools,
+            // Records, websites and the weather change at any time, and records are personal. An answer with a gap would hide the full one later.
+            CacheSlot = usesTools || found.UsedLiveData || found.Notes.Count > 0 ? null : slot,
         };
     }
+
+    private static string Describe(AnswerStyle style) => style switch
+    {
+        AnswerStyle.Brief => "1 or 2 short sentences, or a short list if there are several values",
+        AnswerStyle.Detailed => "a full explanation in up to 10 sentences or a list, with the conditions, limits and exceptions that the sources name",
+        _ => "1 to 5 short sentences, or a short list",
+    };
 
     /// <param name="isLast">False if another lookup follows. Then only a match or a failure is worth a line.</param>
     private static async Task<CacheLookup> LookUpAsync(Func<Task<CacheLookup>> find, IProgress<PipelineStep>? progress, bool isLast = true)
@@ -198,7 +211,7 @@ public sealed class AnswerPipeline(
         // Code wrote this sentence, and no source can support it.
         var text = prepared.Editions is { } editions ? answer.Text.Replace(editions.NotFound, "").Trim() : answer.Text;
         var claims = grounding?.CheckAsync(prepared.Question, text, prepared.Sources, cancel) ?? Task.FromResult(new GroundingResult(0, "", []));
-        var output = outputGuard?.CheckAsync(prepared.Question, text, prepared.Prompt[0].Text, showsCustomerRecords: answer.Sources.Any(source => source.Chunk.IsFromDatabase), cancel) ?? Task.FromResult(new GuardResult(GuardCategory.Ok, "rule"));
+        var output = outputGuard?.CheckAsync(prepared.Question, text, prepared.Prompt[0].Text, mayShowPersonalData: answer.Sources.Any(source => source.Chunk.IsFromDatabase || source.Chunk.IsFromTool), cancel) ?? Task.FromResult(new GuardResult(GuardCategory.Ok, "rule"));
         await Task.WhenAll(claims, output);
 
         if (!output.Result.IsAllowed)

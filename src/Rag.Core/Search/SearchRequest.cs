@@ -1,3 +1,5 @@
+using Rag.Core.Answering;
+
 namespace Rag.Core.Search;
 
 /// <summary>What to look for. The filters are optional and can only narrow the results.</summary>
@@ -12,4 +14,8 @@ public sealed record SearchRequest(
     string? Category = null,
     int Limit = 5,
     IReadOnlyList<string>? Categories = null,
-    IReadOnlyList<string>? MoreSearches = null);
+    IReadOnlyList<string>? MoreSearches = null)
+{
+    /// <summary>How the user likes answers. It has no effect on the search.</summary>
+    public AnswerStyle Style { get; init; }
+}

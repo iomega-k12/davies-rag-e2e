@@ -21,6 +21,10 @@
     <InternalsVisibleTo Include="Rag.Tests" />
   </ItemGroup>
   <ItemGroup>
+    <!-- Lands next to every program that uses this project. -->
+    <None Update="Configuration\folders.json" Link="folders.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
     <EmbeddedResource Include="Prompts\*.md" />
   </ItemGroup>
 </Project>

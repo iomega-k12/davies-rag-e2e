@@ -1,8 +1,8 @@
 <#
 .SYNOPSIS
-Creates the customer database: passwords, container, tables, invented data and the read-only login. Safe to run again.
+Creates the customer database and the chat database: passwords, container, tables, invented data and the logins. Safe to run again.
 .PARAMETER Reset
-Deletes the customer database first. The dates are then counted from today again.
+Deletes the customer database first. The dates are then counted from today again. Chats and preferences stay.
 .EXAMPLE
 pwsh scripts\database\initialize.ps1
 #>
@@ -25,15 +25,15 @@ function New-Password {
 function Add-MissingPasswords {
     if (-not (Test-Path $envFile)) { throw 'There is no .env file. Copy .env.example to .env and fill in your values first.' }
     $filled = Get-Content $envFile | Where-Object { $_ -match '^\s*[A-Z0-9_]+\s*=\s*"?[^"\s]' } | ForEach-Object { ($_ -split '=', 2)[0].Trim() }
-    $missing = @('SQL_SA_PASSWORD', 'SQL_READER_PASSWORD' | Where-Object { $_ -notin $filled })
+    $missing = @('SQL_SA_PASSWORD', 'SQL_READER_PASSWORD', 'SQL_APP_PASSWORD' | Where-Object { $_ -notin $filled })
     if (-not $missing) { Write-Host 'Passwords: already in .env'; return }
 
     # An empty setting would stand before the new one, and names must not appear twice.
     $lines = @(Get-Content $envFile | Where-Object { ($_ -split '=', 2)[0].Trim() -notin $missing })
-    $lines += '', '# Customer database, created by scripts\database\initialize.ps1'
+    $lines += '', '# Databases, created by scripts\database\initialize.ps1'
     $lines += $missing | ForEach-Object { "$_=$(New-Password)" }
     Set-Content $envFile $lines
-    Write-Host "Passwords: added $($missing -join ' and ') to .env"
+    Write-Host "Passwords: added $($missing -join ', ') to .env"
 }
 
 function Invoke-Docker([string] $What, [string[]] $Arguments) {
@@ -47,6 +47,19 @@ function Invoke-Script([string] $Name) {
     $command = 'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -i "/database/$0"'
     Invoke-Docker "Running $Name" @('compose', 'exec', '-T', 'sqlserver', 'bash', '-c', $command, $Name) |
         Where-Object { $_ } | ForEach-Object { ($_ -split "`r?`n") -notmatch '^Changed database context' } | Write-Host
+}
+
+# The SQL Server container doesn't know this password, or it would have to start again in every phase.
+# Docker takes it from the environment of this script, so it is never part of a command.
+function Invoke-AppLoginScript {
+    $line = Get-Content $envFile | Where-Object { $_ -match '^\s*SQL_APP_PASSWORD\s*=' } | Select-Object -First 1
+    $env:SQL_APP_PASSWORD = ($line -split '=', 2)[1].Trim().Trim('"')
+    try {
+        $container = Invoke-Docker 'Finding SQL Server' @('compose', 'ps', '--quiet', 'sqlserver')
+        $command = 'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -i /database/05-assistant-login.sql'
+        $null = Invoke-Docker 'Running 05-assistant-login.sql' @('exec', '--env', 'SQL_APP_PASSWORD', $container, 'bash', '-c', $command)
+    }
+    finally { Remove-Item Env:SQL_APP_PASSWORD }
 }
 
 Push-Location $root
@@ -63,6 +76,10 @@ try {
     Invoke-Script '02-seed.sql'
     Invoke-Script '03-reader-login.sql'
     Write-Host 'Customer database: ready'
+
+    Invoke-Script '04-assistant-schema.sql'
+    Invoke-AppLoginScript
+    Write-Host 'Chat database: ready'
 }
 catch {
     Write-Host "Stopped: $($_.Exception.Message)"

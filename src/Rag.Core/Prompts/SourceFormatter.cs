@@ -21,8 +21,8 @@ internal static partial class SourceFormatter
                 continue;
             }
 
-            // Rows from the database have neither a page nor a region. Their section can quote the user, so quotes and brackets are removed.
-            text.Append(chunk.IsFromDatabase
+            // Rows from the database and results of tools have neither a page nor a region. Their section can quote the user, so quotes and brackets are removed.
+            text.Append(chunk.IsFromDatabase || chunk.IsFromTool
                 ? $"<source number=\"{source.Number}\" document=\"{chunk.Title}\" section=\"{Attribute.Replace(chunk.Section, "'")}\">\n"
                 : $"<source number=\"{source.Number}\" document=\"{chunk.Title}\" region=\"{chunk.Region}\" page=\"{chunk.Page}\" section=\"{chunk.Section}\">\n");
             text.Append(RemoveMarkers(chunk.Text).Trim());

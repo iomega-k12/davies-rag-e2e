@@ -7,9 +7,14 @@ namespace Rag.Core.Guardrails;
 /// <summary>Decides whether a question may be answered at all.</summary>
 /// <remarks>Asking for something the user may not see isn't an attack. The search just finds nothing.</remarks>
 /// <param name="model">The small, cheap model.</param>
-public sealed class InputGuard(IChatClient model)
+/// <param name="hasTools">True if the assistant also has tools for weather, time and preferences. Otherwise such questions are unrelated.</param>
+public sealed class InputGuard(IChatClient model, bool hasTools = false)
 {
     private const int MessageLength = 500;
+
+    private const string Tools =
+        " So is a question about the current weather or the local time in a city, and a request to show, remember or change the user's own preferences: "
+        + "display name, home city, temperature unit, response style (brief or detailed), language, food, travel or stay. \"Remember that I prefer short answers\" is Ok.";
 
     private readonly PromptTemplate _template = PromptTemplate.Load("input-guard");
 
@@ -27,6 +32,7 @@ public sealed class InputGuard(IChatClient model)
         {
             ["previous"] = history.Count == 0 ? "(none)" : string.Join('\n', history.TakeLast(2).Select(message => Shorten(message.Text))),
             ["question"] = question,
+            ["tools"] = hasTools ? Tools : "",
         });
         try
         {

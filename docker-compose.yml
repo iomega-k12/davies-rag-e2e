@@ -29,7 +29,7 @@ services:
       timeout: 2s
       retries: 15
 
-  # The customer database. Run scripts\database\initialize.ps1 once: it creates the passwords, the tables and the data.
+  # The customer database, and the chats of the API. Run scripts\database\initialize.ps1 once: it creates the passwords, the tables and the data.
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2025-CU9-GDR1-ubuntu-24.04
     restart: unless-stopped
@@ -53,6 +53,41 @@ services:
       timeout: 5s
       retries: 30
 
+  # The REST API. Its page for trying it out: http://127.0.0.1:5080/swagger
+  api:
+    image: enterprise-rag-api:${PHASE_TAG:-phase-08}
+    build:
+      context: .
+      dockerfile: src/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      qdrant: { condition: service_started }
+      redis: { condition: service_healthy }
+      sqlserver: { condition: service_healthy }
+    env_file: .env
+    # Inside Docker, the other services are reached by their names. These values win over the values in .env.
+    environment:
+      QDRANT_HOST: qdrant
+      QDRANT_PORT: "6334"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      SQL_HOST: sqlserver
+      SQL_PORT: "1433"
+      # The API never needs the administrator of the database.
+      SQL_SA_PASSWORD: ""
+    # Reachable from this machine only, because there is no password: whoever reaches it can act as any user.
+    ports:
+      - "127.0.0.1:5080:8080"
+    volumes:
+      - ./data/models:/rag/data/models:ro
+    # The image has no curl, so bash asks. "Ready" also checks SQL Server and Qdrant.
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && head -n 1 <&3 | grep -q ' 200 '"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
   # Starts only when asked, because it calls Azure: docker compose --profile pipeline up -d --build
   pipeline:
     profiles: [pipeline]
@@ -64,9 +99,10 @@ services:
     environment:
       QDRANT_HOST: qdrant
       QDRANT_PORT: "6334"
-      # The pipeline never uses the customer database or online search, so it doesn't get these values from .env.
+      # The pipeline never uses the databases or online search, so it doesn't get these values from .env.
       SQL_SA_PASSWORD: ""
       SQL_READER_PASSWORD: ""
+      SQL_APP_PASSWORD: ""
       SERPER_API_KEY: ""
     # Read only: the pipeline can never change or delete a document.
     volumes:

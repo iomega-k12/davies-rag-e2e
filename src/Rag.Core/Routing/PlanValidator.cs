@@ -29,13 +29,13 @@ internal static class PlanValidator
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .Take(MoreSearches);
 
-        IReadOnlyList<DocumentSource> documents = [.. allowed.Where(source => !source.IsDatabase)];
+        IReadOnlyList<DocumentSource> documents = [.. allowed.Where(source => source.IsDocuments)];
 
         // Searching too much is only slow. Searching nothing would give a wrong "I don't know".
         var chosen = allowed.Where(source => draft.Sources?.Contains(source.Name) == true).ToList();
         if (chosen.Count == 0)
             chosen = [.. documents];   // customer records are only read on purpose
-        var chosenDocuments = chosen.Where(source => !source.IsDatabase).ToList();
+        var chosenDocuments = chosen.Where(source => source.IsDocuments).ToList();
 
         // The financial reports have no product, so this filter would hide all of them.
         var product = userProduct is null && chosenDocuments.Count > 0 && chosenDocuments.All(source => source.Products.Contains(draft.Product)) ? draft.Product : null;

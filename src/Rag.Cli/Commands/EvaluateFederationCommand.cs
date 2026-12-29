@@ -1,4 +1,5 @@
 using Qdrant.Client;
+using Rag.Core.Answering;
 using Rag.Core;
 using Rag.Core.Configuration;
 using Rag.Core.Evaluation;
@@ -12,7 +13,7 @@ internal static class EvaluateFederationCommand
     public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant)
     {
         var questions = FederationQuestions.Load(paths.FederationQuestions);
-        using var web = AnswerServiceFactory.CreateWebSearch(settings)
+        using var web = AnswerPipelineFactory.CreateWebSearch(settings)
             ?? throw new RagException("Missing in .env: SERPER_API_KEY. This measurement needs the online search.");
         await qdrant.HealthAsync();
 

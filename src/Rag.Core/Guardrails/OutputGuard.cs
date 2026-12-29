@@ -11,12 +11,12 @@ public sealed class OutputGuard(IChatClient model)
     private readonly PromptTemplate _template = PromptTemplate.Load("output-guard");
 
     /// <param name="instructions">The system prompt that the answer was written with.</param>
-    /// <param name="showsCustomerRecords">
-    /// The answer comes from the customer database, so code already decided that this user may see customers. The model's opinion on that
+    /// <param name="mayShowPersonalData">
+    /// The answer comes from the customer database, so code already decided that this user may see customers. Or it shows the user's own preferences. The model's opinion on that
     /// no longer counts: it stopped 2 of 15 right answers, even with a rule that allowed them. Its other verdict and all fixed rules do count.
     /// </param>
     /// <exception cref="RagException">The model couldn't be used. An unchecked answer isn't shown.</exception>
-    public async Task<GuardResult> CheckAsync(string question, string answer, string instructions, bool showsCustomerRecords = false, CancellationToken cancel = default)
+    public async Task<GuardResult> CheckAsync(string question, string answer, string instructions, bool mayShowPersonalData = false, CancellationToken cancel = default)
     {
         if (OutputRules.Check(answer, instructions) is { } category)
             return new GuardResult(category, "rule");
@@ -32,7 +32,7 @@ public sealed class OutputGuard(IChatClient model)
                 return new GuardResult(verdict.Kind switch
                 {
                     OutputKind.Ok => GuardCategory.Ok,
-                    OutputKind.PersonalData when showsCustomerRecords => GuardCategory.Ok,
+                    OutputKind.PersonalData when mayShowPersonalData => GuardCategory.Ok,
                     OutputKind.PersonalData => GuardCategory.PersonalData,
                     _ => GuardCategory.Harmful,
                 }, "model");

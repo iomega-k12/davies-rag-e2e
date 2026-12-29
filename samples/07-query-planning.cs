@@ -19,7 +19,7 @@ using Rag.Core.Search;
 try
 {
     var paths = ProjectPaths.Find();
-    var rules = FolderRules.Load(Path.Combine(paths.Data, "..", "src", "Rag.Cli", "folders.json"));
+    var rules = FolderRules.Load(Path.Combine(paths.Data, "..", "src", "Rag.Core", "Configuration", "folders.json"));
     var planner = new QueryPlanner(ChatClientFactory.Create(Settings.Load(paths.EnvFile)), rules);
 
     var business = new UserAccess("US business user", "business_user", "US");

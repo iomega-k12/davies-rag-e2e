@@ -5,6 +5,10 @@ The project has no numbered releases yet. Each entry is one slice, newest first.
 ## Unreleased
 
 ### Added
+- Phase 8: a REST API with an agent (Microsoft Agent Framework). Replies come as JSON or as a stream, and chats are saved in SQL Server
+- Tools for weather and local time in five cities, and for the user's own preferences. Their results are cited and checked like documents
+- Brief or detailed answers, as the user prefers
+- Health checks, an OpenAPI description with a Swagger page, and a container for the API
 - Phase 7: one question can use documents, the customer database and the internet. If something is missing, it is searched again, at most 3 rounds in total
 - Online search with Serper, only if the user asks for it and without private details. `--no-web` switches it off
 - If a source is down, the others still answer, and the answer names the gap

@@ -1,4 +1,5 @@
 using Rag.Core.Access;
+using Rag.Core.Answering;
 using Rag.Core.Caching;
 using Rag.Core.Search;
 
@@ -14,7 +15,7 @@ public class CacheKeyTests
         CacheKey[] others =
         [
             Key with { Role = "executive" }, Key with { Region = "EU" }, Key with { Product = "home" }, Key with { Category = "home" },
-            Key with { Prompts = "answer 3" }, Key with { Models = "other" }, Key with { Documents = "changed" },
+            Key with { Prompts = "answer 3" }, Key with { Models = "other" }, Key with { Documents = "changed" }, Key with { Style = AnswerStyle.Brief },
         ];
 
         Assert.Equal(others.Length + 1, others.Append(Key).Select(key => key.Scope).Distinct().Count());

@@ -20,10 +20,16 @@ public sealed record QueryPlan(
     /// <summary>True if the customer database is asked too.</summary>
     public bool UsesDatabase => Sources.Contains(DocumentSource.CustomerDatabase);
 
+    /// <summary>True if the assistant's tools can answer the question, or a part of it.</summary>
+    public bool UsesTools => Sources.Contains(DocumentSource.AssistantTools);
+
+    /// <summary>False if there is nothing to search, because the tools can answer everything.</summary>
+    public bool NeedsSearch => !UsesTools || UsesDatabase || Documents.Count > 0 || Web is not null;
+
     /// <summary>The sources that are searched in Qdrant.</summary>
-    public IReadOnlyList<string> Documents => [.. Sources.Where(source => source != DocumentSource.CustomerDatabase)];
+    public IReadOnlyList<string> Documents => [.. Sources.Where(source => source is not (DocumentSource.CustomerDatabase or DocumentSource.AssistantTools))];
 
     /// <summary>The question as it is, in all documents the user may see. Customer records are only read if a plan asks for them.</summary>
     public static QueryPlan Everything(string question, IReadOnlyList<DocumentSource> allowed) =>
-        new(question, [], [.. allowed.Where(source => !source.IsDatabase).Select(source => source.Name)], null, IsNarrowed: false);
+        new(question, [], [.. allowed.Where(source => source.IsDocuments).Select(source => source.Name)], null, IsNarrowed: false);
 }
