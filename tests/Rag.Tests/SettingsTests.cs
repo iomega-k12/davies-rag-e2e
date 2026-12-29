@@ -33,6 +33,15 @@ public sealed class SettingsTests : IDisposable
     }
 
     [Fact]
+    public void The_guard_is_only_missed_when_it_is_needed()
+    {
+        var settings = Load(Azure);   // enough for ingest
+
+        Assert.Contains("AZURE_OPENAI_GUARD_DEPLOYMENT", Assert.Throws<RagException>(() => settings.GuardDeployment).Message);
+        Assert.Equal("small", Load($"{Azure}\nAZURE_OPENAI_GUARD_DEPLOYMENT=small").GuardDeployment);
+    }
+
+    [Fact]
     public void An_invalid_port_is_reported_by_name_only()
     {
         var error = Assert.Throws<RagException>(() => Load($"{Azure}\nQDRANT_PORT=wrong"));

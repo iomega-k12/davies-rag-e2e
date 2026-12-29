@@ -65,6 +65,8 @@ flowchart TB
 | Before writing | Guard, rewrite, cache, plan, search, rerank, fit | `PrepareAsync` |
 | After writing | Hallucination check, output guard, cache | `CheckAsync` |
 
+Some steps run at the same time to save seconds: the guard's model with rewriting and planning, and the hallucination check with the output guard. The result is the same as in the diagram. If the guard says no, the plan is thrown away.
+
 A first question is looked up in the cache without rewriting, because there is no history to add.
 
 `PrepareAsync` can also end early with a finished reply: a refusal, a decline or a cached answer. Then no answer is written.

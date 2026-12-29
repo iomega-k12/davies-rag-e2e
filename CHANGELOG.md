@@ -5,6 +5,9 @@ The project has no numbered releases yet. Each entry is one slice, newest first.
 ## Unreleased
 
 ### Added
+- Phase 4: guards that stop attacks, unrelated questions and private data, first with rules and then with a small model
+- A check of every figure and claim against the cited sources. A wrong answer is written once more, then declined with the closest sources
+- `evaluate guardrails`, and `--test-draft` to try a wrong answer
 - Phase 3: a reranker that runs on this computer, with `--show-ranking` and `--no-rerank`
 - A limit of 3,000 tokens for the sources. Important text over it is shortened to whole sentences
 - A summary for long chats, and `evaluate ranking`

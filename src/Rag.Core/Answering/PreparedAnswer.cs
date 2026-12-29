@@ -7,6 +7,9 @@ namespace Rag.Core.Answering;
 /// <param name="Finished">Set if the question is already settled, for example because nothing was found.</param>
 public sealed record PreparedAnswer(IReadOnlyList<Source> Sources, IReadOnlyList<ChatMessage> Prompt, Answer? Finished = null)
 {
+    /// <summary>The question as it was understood, complete without the chat.</summary>
+    public string Question { get; init; } = "";
+
     /// <summary>All candidates in their new order, to show what reranking changed. Empty without it.</summary>
     public IReadOnlyList<RankedChunk> Ranking { get; init; } = [];
 

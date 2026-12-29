@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Microsoft.Extensions.AI;
 using Rag.Core.Access;
 using Rag.Core.Context;
+using Rag.Core.Guardrails;
 using Rag.Core.Prompts;
 using Rag.Core.Reranking;
 using Rag.Core.Routing;
@@ -13,8 +14,12 @@ namespace Rag.Core.Answering;
 /// <param name="planner">Without one, the question is searched as it is.</param>
 /// <param name="reranker">Without one, the order of the search stays.</param>
 /// <param name="compressor">Without one, whatever is over the token limit is left out.</param>
+/// <param name="inputGuard">Without one, every question is answered.</param>
+/// <param name="grounding">Without one, only the source numbers and the old edition are checked.</param>
+/// <param name="outputGuard">Without one, private or harmful text isn't found.</param>
 public sealed class AnswerPipeline(
-    IDocumentSearch search, QueryPlanner? planner = null, IReranker? reranker = null, ContextCompressor? compressor = null)
+    IDocumentSearch search, QueryPlanner? planner = null, IReranker? reranker = null, ContextCompressor? compressor = null,
+    InputGuard? inputGuard = null, GroundingChecker? grounding = null, OutputGuard? outputGuard = null)
 {
     /// <summary>What search hands over. Reranking and the token limit decide how much of it is used.</summary>
     public const int Candidates = 20;
@@ -23,13 +28,30 @@ public sealed class AnswerPipeline(
     private readonly ContextBuilder _context = new(compressor);
     private readonly PromptTemplate _template = PromptTemplate.Load("answer");
 
-    /// <summary>Finds the sources and fills the prompt. The number of results in the request isn't used.</summary>
+    /// <summary>Checks the question, finds the sources and fills the prompt. The number of results in the request isn't used.</summary>
     /// <param name="history">The chat before this question. Only the planner reads it: it makes the question complete.</param>
     public async Task<PreparedAnswer> PrepareAsync(
         UserAccess user, SearchRequest request, IReadOnlyList<ChatMessage>? history = null,
         IProgress<PipelineStep>? progress = null, CancellationToken cancel = default)
     {
-        var (question, found) = await _search.RunAsync(user, request with { Limit = Candidates }, history ?? [], progress, cancel);
+        request = request with { Limit = Candidates };
+        history ??= [];
+
+        // Rules are free, so nothing else starts before them.
+        if (inputGuard is not null && InputGuard.CheckRules(request.Question) is { } byRule)
+        {
+            progress?.Report(new PipelineStep("Guard", byRule.ToString(), TimeSpan.Zero));
+            return new PreparedAnswer([], [], Answer.For(byRule.Category));
+        }
+
+        // The plan is made while the guard's model still reads the question. If it says no, the plan is thrown away.
+        using var planning = CancellationTokenSource.CreateLinkedTokenSource(cancel);
+        var plan = _search.PlanAsync(user, request, history, progress, planning.Token);
+        if (inputGuard is not null
+            && await GuardAsync(inputGuard, request.Question, history, plan, planning, progress, cancel) is { IsAllowed: false } stopped)
+            return new PreparedAnswer([], [], Answer.For(stopped.Category));
+
+        var (question, found) = await _search.SearchAsync(user, request, await plan, progress, cancel);
         var results = QuestionScope.Narrow(question, found);
 
         // Without sources, the model could only guess. So it isn't asked.
@@ -58,7 +80,29 @@ public sealed class AnswerPipeline(
             ["question"] = question,
             ["editions"] = editions?.Note ?? "",
         });
-        return new PreparedAnswer(sources, prompt) { Editions = editions, Ranking = ranking };
+        return new PreparedAnswer(sources, prompt) { Question = question, Editions = editions, Ranking = ranking };
+    }
+
+    private static async Task<GuardResult> GuardAsync(
+        InputGuard guard, string question, IReadOnlyList<ChatMessage> history,
+        Task plan, CancellationTokenSource planning, IProgress<PipelineStep>? progress, CancellationToken cancel)
+    {
+        var clock = Stopwatch.StartNew();
+        GuardResult? result = null;
+        try
+        {
+            result = await guard.CheckModelAsync(question, history, cancel);
+            progress?.Report(new PipelineStep("Guard", result.ToString(), clock.Elapsed));
+            return result;
+        }
+        finally
+        {
+            if (result is not { IsAllowed: true })
+            {
+                await planning.CancelAsync();
+                await plan.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+            }
+        }
     }
 
     private static int PositionOf(SearchResult chunk, IReadOnlyList<SearchResult> results) =>
@@ -69,17 +113,28 @@ public sealed class AnswerPipeline(
         + (context.Shortened > 0 ? $"; {context.Shortened} shortened, {context.TokensBefore:N0} tokens before" : "");
 
     /// <summary>Decides whether a draft may be shown.</summary>
-    /// <remarks>
-    /// This proves that the cited sources exist, and that values for an old edition come from that edition.
-    /// Whether the sources support every other claim is checked from phase 4.
-    /// </remarks>
-    public Task<CheckResult> CheckAsync(PreparedAnswer prepared, AnswerDraft draft, CancellationToken cancel = default)
+    public async Task<CheckResult> CheckAsync(PreparedAnswer prepared, AnswerDraft draft, CancellationToken cancel = default)
     {
         cancel.ThrowIfCancellationRequested();
-        return Task.FromResult(Check(prepared, draft));
+        var result = CheckForm(prepared, draft);
+        if (result.Answer is not { Answered: true } answer)
+            return result;
+
+        // Code wrote this sentence, and no source can support it.
+        var text = prepared.Editions is { } editions ? answer.Text.Replace(editions.NotFound, "").Trim() : answer.Text;
+        var claims = grounding?.CheckAsync(prepared.Question, text, prepared.Sources, cancel) ?? Task.FromResult(new GroundingResult(0, "", []));
+        var output = outputGuard?.CheckAsync(prepared.Question, text, prepared.Prompt[0].Text, cancel) ?? Task.FromResult(new GuardResult(GuardCategory.Ok, "rule"));
+        await Task.WhenAll(claims, output);
+
+        if (!output.Result.IsAllowed)
+            return CheckResult.Accept(Answer.For(output.Result.Category)) with { Detail = output.Result.ToString() };
+        if (!claims.Result.IsGrounded)
+            return CheckResult.Reject(claims.Result.Reason, string.Join('\n', claims.Result.Problems));
+        return result with { Detail = grounding is null ? null : $"{claims.Result.Claims} claims supported" };
     }
 
-    private static CheckResult Check(PreparedAnswer prepared, AnswerDraft draft)
+    /// <summary>What code can decide alone: the cited sources exist, and values for an old edition come from that edition.</summary>
+    private static CheckResult CheckForm(PreparedAnswer prepared, AnswerDraft draft)
     {
         var editions = prepared.Editions;
         var old = editions is not null && editions.Supports(draft.OldEdition ?? "") ? draft.OldEdition!.Trim() : null;
@@ -103,7 +158,7 @@ public sealed class AnswerPipeline(
         var text = draft.Answer.Trim();
         return editions is null || !editions.Current.Any(source => cited.Contains(source.Number))
             ? Accept(prepared, text)
-            : Accept(prepared, $"{text}\n\n{editions.Year} edition: {old ?? "I found no reliable answer for it. It can differ."}");
+            : Accept(prepared, $"{text}\n\n{(old is null ? editions.NotFound : $"{editions.Year} edition: {old}")}");
     }
 
     private static CheckResult Accept(PreparedAnswer prepared, string text)

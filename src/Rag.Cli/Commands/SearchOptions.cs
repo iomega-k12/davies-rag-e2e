@@ -13,8 +13,7 @@ internal sealed record SearchOptions(
         if (CommandWords.Read(words, ["--user", "--mode", "--product", "--category"], switches: []) is not { Question.Length: > 0 } read)
             return null;
 
-        var values = read.Values;
-        IReadOnlyList<SearchMode>? modes = values.GetValueOrDefault("--mode", "hybrid") switch
+        IReadOnlyList<SearchMode>? modes = (read.Choice("--mode") ?? "hybrid") switch
         {
             "semantic" => [SearchMode.Semantic],
             "keyword" => [SearchMode.Keyword],
@@ -23,8 +22,8 @@ internal sealed record SearchOptions(
             _ => null,
         };
 
-        return modes is null || !values.TryGetValue("--user", out var user)
+        return modes is null || read.Choice("--user") is not { } user
             ? null
-            : new SearchOptions(user, read.Question, modes, values.GetValueOrDefault("--product"), values.GetValueOrDefault("--category"));
+            : new SearchOptions(user, read.Question, modes, read.Choice("--product"), read.Choice("--category"));
     }
 }

@@ -17,6 +17,13 @@ public class AskOptionsTests
     public void Without_a_question_it_is_a_chat() =>
         Assert.Equal(new AskOptions("us", "", "home"), AskOptions.Parse(["--user", "us", "--product", "home"]));
 
+    [Fact]
+    public void A_test_draft_keeps_its_capital_letters()
+    {
+        var options = AskOptions.Parse(["--user", "US", "--test-draft", "Up to $50,000 [1].", "Ring?"])!;
+        Assert.Equal(("us", "Up to $50,000 [1]."), (options.User, options.TestDraft));
+    }
+
     [Theory]
     [InlineData]
     [InlineData("Flood?")]                                            // no user

@@ -71,7 +71,7 @@ internal sealed class QuestionRunner(AnswerService service, UserAccess user, Ask
         if (answer.Sources.Count == 0)
             return;
 
-        Console.WriteLine("\nSources");
+        Console.WriteLine(answer.Answered ? "\nSources" : "\nClosest sources, to read yourself");
         foreach (var source in answer.Sources)
             Console.WriteLine($"  [{source.Number}] {source.Chunk.Title}, page {source.Chunk.Page}, {source.Chunk.Section}");
     }

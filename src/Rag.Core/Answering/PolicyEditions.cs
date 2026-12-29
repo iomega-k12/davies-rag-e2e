@@ -17,6 +17,9 @@ internal sealed partial record PolicyEditions(string Title, string Year, IReadOn
         where old.Count > 0 && current.Count > 0
         select new PolicyEditions(policy.Key.Policy, PolicyTitle.Parse(old[0].Chunk.Title).Year!, current, old)).FirstOrDefault();
 
+    /// <summary>Written by code, so nobody has to check it.</summary>
+    public string NotFound => $"{Year} edition: I found no reliable answer for it. It can differ.";
+
     /// <summary>For the prompt, beside the question.</summary>
     public string Note =>
         $"\nNOTE: {Numbers(Current)} belong to the current {Title}, but {Numbers(Old)} to its {Year} edition. " +

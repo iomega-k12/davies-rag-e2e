@@ -16,7 +16,8 @@ internal static class ChatLoop
 
             try
             {
-                if (await runner.AskAsync(question, chat.Messages) is { } answer)
+                // A stopped question isn't kept. In the chat, an attack would be read again with every question.
+                if (await runner.AskAsync(question, chat.Messages) is { IsStopped: false } answer)
                     await chat.AddAsync(question, answer);
             }
             catch (Exception ex) when (ErrorMessages.For(ex) is { } message)

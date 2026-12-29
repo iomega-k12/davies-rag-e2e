@@ -11,9 +11,12 @@ public static class ChatClientFactory
 {
     public static IChatClient Create(Settings settings) => Create(settings, transport: null);
 
-    internal static IChatClient Create(Settings settings, PipelineTransport? transport) =>
+    /// <summary>The small, cheap model that checks questions and answers.</summary>
+    public static IChatClient CreateGuard(Settings settings) => Create(settings, transport: null, settings.GuardDeployment);
+
+    internal static IChatClient Create(Settings settings, PipelineTransport? transport, string? deployment = null) =>
         new ChatClient(
-            settings.ChatDeployment,
+            deployment ?? settings.ChatDeployment,
             new ApiKeyCredential(settings.ApiKey),
             AzureClientOptions.Create(settings, transport)).AsIChatClient();
 }

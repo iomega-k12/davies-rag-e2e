@@ -11,6 +11,7 @@ Find the message you see, or the closest one.
 | `AZURE_OPENAI_ENDPOINT in .env isn't a valid address` | Use the full address, as in `.env.example`: it starts with `https://` and ends with `/openai/v1/` |
 | `Azure rejected the key` | Copy the key again. Check that the key and the endpoint belong to the same resource |
 | `Azure can't find the deployment` | Use the deployment's name, which can differ from the model's name. Check that the endpoint ends with `/openai/v1/` |
+| `Your question couldn't be checked` or `The answer couldn't be checked` | Try again. If it happens often, the limit of a deployment in Azure is too low. Unchecked answers are never shown |
 | `Azure is receiving too many requests` | Wait a minute. If it happens often, raise the limit of the deployment in Azure |
 | `Can't reach Azure` | Check your connection, VPN or proxy, and the endpoint |
 

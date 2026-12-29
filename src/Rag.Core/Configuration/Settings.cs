@@ -9,6 +9,8 @@ public sealed class Settings
     private const string ChatName = "AZURE_OPENAI_CHAT_DEPLOYMENT";
     private const string EmbeddingName = "AZURE_OPENAI_EMBEDDING_DEPLOYMENT";
 
+    private const string GuardName = "AZURE_OPENAI_GUARD_DEPLOYMENT";
+
     private const string QdrantHostName = "QDRANT_HOST";
     private const string QdrantPortName = "QDRANT_PORT";
 
@@ -19,10 +21,15 @@ public sealed class Settings
     public string ApiKey { get; }
     public string ChatDeployment { get; }
     public string EmbeddingDeployment { get; }
+    /// <summary>The small model of the guardrails. Only needed to answer questions, so ingest works without it.</summary>
+    public string GuardDeployment => _guard ?? throw new RagException($"Missing in .env: {GuardName}. Create a gpt-5.4-nano deployment in Azure, and write its name there.");
+
     public string QdrantHost { get; }
     public int QdrantPort { get; }
     public string PipelineSchedule { get; }
     public string PipelineTimeZone { get; }
+
+    private readonly string? _guard;
 
     private Settings(Dictionary<string, string> values)
     {
@@ -32,6 +39,8 @@ public sealed class Settings
         ApiKey = values[ApiKeyName];
         ChatDeployment = values[ChatName];
         EmbeddingDeployment = values[EmbeddingName];
+
+        _guard = values.GetValueOrDefault(GuardName) is { Length: > 0 } guard ? guard : null;
 
         // The defaults match docker-compose.yml.
         QdrantHost = values.GetValueOrDefault(QdrantHostName) is { Length: > 0 } host ? host : "127.0.0.1";
@@ -66,7 +75,7 @@ public sealed class Settings
     /// <summary>A container has no .env file. Docker Compose passes its values as environment variables.</summary>
     private static Dictionary<string, string> ReadEnvironment()
     {
-        string[] names = [EndpointName, ApiKeyName, ChatName, EmbeddingName, QdrantHostName, QdrantPortName, ScheduleName, TimeZoneName];
+        string[] names = [EndpointName, ApiKeyName, ChatName, EmbeddingName, GuardName, QdrantHostName, QdrantPortName, ScheduleName, TimeZoneName];
         return names
             .Select(name => (Name: name, Value: Environment.GetEnvironmentVariable(name)))
             .Where(setting => setting.Value is not null)

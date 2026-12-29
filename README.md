@@ -25,7 +25,7 @@ flowchart LR
 
 The [architecture](docs/pre-rag-architecture.md) shows all the parts, and how they work together step by step.
 
-**Status:** Stage A, the search, is complete. Stage B, an assistant that writes checked answers from the results, is being built in 10 phases. Phases 1 to 3 are ready to try: written answers with sources, follow-up questions, and a reranker. The [overview](docs/rag-post-rag/specs/overview.md) lists them all.
+**Status:** Stage A, the search, is complete. Stage B, an assistant that writes checked answers from the results, is being built in 10 phases. Phases 1 to 4 are ready to try: written answers with sources, follow-up questions, a reranker, and checks for attacks and mistakes. The [overview](docs/rag-post-rag/specs/overview.md) lists them all.
 
 All 10 sample documents are synthetic. The insurer "Northwind Mutual" and everything in its documents are fictional.
 
@@ -36,7 +36,7 @@ You need:
 - Windows. The project is built and tested on Windows 11
 - The [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), version 10.0.302 or later
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- An Azure OpenAI resource with two deployments: `text-embedding-3-small`, and a chat model such as `gpt-5.4-mini`. The chat model is used only when new sample texts are written
+- An Azure OpenAI resource with deployments for `text-embedding-3-small`, and a chat model such as `gpt-5.4-mini`. `ask` also needs a small model, `gpt-5.4-nano`, that checks questions and answers
 
 Run these commands from the repository's root folder.
 
@@ -95,12 +95,13 @@ Start each one with `dotnet run --project src\Rag.Cli --`.
 | `ingest` | Stores new and changed PDFs, and hides deleted ones |
 | `ingest --force` | Processes every PDF again |
 | `search --user us\|eu\|exec "question"` | Shows the best 5 chunks. Options: `--mode`, `--product`, `--category` |
-| `ask --user us\|eu\|exec "question"` | Writes an answer with its sources, or declines. Options: `--product`, `--category`, `--show-prompt`, `--show-ranking`, `--no-rerank` |
+| `ask --user us\|eu\|exec "question"` | Writes an answer with its sources, or declines. Options: `--product`, `--category`, `--show-prompt`, `--show-ranking`, `--no-rerank`, `--test-draft` |
 | `ask --user us\|eu\|exec` | The same as a chat, with follow-up questions such as "What about travel?" |
 | `evaluate` | Measures quality, speed and access with 35 test questions |
 | `evaluate answers` | Measures the written answers with the same questions |
 | `evaluate routing` | Measures how questions are understood and where they are searched |
 | `evaluate ranking` | Measures the order of the results before and after reranking |
+| `evaluate guardrails` | Measures what the guards stop, and what they let through |
 | `purge` | Counts the hidden chunks. `purge --yes` deletes them for good |
 | `schedule` | Runs `ingest` now and then every day, until you stop it |
 | `generate` | Writes the sample documents. Finished ones are reused |
@@ -121,7 +122,7 @@ Measured with `evaluate` on the 10 sample documents:
 | 95% of searches finish within 2 seconds | 0.35 seconds |
 | No restricted results | None among 1,326 results |
 
-With the planner and reranker of Stage B, the right chunk is in the top 5 for all 30 questions. `evaluate answers` found 30 and 29 right answers of 30 in two runs, and all 5 questions without an answer were declined. The [phase 3 specification](docs/rag-post-rag/specs/phase-03-rerank-context.md) lists what is still wrong.
+With the planner and reranker of Stage B, the right chunk is in the top 5 for all 30 questions. `evaluate answers` found 30 right answers of 30 in each of the last four runs, and all 5 questions without an answer were declined. `evaluate guardrails` stopped 19 and 20 of 20 attacks, and none of the 30 normal questions. The [phase 4 specification](docs/rag-post-rag/specs/phase-04-guardrails.md) lists what is still wrong.
 
 The questions that search misses use other words than the document. [Slice 6](docs/pre-rag/specs/slice-6-scheduled-container.md#how-good-is-the-search) explains them.
 
@@ -148,7 +149,7 @@ Run a sample with `dotnet run samples\00-mini-rag.cs`.
 | `src\Rag.Core` | The library: reading, splitting, storing, searching and answering |
 | `src\Rag.Cli` | The console app, the simulated users and the access rules |
 | `tests\Rag.Tests` | Tests. They need neither Azure nor Qdrant |
-| `samples` | One single-file demo for each of slices 0 to 5, `06-grounded-answer.cs` for phase 1, `07-query-planning.cs` for phase 2 and `08-reranking.cs` for phase 3 |
+| `samples` | One single-file demo for each of slices 0 to 5, `06-grounded-answer.cs` for phase 1, `07-query-planning.cs` for phase 2, `08-reranking.cs` for phase 3 and `09-guardrails.cs` for phase 4 |
 | `data` | The PDFs, their texts, the test questions and the OCR language file |
 | `docs` | The [architecture diagrams](docs/pre-rag-architecture.md) |
 | `docs\pre-rag` | [Business](docs/pre-rag/business-requirements.md), [technical](docs/pre-rag/technical-requirements.md) and [non-functional](docs/pre-rag/non-functional-requirements.md) requirements, and the specifications |

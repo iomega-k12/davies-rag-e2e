@@ -61,8 +61,21 @@ public class AnswerServiceTests
     {
         var model = new FakeChatClient(Reply("Yes [7]."), Reply("Yes [8]."));
 
-        Assert.Equal(Answer.Declined, await Service(model, TwoChunks).AskAsync(User, Question, cancel: Cancel));
+        var answer = await Service(model, TwoChunks).AskAsync(User, Question, cancel: Cancel);
+
+        Assert.Equal((false, Answer.NotFound), (answer.Answered, answer.Text));
+        Assert.Equal(2, answer.Sources.Count);   // the closest ones, to read
         Assert.Equal(2, model.Requests.Count);
+    }
+
+    [Fact]
+    public async Task The_closest_sources_are_the_cited_ones_and_then_the_best()
+    {
+        SearchResult[] chunks = [.. new[] { 1f, 9f, 2f, 5f }.Select(score => FakeDocumentSearch.Chunk($"Text {score}") with { Score = score })];
+
+        var answer = await Service(new FakeChatClient(Reply("Yes [7]."), Reply("Yes [1][8].")), chunks).AskAsync(User, Question, cancel: Cancel);
+
+        Assert.Equal([1, 2, 4], answer.Sources.Select(source => source.Number));
     }
 
     [Theory]
@@ -83,8 +96,8 @@ public class AnswerServiceTests
 
         await Service(new FakeChatClient(Reply("Yes [7]."), Reply("Fire is covered [2].")), TwoChunks).AskAsync(User, Question, progress: steps, cancel: Cancel);
 
-        Assert.Equal(["Search", "Fit", "Write", "Write again"], steps.Select(step => step.Name));
-        Assert.Equal("rejected: unknown source", steps[2].Detail);
+        Assert.Equal(["Search", "Fit", "Write", "Check", "Write again", "Check"], steps.Select(step => step.Name));
+        Assert.Equal("rejected: unknown source", steps[3].Detail);
         Assert.DoesNotContain(steps, step => step.Detail.Contains("Fire"));
     }
 

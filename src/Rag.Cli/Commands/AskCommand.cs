@@ -14,7 +14,7 @@ internal static class AskCommand
         var user = SimulatedUsers.Get(options.User);
         await qdrant.HealthAsync();
         var model = ChatClientFactory.Create(settings);
-        var service = AnswerServiceFactory.Create(paths, settings, rules, qdrant, model, rerank: !options.NoRerank);
+        var service = AnswerServiceFactory.Create(paths, settings, rules, qdrant, model, rerank: !options.NoRerank, options.TestDraft);
         var runner = new QuestionRunner(service, user, options);
 
         Console.WriteLine($"User:     {user.Name}");

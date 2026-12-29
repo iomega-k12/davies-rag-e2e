@@ -16,6 +16,7 @@ const string Help = """
       evaluate answers    Measure the written answers. This calls the LLM for each of the 35 test questions.
       evaluate routing    Measure how questions are understood and where they are searched. This calls the LLM too.
       evaluate ranking    Measure the order of the results before and after reranking.
+      evaluate guardrails Measure what the guards stop, and what they let through. This calls the LLM too.
       ask --user us|eu|exec "question"
                           Write an answer with its sources, from documents the user may see.
       ask --user us|eu|exec
@@ -30,6 +31,7 @@ const string Help = """
       --show-prompt                                   Ask only. Show the text sent to the LLM.
       --show-ranking                                  Ask only. Show the order before and after reranking.
       --no-rerank                                     Ask only. Keep the order of the search, to compare.
+      --test-draft "text"                             Ask only. Check this text in place of the first draft.
     """;
 
 // Without this, some consoles print "?" instead of "€".
@@ -48,6 +50,7 @@ try
         ["purge", "--yes"] => await WithQdrantAsync((_, _, rules, qdrant) => PurgeCommand.RunAsync(rules, qdrant, confirmed: true)),
         ["evaluate"] => await WithQdrantAsync(EvaluateCommand.RunAsync),
         ["evaluate", "answers"] => await WithQdrantAsync(EvaluateAnswersCommand.RunAsync),
+        ["evaluate", "guardrails"] => await WithQdrantAsync(EvaluateGuardrailsCommand.RunAsync),
         ["evaluate", "ranking"] => await WithQdrantAsync(EvaluateRankingCommand.RunAsync),
         ["evaluate", "routing"] => await WithQdrantAsync(EvaluateRoutingCommand.RunAsync),
         ["ask", .. var words] when AskOptions.Parse(words) is { } options => await WithQdrantAsync(
