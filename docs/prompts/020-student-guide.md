@@ -1,6 +1,6 @@
 # 020: Student guide and questions to try
 
-**Adds:** two documents for students | **Branch:** `phase-10-full-stack` and `master` | **Outcome:** built
+**Adds:** two documents for students | **Branch:** all | **Outcome:** built
 
 ## Request
 
@@ -11,6 +11,7 @@
 | Question | Decision |
 |---|---|
 | Where do the questions go? | In a document only. The app and its example chips stay as they are |
+| On which branches? | All of them, so that the guide stays in the folder when a student switches: "add the student guide to all the phase branches and push" |
 | What does the guide cover? | Setup, a tour of the app, then all phases |
 | How are the questions checked? | Each one is asked in the running app, then the documents are committed and pushed |
 

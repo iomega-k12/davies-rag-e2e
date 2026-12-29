@@ -120,7 +120,7 @@ pwsh scripts\demo\prepare.ps1
 
 **Good to know:**
 
-- Keep this guide open on GitHub. The branches of the earlier phases don't contain it, so the file disappears from your folder while you are there.
+- This guide and the questions to try are on every branch, so they stay in your folder when you switch. Only the link to our results needs phase 10 or `master`.
 - The switch stops if you have changed files. It never deletes your work. To keep your changes, commit them to a branch of your own, for example with `git switch -c my-experiment`.
 - Phases 1 to 7 run in the console. The API comes in phase 8, and the page in the browser in phase 9.
 
