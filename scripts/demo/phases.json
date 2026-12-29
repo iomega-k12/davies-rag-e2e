@@ -1,5 +1,5 @@
 [
-  { "number": 0,  "branch": "master",                      "title": "Preparation",                 "services": ["qdrant"],                                        "settings": [] },
+  { "number": 0,  "branch": "phase-00-preparation",        "title": "Preparation",                 "services": ["qdrant"],                                        "settings": [] },
   { "number": 1,  "branch": "phase-01-grounded-answer",    "title": "Grounded answers",            "services": ["qdrant"],                                        "settings": [] },
   { "number": 2,  "branch": "phase-02-rewrite-route",      "title": "Query rewriting and routing", "services": ["qdrant"],                                        "settings": [] },
   { "number": 3,  "branch": "phase-03-rerank-context",     "title": "Reranking and context",       "services": ["qdrant"],                                        "settings": [] },
