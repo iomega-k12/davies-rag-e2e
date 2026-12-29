@@ -1,0 +1,55 @@
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.answer :is(ul, ol) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--xs);
+  padding-left: var(--lg);
+}
+
+.answer :is(h1, h2, h3, h4) {
+  font: var(--title-md);
+}
+
+.answer table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.answer :is(th, td) {
+  padding: var(--xs) var(--sm);
+  border-bottom: var(--border);
+  text-align: left;
+}
+
+.answer code {
+  font: var(--code);
+}
+
+.answer a {
+  color: inherit;
+}
+
+.cite {
+  min-width: 20px;
+  margin-inline: 2px;
+  padding: 0 5px;
+  border-radius: var(--rounded-sm);
+  background: var(--surface-container-high);
+  color: var(--primary);
+  font: var(--label-sm);
+  line-height: 18px;
+  transition: background-color var(--state-change);
+}
+
+.cite:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+}

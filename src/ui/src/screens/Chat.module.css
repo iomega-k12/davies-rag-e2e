@@ -1,0 +1,61 @@
+.screen {
+  display: flex;
+  height: 100dvh;
+}
+
+.sidebar {
+  flex: none;
+  width: 288px;
+  border-right: var(--border);
+  background: var(--surface-container-lowest);
+}
+
+[data-theme='dark'] .sidebar {
+  background: var(--surface-container-low);
+}
+
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.menuTop {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--sm) var(--sm) 0;
+}
+
+.menu > :nth-child(2) {
+  flex: 1;
+  height: auto;
+  padding-top: 0;
+}
+
+.menuBottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm);
+  padding: var(--md) var(--lg);
+  border-top: var(--border);
+}
+
+/* The rail and the header have these buttons on a wider screen. */
+@media (min-width: 768px) {
+  .menuBottom {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .sidebar {
+    display: none;
+  }
+}

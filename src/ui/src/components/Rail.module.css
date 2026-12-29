@@ -1,0 +1,48 @@
+.rail {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 64px;
+  padding-block: var(--lg);
+  background: var(--rail-navy);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--lg);
+}
+
+.group + .group {
+  gap: var(--md);
+}
+
+.logo,
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--rounded-full);
+}
+
+.logo {
+  background: rgb(255 255 255 / 15%);
+  color: #fff;
+}
+
+.avatar {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  font: var(--label-lg);
+}
+
+@media (max-width: 767px) {
+  .rail {
+    display: none;
+  }
+}

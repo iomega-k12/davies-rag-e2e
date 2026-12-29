@@ -1,0 +1,41 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--md) var(--lg);
+  border-bottom: var(--border);
+}
+
+.header h2 {
+  color: var(--primary);
+  font: var(--headline-lg);
+}
+
+.header p {
+  color: var(--on-surface-variant);
+  font: var(--body-sm);
+}
+
+.fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--md);
+  padding: var(--lg);
+  overflow-y: auto;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sm);
+  padding: var(--md) var(--lg);
+  border-top: var(--border);
+  background: var(--surface-container-low);
+}

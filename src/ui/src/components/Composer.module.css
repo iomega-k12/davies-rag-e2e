@@ -1,0 +1,152 @@
+.footer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm);
+  width: 100%;
+  max-width: 768px;
+  margin-inline: auto;
+  padding: var(--sm) var(--lg) var(--lg);
+}
+
+.above {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--md);
+}
+
+.streaming {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sm);
+  margin-left: auto;
+  padding-block: var(--xs);
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  font: var(--label-sm);
+  white-space: nowrap;
+}
+
+.streaming input {
+  appearance: none;
+  position: relative;
+  width: 32px;
+  height: 18px;
+  border-radius: var(--rounded-full);
+  background: var(--outline);
+  cursor: pointer;
+  transition: background-color var(--state-change);
+}
+
+.streaming input::before {
+  content: '';
+  position: absolute;
+  inset: 3px auto auto 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-lowest);
+  transition: translate var(--state-change);
+}
+
+.streaming input:checked {
+  background: var(--secondary);
+}
+
+.streaming input:checked::before {
+  translate: 14px;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--xs);
+  color: var(--on-surface-variant);
+  font: var(--body-sm);
+}
+
+.examples button {
+  padding: var(--xs) var(--sm);
+  border: var(--border);
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-lowest);
+  color: var(--on-surface);
+}
+
+.examples button:hover:enabled {
+  border-color: var(--primary);
+}
+
+.examples button:disabled {
+  opacity: 0.5;
+}
+
+.form {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sm);
+  padding: var(--sm);
+  border: var(--border);
+  border-radius: var(--rounded-xl);
+  background: var(--surface-container-lowest);
+  box-shadow: var(--shadow);
+}
+
+[data-theme='dark'] .form,
+[data-theme='dark'] .examples button {
+  background: var(--surface-container);
+}
+
+.form:focus-within {
+  border-color: var(--primary);
+}
+
+.form textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 160px;
+  padding: 10px var(--sm);
+  border: 0;
+  outline: 0;
+  background: none;
+  resize: none;
+}
+
+.form textarea::placeholder {
+  color: var(--on-surface-variant);
+  opacity: 1;
+}
+
+.send {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--rounded-lg);
+  background: var(--primary);
+  color: var(--on-primary);
+  transition: opacity var(--state-change);
+}
+
+.send:disabled {
+  opacity: 0.4;
+}
+
+@media (max-width: 767px) {
+  .footer {
+    padding: var(--sm) var(--md) var(--md);
+  }
+
+  .examples {
+    display: none;
+  }
+
+  /* A smaller font would make iPhones zoom in. */
+  .form textarea {
+    font-size: 16px;
+  }
+}

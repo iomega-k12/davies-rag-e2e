@@ -15,3 +15,8 @@ TestResults/
 
 # Created by the slice 0 demo on every run
 data/00-mini-rag.pdf
+
+node_modules/
+# User interface
+node_modules/
+src/ui/dist/

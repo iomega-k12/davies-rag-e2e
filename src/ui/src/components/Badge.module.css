@@ -1,0 +1,30 @@
+.badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--xs);
+  width: fit-content;
+  padding: var(--xs) var(--sm);
+  border-radius: var(--rounded-full);
+  font: var(--label-sm);
+}
+
+.success {
+  background: var(--success-container);
+  color: var(--on-success-container);
+}
+
+.failed {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+
+.online {
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+}
+
+.quiet {
+  background: var(--surface-container-highest);
+  color: var(--on-surface-variant);
+}

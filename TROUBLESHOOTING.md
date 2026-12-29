@@ -62,6 +62,15 @@ Find the message you see, or the closest one.
 | You want a new answer, not a stored one | Add `--no-cache`, or run `cache --clear` to delete all of them |
 | The same question isn't answered from the cache | Another user or filter, a changed document or prompt, or a restart of Redis. All of these are intended |
 
+## The user interface
+
+| Problem | What to do |
+|---|---|
+| "Cannot reach the server" | The API isn't running or not ready. Look at `docker compose ps`, then `docker compose logs api` |
+| "There is no user with this ID" | Use `maria.lopez`, `lukas.weber` or `ananya.rao`. New users can't be created |
+| `http://127.0.0.1:3000` doesn't open | Another program may use port 3000. Stop it, or change the port of `ui` in `docker-compose.yml` |
+| It doesn't show a change to the code | `docker compose up -d --build ui`. While you develop, run `npm ci` once and `npm run dev` in `src\ui`, with the container `ui` stopped |
+
 ## The container
 
 | Problem | What to do |

@@ -1,0 +1,113 @@
+/* Shared by all cards. */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm);
+}
+
+.card {
+  padding: var(--md);
+  border: var(--border);
+  border-radius: var(--rounded-md);
+  background: var(--surface-container-low);
+}
+
+[data-theme='dark'] .card {
+  background: var(--surface-container-high);
+}
+
+.title {
+  color: var(--primary);
+  font: var(--title-md);
+}
+
+.small {
+  color: var(--on-surface-variant);
+  font: var(--body-sm);
+}
+
+.small a {
+  color: inherit;
+}
+
+.large {
+  color: var(--secondary);
+  font: var(--display-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--md);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--sm);
+}
+
+.choice {
+  text-align: left;
+  transition: border-color var(--state-change);
+}
+
+.choice:hover:enabled {
+  border-color: var(--primary);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--sm) var(--md);
+  margin-top: var(--sm);
+  padding-top: var(--sm);
+  border-top: var(--border);
+}
+
+.facts dt {
+  color: var(--on-surface-variant);
+  font: var(--label-sm);
+}
+
+.facts dd {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableArea {
+  overflow-x: auto;
+  border: var(--border);
+  border-radius: var(--rounded-md);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--body-sm);
+}
+
+.table :is(th, td) {
+  padding: var(--sm);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table th {
+  background: var(--surface-container-low);
+  font: var(--label-sm);
+}
+
+.table td {
+  border-top: var(--border);
+}
+
+.more {
+  align-self: flex-start;
+  padding: var(--xs) 0;
+  color: var(--primary);
+  font: var(--label-lg);
+  text-decoration: underline;
+}

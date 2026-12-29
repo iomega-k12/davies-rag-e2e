@@ -55,7 +55,7 @@ services:
 
   # The REST API. Its page for trying it out: http://127.0.0.1:5080/swagger
   api:
-    image: enterprise-rag-api:${PHASE_TAG:-phase-08}
+    image: enterprise-rag-api:${PHASE_TAG:-phase-09}
     build:
       context: .
       dockerfile: src/api/Dockerfile
@@ -87,6 +87,22 @@ services:
       timeout: 5s
       retries: 12
       start_period: 20s
+
+  # The user interface: http://127.0.0.1:3000. nginx also forwards /api to the API, so the browser sees one address.
+  ui:
+    image: enterprise-rag-ui:${PHASE_TAG:-phase-09}
+    build: src/ui
+    restart: unless-stopped
+    depends_on:
+      api: { condition: service_healthy }
+    # Reachable from this machine only, for the same reason as the API.
+    ports:
+      - "127.0.0.1:3000:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   # Starts only when asked, because it calls Azure: docker compose --profile pipeline up -d --build
   pipeline:

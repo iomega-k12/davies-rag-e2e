@@ -5,6 +5,8 @@ The project has no numbered releases yet. Each entry is one slice, newest first.
 ## Unreleased
 
 ### Added
+- Phase 9: a user interface in the browser, with React. It shows live steps, sources that open to their text, and cards for customers, claims and weather
+- Light and dark, layouts for desktop, tablet and phone, and a container with nginx that also forwards requests to the API
 - Phase 8: a REST API with an agent (Microsoft Agent Framework). Replies come as JSON or as a stream, and chats are saved in SQL Server
 - Tools for weather and local time in five cities, and for the user's own preferences. Their results are cited and checked like documents
 - Brief or detailed answers, as the user prefers

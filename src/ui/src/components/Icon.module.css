@@ -1,0 +1,8 @@
+.icon {
+  flex: none;
+  display: inline-block;
+  width: var(--size);
+  height: var(--size);
+  background: currentcolor;
+  mask: var(--file) center / contain no-repeat;
+}

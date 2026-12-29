@@ -1,0 +1,23 @@
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: var(--xs);
+  width: fit-content;
+  max-width: min(512px, 85%);
+  margin-left: auto;
+  padding: var(--sm) var(--md);
+  border-radius: var(--rounded-lg) var(--rounded-lg) var(--rounded-sm);
+  background: var(--secondary);
+  color: var(--on-secondary);
+}
+
+.bubble p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.bubble time {
+  align-self: flex-end;
+  font: var(--label-sm);
+  font-variant-numeric: tabular-nums;
+}

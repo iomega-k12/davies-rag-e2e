@@ -1,0 +1,96 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--xs);
+}
+
+.field label,
+.choice legend {
+  padding: 0;
+  font: var(--label-lg);
+}
+
+.field :is(input, select) {
+  width: 100%;
+  padding: var(--sm) var(--md);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--surface-container-lowest);
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.field ::placeholder {
+  color: var(--on-surface-variant);
+  opacity: 1;
+}
+
+.hint,
+.problem {
+  color: var(--on-surface-variant);
+  font: var(--body-sm);
+}
+
+.problem {
+  color: var(--error);
+}
+
+.choice {
+  padding: 0;
+  border: 0;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sm);
+  margin-top: var(--xs);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+  padding: var(--sm) var(--md);
+  border: var(--border);
+  border-radius: var(--rounded);
+  cursor: pointer;
+}
+
+.option:has(:checked) {
+  border-color: var(--secondary);
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  font-weight: 600;
+}
+
+.option:has(:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.option input {
+  outline: 0;
+  accent-color: var(--secondary);
+}
+
+.others {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm);
+  padding-top: var(--sm);
+  border-top: var(--border);
+}
+
+.others input {
+  padding-block: var(--xs);
+  border-color: var(--outline-variant);
+}
+
+@media (max-width: 767px) {
+  .field :is(input, select) {
+    font-size: 16px;
+  }
+}

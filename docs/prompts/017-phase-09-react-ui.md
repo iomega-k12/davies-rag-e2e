@@ -1,6 +1,6 @@
 # 017: Phase 9, React UI
 
-**Adds:** the assistant in a browser | **Branch:** `phase-09-react-ui` | **Outcome:** not built yet
+**Adds:** the assistant in a browser | **Branch:** `phase-09-react-ui` | **Outcome:** built
 
 Specification: [phase-09-react-ui.md](../rag-post-rag/specs/phase-09-react-ui.md)
 
@@ -67,12 +67,39 @@ Commit only when I ask.
 
 ## Questions and decisions
 
-Filled in while building.
+The request was "lets complete the next phase", right after phase 8 was committed.
+
+| Question | Decision |
+|---|---|
+| How should the UI credit Open-Meteo for the weather data? | A small line on the weather card, with a link |
+| Always show the complete planning and status before the answer, with streaming on or off (request during the review) | Steps stay open above the answer. A new switch "Stream answers", on by default |
+| The services had been shut down meanwhile. Start them for the check? | Yes |
+
+These details were decided while building:
+
+| Topic | Built | Reason |
+|---|---|---|
+| Labels such as "Looked up customers" | Made from the cards, not from the tool events | Only the cards are saved, so a reopened chat looks the same |
+| Leaving a chat during an answer | The answer goes on, and appears in its own chat | Nothing is lost by looking something up |
+| Example questions | One more than in the mockup, different for each group of users | The mockup's examples show nothing about policies |
+| Language in Preferences | A note that answers stay in English | The decision of phase 8 would otherwise look like a mistake |
+| Theme and "Switch user" on a phone | In the menu | The mockup has no place for them |
 
 ## Found while building
 
-Filled in while building.
+| Finding | Action |
+|---|---|
+| In a long chat the whole page scrolled, and the header disappeared | The area with the messages now contains the hidden texts for screen readers |
+| With a stopped API, nginx kept trying for up to a minute | It gives up after 5 seconds |
+| The label "In review" couldn't be seen as a label in dark mode | A lighter background |
 
 ## Checks
 
-Filled in while building.
+| Check | Result |
+|---|---|
+| Automated tests of the UI | 30 of 30 passed |
+| Tests of the library and the API | Not repeated, because their code didn't change |
+| Real questions in Microsoft Edge, by three users | All as expected, 5 to 10 seconds |
+| Requests to other websites | None |
+
+Details, weak spots and what is left for phase 10 are in the [specification](../rag-post-rag/specs/phase-09-react-ui.md#real-results).

@@ -1,0 +1,76 @@
+.steps {
+  padding: var(--sm) var(--md);
+  border: var(--border);
+  border-radius: var(--rounded-md);
+  background: var(--surface-container-low);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--xs);
+  padding: 0;
+  color: var(--on-surface-variant);
+  font: var(--body-sm);
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sm);
+}
+
+.detail {
+  display: block;
+  font: var(--code);
+  overflow-wrap: anywhere;
+}
+
+.seconds {
+  margin-left: auto;
+  font: var(--code);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.current {
+  display: flex;
+  margin-top: var(--xs);
+  align-items: center;
+  gap: var(--sm);
+  font: var(--label-sm);
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--outline-variant);
+  border-top-color: var(--primary);
+  border-radius: var(--rounded-full);
+  animation: turn 800ms linear infinite;
+}
+
+.steps summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--xs);
+  border-radius: var(--rounded-sm);
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  font: var(--label-sm);
+}
+
+.steps[open] summary {
+  margin-bottom: var(--sm);
+}
+
+.steps[open] summary > span {
+  rotate: 180deg;
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}

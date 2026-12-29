@@ -1,0 +1,38 @@
+.reply {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm);
+  max-width: 672px;
+}
+
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md);
+  padding: var(--md);
+  border: var(--border);
+  border-radius: var(--rounded-sm) var(--rounded-lg) var(--rounded-lg);
+  background: var(--surface-container-lowest);
+  box-shadow: var(--shadow);
+}
+
+[data-theme='dark'] .bubble {
+  background: var(--surface-container);
+}
+
+/* A declined answer is no error, so it is quiet: no red, only a dashed line. */
+.refused,
+[data-theme='dark'] .refused {
+  gap: var(--sm);
+  border-style: dashed;
+  background: var(--surface-container-low);
+  box-shadow: none;
+}
+
+.reason {
+  display: flex;
+  align-items: center;
+  gap: var(--xs);
+  color: var(--on-surface-variant);
+  font: var(--label-lg);
+}

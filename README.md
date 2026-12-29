@@ -25,7 +25,7 @@ flowchart LR
 
 The [architecture](docs/pre-rag-architecture.md) shows all the parts, and how they work together step by step.
 
-**Status:** Stage A, the search, is complete. Stage B, an assistant that writes checked answers from the results, is being built in 10 phases. Phases 1 to 8 are ready to try: written answers with sources, follow-up questions, a reranker, checks for attacks and mistakes, a cache for repeated questions, answers from a customer database, online search on request, and a REST API with saved chats. The [overview](docs/rag-post-rag/specs/overview.md) lists them all.
+**Status:** Stage A, the search, is complete. Stage B, an assistant that writes checked answers from the results, is being built in 10 phases. Phases 1 to 9 are ready to try: written answers with sources, follow-up questions, a reranker, checks for attacks and mistakes, a cache for repeated questions, answers from a customer database, online search on request, a REST API with saved chats, and a user interface in the browser. The [overview](docs/rag-post-rag/specs/overview.md) lists them all.
 
 All 10 sample documents are synthetic. The insurer "Northwind Mutual" and everything in its documents are fictional.
 
@@ -118,12 +118,14 @@ Start each one with `dotnet run --project src\Rag.Cli --`.
 | `schedule` | Runs `ingest` now and then every day, until you stop it |
 | `generate` | Writes the sample documents. Finished ones are reused |
 
-To use the assistant as a REST API, start it and open <http://127.0.0.1:5080/swagger>:
+To use the assistant in the browser, start it and open <http://127.0.0.1:3000>. Sign in as `maria.lopez` (US), `lukas.weber` (EU) or `ananya.rao` (executive):
 
 ```powershell
 pwsh scripts\database\initialize.ps1
-docker compose up -d --build api
+docker compose up -d --build ui
 ```
+
+This also starts the REST API. Its own page is <http://127.0.0.1:5080/swagger>.
 
 To run the pipeline every day in a container:
 
@@ -168,7 +170,8 @@ Run a sample with `dotnet run samples\00-mini-rag.cs`.
 | `src\Rag.Core` | The library: reading, splitting, storing, searching and answering, and the access rules |
 | `src\Rag.Cli` | The console app and the simulated users |
 | `src\api` | The REST API: agent, chats, preferences and health checks |
-| `tests` | Tests for the library and for the API. They need neither Azure nor Docker |
+| `src\ui` | The user interface: React, Vite and JavaScript |
+| `tests` | Tests for the library and for the API. They need neither Azure nor Docker. Those of the user interface are in `src\ui\tests` |
 | `samples` | One single-file demo for each of slices 0 to 5, `06-grounded-answer.cs` for phase 1, `07-query-planning.cs` for phase 2, `08-reranking.cs` for phase 3, `09-guardrails.cs` for phase 4, `10-semantic-cache.cs` for phase 5, `11-sql-rag.cs` for phase 6 and `12-agentic-loop.cs` for phase 7 |
 | `data` | The PDFs, their texts, the test questions and the OCR language file |
 | `docs` | The [architecture diagrams](docs/pre-rag-architecture.md) |
@@ -185,4 +188,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change something, and the [co
 
 ## Licence
 
-The code, documents and sample data are under the [MIT licence](LICENSE). The English language file for OCR in `data\tessdata` has its own [Apache 2.0 licence](data/tessdata/LICENSE), and so does the [reranker model](data/models/reranker/LICENSE) by the authors of [cross-encoder/ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2). Packages and container images keep the licences of their authors. Redis 8 is offered under RSALv2, SSPLv1 or AGPLv3: check them before you use it in a product.
+The code, documents and sample data are under the [MIT licence](LICENSE). The English language file for OCR in `data\tessdata` has its own [Apache 2.0 licence](data/tessdata/LICENSE), and so does the [reranker model](data/models/reranker/LICENSE) by the authors of [cross-encoder/ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2). The fonts and icons of the user interface have [their own licences](src/ui/public/licences). Packages and container images keep the licences of their authors. Redis 8 is offered under RSALv2, SSPLv1 or AGPLv3: check them before you use it in a product.

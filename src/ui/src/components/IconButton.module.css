@@ -1,0 +1,38 @@
+.button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--rounded-md);
+  transition: background-color var(--state-change), opacity var(--state-change);
+}
+
+.plain:hover {
+  background: var(--surface-container);
+}
+
+.rail {
+  color: #fff;
+}
+
+.rail:hover,
+.rail[aria-current] {
+  background: rgb(255 255 255 / 15%);
+}
+
+.rail:focus-visible {
+  outline-color: #fff;
+}
+
+.accent {
+  border-radius: var(--rounded-full);
+  background: var(--accent-terracotta);
+  color: #fff;
+}
+
+.accent:hover {
+  opacity: 0.9;
+}

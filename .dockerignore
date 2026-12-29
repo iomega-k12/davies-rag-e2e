@@ -6,3 +6,5 @@
 !src
 src/**/bin
 src/**/obj
+# The user interface has its own image and its own .dockerignore.
+src/ui
