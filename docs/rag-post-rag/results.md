@@ -18,7 +18,7 @@ Measured on 2026-12-29 with `evaluate all`, on one computer with Windows 11, `gp
 | NFR-28 | First progress within 1 second | About 0.1 seconds in single tries, not measured for many questions | Probably |
 | NFR-28 | A cached answer to the same first question within 1 second | 0.1 to 0.6 seconds in single tries | Probably |
 | NFR-28 | A full answer within 15 seconds for 95% of questions | 12.9 seconds for questions with several sources, 7.3 for the database | Yes |
-| NFR-29 | Switching to a finished phase takes under 30 seconds | @@SWITCH@@ | @@SWITCHMET@@ |
+| NFR-29 | Switching to a finished phase takes under 30 seconds | All 22 switches worked, forwards and backwards, in 3 to 29 seconds | Yes |
 
 Other measurements in the same run:
 

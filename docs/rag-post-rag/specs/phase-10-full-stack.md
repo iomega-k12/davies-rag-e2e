@@ -100,7 +100,7 @@ All targets, misses and outages are in the [results](../results.md). The most im
 | `evaluate all` | All targets met, once a mistake in one check was corrected |
 | One service after the other stopped | A clear message within 10 seconds. Without Redis, a normal answer |
 | Keys in images, logs and Git history | None |
-| Switching through all phases | @@SWITCH@@ |
+| Switching through all phases | All 22 switches worked, forwards and backwards, in 3 to 29 seconds |
 
 ## Common questions
 

@@ -94,6 +94,6 @@ These details were decided while building:
 | Build and automated tests | 0 warnings. 438 of 438, 27 of 27 and, for the UI, 31 of 31 passed |
 | `evaluate all` | 19 of 20 targets, and all 20 after the correction above |
 | Setup from nothing, restart, smoke test, outages, search for secrets | All as expected |
-| Switching through all phases | @@SWITCH@@ |
+| Switching through all phases | All 22 switches worked, forwards and backwards, in 3 to 29 seconds |
 
 The numbers and the weak spots are in the [results](../rag-post-rag/results.md).
