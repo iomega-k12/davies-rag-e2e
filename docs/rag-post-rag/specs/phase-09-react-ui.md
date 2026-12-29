@@ -16,7 +16,7 @@ Use the assistant in a browser, with the look of the [mockups](../../ui-mockups/
 
 | Screen | From the mockup | Changes |
 |---|---|---|
-| Sign-in | Layout, colours, texts | "Unknown IDs create a new profile" is removed, because unknown IDs are refused. Company SSO stays inactive |
+| Sign-in | Layout, colours, texts | "Unknown IDs create a new profile" is removed, because unknown IDs are refused. Company SSO stays inactive. Chips for the three sample users, with their region, sign in with one click |
 | Chat, light and dark | Rail, chat list, messages, composer | Steps, sources and "From cache" are added. The "Interactive Preview" text is removed |
 | Preferences | All eight fields | None |
 | Chat on a phone | Menu, chat, composer | The same additions |

@@ -4,6 +4,7 @@ import Button from '../components/Button.jsx';
 import Icon from '../components/Icon.jsx';
 import IconButton from '../components/IconButton.jsx';
 import Notice from '../components/Notice.jsx';
+import { demoUsers } from '../text/demoUsers.js';
 import { cities } from '../text/labels.js';
 import styles from './SignIn.module.css';
 
@@ -18,20 +19,27 @@ export default function SignIn({ theme, onSignedIn }) {
     setProblem(message);
     input.current.focus();
   };
-  const submit = async (event) => {
-    event.preventDefault();
+  const enter = async (id) => {
     setIsOffline(false);
     setProblem(null);
-    if (!userId.trim()) return reject('Please enter a Staff User ID.');
+    if (!id) return reject('Please enter a Staff User ID.');
 
     setIsWaiting(true);
     try {
-      onSignedIn(await signIn(userId.trim()));
+      onSignedIn(await signIn(id));
     } catch (error) {
       setIsWaiting(false);
       if (error.isUnreachable) setIsOffline(true);
       else reject(error.message);
     }
+  };
+  const submit = (event) => {
+    event.preventDefault();
+    enter(userId.trim());
+  };
+  const choose = (user) => {
+    setUserId(user.userId);
+    enter(user.userId);
   };
 
   return (
@@ -56,7 +64,7 @@ export default function SignIn({ theme, onSignedIn }) {
         <section aria-labelledby="sign-in-title" className={styles.card}>
           <div>
             <h2 id="sign-in-title" className={styles.title}>Sign in to workspace</h2>
-            <p className={styles.intro}>Enter your staff ID to continue.</p>
+            <p className={styles.intro}>Choose a sample user, or enter your staff ID.</p>
           </div>
 
           {isOffline && (
@@ -64,6 +72,15 @@ export default function SignIn({ theme, onSignedIn }) {
               Check your connection and try signing in again.
             </Notice>
           )}
+
+          <div role="group" aria-labelledby="demo-users" className={styles.users}>
+            <span id="demo-users" className={styles.hint}>Sample users</span>
+            {demoUsers.map((user) => (
+              <button key={user.userId} type="button" disabled={isWaiting} onClick={() => choose(user)}>
+                <Icon name="person" size={16} />{user.name}<span className={styles.region}>{user.region}</span>
+              </button>
+            ))}
+          </div>
 
           <form className={styles.form} noValidate onSubmit={submit}>
             <label htmlFor="staff-id">Staff User ID</label>
