@@ -24,6 +24,8 @@ Find the message you see, or the closest one.
 | `Can't use the customer database` | Run `docker compose up -d`. The first time, run `pwsh scripts\database\initialize.ps1`. Only questions about customers need it |
 | `Missing in .env: SQL_READER_PASSWORD` | Run `pwsh scripts\database\initialize.ps1` |
 | SQL Server never becomes ready | If you changed or lost `SQL_SA_PASSWORD`, the stored database still has the old one. `docker compose rm -sf sqlserver`, then `docker volume rm enterprise-rag_sqlserver_data` deletes it. Then run the script again |
+| "Online search is switched off" in an answer | Write your key into `.env` as `SERPER_API_KEY`, and don't use `--no-web` |
+| The step "Online" says "not available" | Check the key, your connection, and whether your free searches at Serper are used up. The other sources still answer |
 | Docker can't connect, or mentions a missing pipe or daemon | Start Docker Desktop and wait until it is ready |
 | `port is already allocated` | Another program uses port 6333, 6334, 6379 or 14330. `docker ps` shows whether it is another Qdrant or Redis |
 | Compose can't find `.env` | Create it first. The pipeline container needs it |

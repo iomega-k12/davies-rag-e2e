@@ -16,7 +16,8 @@ internal static class AskCommand
         await qdrant.HealthAsync();
         var model = ChatClientFactory.Create(settings);
         await using var cache = options.UsesCache ? await RedisSemanticCache.ConnectAsync(settings) : null;
-        var service = AnswerServiceFactory.Create(paths, settings, rules, qdrant, model, rerank: !options.NoRerank, options.TestDraft, cache);
+        using var web = options.NoWeb ? null : AnswerServiceFactory.CreateWebSearch(settings);
+        var service = AnswerServiceFactory.Create(paths, settings, rules, qdrant, model, rerank: !options.NoRerank, options.TestDraft, cache, web: web);
         var runner = new QuestionRunner(service, user, options);
 
         Console.WriteLine($"User:     {user.Name}");

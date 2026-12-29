@@ -14,6 +14,15 @@ public sealed record PreparedAnswer(IReadOnlyList<Source> Sources, IReadOnlyList
     /// <summary>All candidates in their new order, to show what reranking changed. Empty without it.</summary>
     public IReadOnlyList<RankedChunk> Ranking { get; init; } = [];
 
+    /// <summary>How often it was searched.</summary>
+    public int Rounds { get; init; } = 1;
+
+    /// <summary>The reply if the sources hold no answer.</summary>
+    internal Answer Declined { get; init; } = Answer.Declined;
+
+    /// <summary>Sentences about what couldn't be searched, for the end of the answer.</summary>
+    internal IReadOnlyList<string> Notes { get; init; } = [];
+
     /// <summary>Where to store the answer once it passed all checks. Null if it isn't stored.</summary>
     internal CacheSlot? CacheSlot { get; init; }
 

@@ -52,7 +52,7 @@ public sealed class AnswerService(AnswerPipeline pipeline, IChatClient model)
             if (result.Answer is { } answer)
                 return answer;
             if (attempt == Attempts)
-                return readable ? Answer.Declined with { Sources = Closest(prepared, draft!) }
+                return readable ? AnswerPipeline.WithNotes(prepared.Declined, prepared.Notes) with { Sources = Closest(prepared, draft!) }
                     : throw new RagException("The model's reply couldn't be read, twice. Please ask again.");
 
             messages.AddRange([new(ChatRole.Assistant, response.Text), new(ChatRole.User, $"{result.Problem} Write the answer again.")]);

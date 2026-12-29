@@ -21,6 +21,8 @@ public sealed class Settings
     private const string SqlPortName = "SQL_PORT";
     private const string SqlReaderName = "SQL_READER_PASSWORD";
 
+    private const string SerperName = "SERPER_API_KEY";
+
     private const string ScheduleName = "PIPELINE_SCHEDULE";
     private const string TimeZoneName = "PIPELINE_TIME_ZONE";
 
@@ -40,6 +42,9 @@ public sealed class Settings
 
     /// <summary>The read-only login of the customer database. Only needed to ask it.</summary>
     public string SqlReaderPassword => _sqlReader ?? throw new RagException($"Missing in .env: {SqlReaderName}. This creates it, and the customer database too: pwsh scripts\\database\\initialize.ps1");
+
+    /// <summary>Null switches online search off. Everything else works without it.</summary>
+    public string? SerperApiKey { get; }
 
     public string PipelineSchedule { get; }
     public string PipelineTimeZone { get; }
@@ -67,6 +72,8 @@ public sealed class Settings
         SqlHost = values.GetValueOrDefault(SqlHostName) is { Length: > 0 } sql ? sql : "127.0.0.1";
         SqlPort = ReadPort(values, SqlPortName, 14330);
         _sqlReader = values.GetValueOrDefault(SqlReaderName) is { Length: > 0 } reader ? reader : null;
+
+        SerperApiKey = values.GetValueOrDefault(SerperName) is { Length: > 0 } serper ? serper : null;
 
         PipelineSchedule = values.GetValueOrDefault(ScheduleName) is { Length: > 0 } schedule ? schedule : "0 2 * * *";
         PipelineTimeZone = values.GetValueOrDefault(TimeZoneName) is { Length: > 0 } timeZone ? timeZone : "UTC";
@@ -100,7 +107,7 @@ public sealed class Settings
     /// <summary>A container has no .env file. Docker Compose passes its values as environment variables.</summary>
     private static Dictionary<string, string> ReadEnvironment()
     {
-        string[] names = [EndpointName, ApiKeyName, ChatName, EmbeddingName, GuardName, QdrantHostName, QdrantPortName, RedisHostName, RedisPortName, SqlHostName, SqlPortName, SqlReaderName, ScheduleName, TimeZoneName];
+        string[] names = [EndpointName, ApiKeyName, ChatName, EmbeddingName, GuardName, QdrantHostName, QdrantPortName, RedisHostName, RedisPortName, SqlHostName, SqlPortName, SqlReaderName, SerperName, ScheduleName, TimeZoneName];
         return names
             .Select(name => (Name: name, Value: Environment.GetEnvironmentVariable(name)))
             .Where(setting => setting.Value is not null)

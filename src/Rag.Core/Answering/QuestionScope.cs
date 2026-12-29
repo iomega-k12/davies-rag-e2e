@@ -14,8 +14,9 @@ internal static partial class QuestionScope
 {
     public static IReadOnlyList<SearchResult> Narrow(string question, IReadOnlyList<SearchResult> chunks)
     {
+        // "The US and the EU home policy" names two.
         // "Does my policy cover a trip to the US?" names a place, not a policy. So "policy" must follow closely.
-        var regions = NamedRegion.Matches(question).Select(match => match.Groups[1].Value).ToHashSet();
+        var regions = NamedRegion.Matches(question).SelectMany(match => new[] { match.Groups[1].Value, match.Groups[2].Value }).Where(region => region.Length > 0).ToHashSet();
         if (regions.Count == 1)
             chunks = [.. chunks.Where(chunk => regions.Contains(chunk.Region) || chunk.Region is not ("US" or "EU"))];
 
@@ -29,6 +30,6 @@ internal static partial class QuestionScope
     private static bool NamesEdition(string question, string year) =>
         Regex.IsMatch(question, $@"\b{year}\s+(\w+\s+){{0,2}}(edition|version|policy)\b|\b(edition|version|policy)\s+(of|from)\s+{year}\b", RegexOptions.IgnoreCase);
 
-    [GeneratedRegex(@"\b(US|EU)\s+(?:\w+\s+){0,2}(?:policy|policies|insurance)\b")]
+    [GeneratedRegex(@"\b(US|EU)\s+(?:(?:and|or|versus|vs\.?)\s+(?:the\s+)?(US|EU)\s+)?(?:\w+\s+){0,2}(?:policy|policies|insurance)\b")]
     private static partial Regex NamedRegion { get; }
 }

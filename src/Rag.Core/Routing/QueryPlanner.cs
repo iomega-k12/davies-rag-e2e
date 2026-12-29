@@ -16,12 +16,15 @@ public sealed class QueryPlanner(IChatClient model, FolderRules rules, bool hasD
 
     private readonly PromptTemplate _template = PromptTemplate.Load("plan");
 
+    /// <summary>The sources that this user may search.</summary>
+    public IReadOnlyList<DocumentSource> Allowed(UserAccess user, SearchRequest request) => SourceCatalog.For(user, request, rules, hasDatabase);
+
     /// <summary>Never fails because of the model. Then the question is searched as it is, everywhere the user may look.</summary>
     /// <param name="history">The last messages before this question, oldest first.</param>
     public async Task<QueryPlan> PlanAsync(
         UserAccess user, SearchRequest request, IReadOnlyList<ChatMessage> history, CancellationToken cancel = default)
     {
-        var allowed = SourceCatalog.For(user, request, rules, hasDatabase);
+        var allowed = Allowed(user, request);
         var everything = QueryPlan.Everything(request.Question, allowed) with { IsComplete = history.Count == 0 };
         if (allowed.Count == 0)
             return everything;
@@ -51,7 +54,7 @@ public sealed class QueryPlanner(IChatClient model, FolderRules rules, bool hasD
     private static string Join(IEnumerable<ChatMessage> messages) =>
         string.Join('\n', messages.Select(Describe)) is { Length: > 0 } text ? text : "(none)";
 
-    private static string Describe(DocumentSource source) =>
+    internal static string Describe(DocumentSource source) =>
         $"- {source.Name}: {source.Description}" + (source.Products.Count > 0 ? $" Products: {string.Join(", ", source.Products)}." : "");
 
     private static string Describe(ChatMessage message) =>

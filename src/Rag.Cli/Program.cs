@@ -19,6 +19,7 @@ const string Help = """
       evaluate guardrails Measure what the guards stop, and what they let through. This calls the LLM too.
       evaluate cache      Measure which questions the cache treats as equal. This calls the LLM too.
       evaluate sql        Measure the answers from the customer database, and try to change it. This calls the LLM too.
+      evaluate federation Measure answers from several sources, and what would be sent online. This calls the LLM, and uses 3 online searches.
       cache               Count the answers in the cache.
       cache --clear       Delete them.
       ask --user us|eu|exec "question"
@@ -36,6 +37,7 @@ const string Help = """
       --show-ranking                                  Ask only. Show the order before and after reranking.
       --no-rerank                                     Ask only. Keep the order of the search, to compare.
       --no-cache                                      Ask only. Neither read nor store answers in the cache.
+      --no-web                                        Ask only. Never search online, even if the question asks for it.
       --test-draft "text"                             Ask only. Check this text in place of the first draft.
     """;
 
@@ -56,6 +58,7 @@ try
         ["evaluate"] => await WithQdrantAsync(EvaluateCommand.RunAsync),
         ["evaluate", "answers"] => await WithQdrantAsync(EvaluateAnswersCommand.RunAsync),
         ["evaluate", "cache"] => await WithQdrantAsync(EvaluateCacheCommand.RunAsync),
+        ["evaluate", "federation"] => await WithQdrantAsync(EvaluateFederationCommand.RunAsync),
         ["evaluate", "guardrails"] => await WithQdrantAsync(EvaluateGuardrailsCommand.RunAsync),
         ["evaluate", "ranking"] => await WithQdrantAsync(EvaluateRankingCommand.RunAsync),
         ["evaluate", "routing"] => await WithQdrantAsync(EvaluateRoutingCommand.RunAsync),

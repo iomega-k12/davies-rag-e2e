@@ -24,7 +24,7 @@ It is also teaching material. Each phase is built once and committed to its own 
 | Answers | `gpt-5.4-mini` |
 | Reranking | Local cross-encoder model on ONNX Runtime |
 | SQL data | Executives only. Fixed functions first, generated SQL if none fits |
-| Online search | Serper, for public information only, with private details removed first |
+| Online search | Serper, only if the user asks for it, with private details removed first |
 | Failed hallucination check | Write the answer once more, then decline and show the closest sources |
 | Streaming | Progress streams live. The answer streams only after it passes the checks |
 | UI | All mockup screens, including weather and all eight preferences, plus sources and step labels. Customer cards show the insurance customers |

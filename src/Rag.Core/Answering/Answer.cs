@@ -12,6 +12,9 @@ public sealed record Answer(bool Answered, string Text, IReadOnlyList<Source> So
 
     public static Answer Declined { get; } = new(false, NotFound, []);
 
+    /// <summary>For everybody who can ask for an online search. Nothing goes online unless the user says so.</summary>
+    public static Answer DeclinedWithHint { get; } = Declined with { Text = $"{NotFound} You can ask me to search online." };
+
     /// <summary>The user asked to change customer records. Saying so is more useful than "not found".</summary>
     public static Answer ReadOnly { get; } = new(false, "I can only read the customer database. I can't change anything in it, and nothing was changed.", []);
 

@@ -14,6 +14,13 @@ internal static partial class SourceFormatter
         foreach (var source in sources)
         {
             var chunk = source.Chunk;
+            if (chunk.IsFromWeb)
+            {
+                // Someone outside wrote all of this, the title too.
+                text.Append($"<source number=\"{source.Number}\" website=\"{Attribute.Replace(chunk.Section, "'")}\" title=\"{Attribute.Replace(chunk.Title, "'")}\">\n{RemoveMarkers(chunk.Text).Trim()}\n</source>\n\n");
+                continue;
+            }
+
             // Rows from the database have neither a page nor a region. Their section can quote the user, so quotes and brackets are removed.
             text.Append(chunk.IsFromDatabase
                 ? $"<source number=\"{source.Number}\" document=\"{chunk.Title}\" section=\"{Attribute.Replace(chunk.Section, "'")}\">\n"

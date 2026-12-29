@@ -70,7 +70,7 @@ New to these terms? See the glossary in the [overview](specs/overview.md).
 | TR-225 | No answer text reaches the user before it passes the checks. Progress is shown live | 4, 8 |
 | TR-226 | Cached answers are kept apart by access group, and expire when documents change | 5 |
 | TR-227 | Generated SQL is one `SELECT`, run with a read-only login, 50 rows and 15 seconds at most | 6 |
-| TR-228 | Private details are removed before an online search | 7 |
+| TR-228 | An online search only happens if the user asks for it. Private details are removed first | 7 |
 | TR-229 | The agent searches again if results aren't enough, at most 3 rounds in total | 7 |
 | TR-230 | If one source fails, the others still answer, and the answer says what was missing | 7 |
 

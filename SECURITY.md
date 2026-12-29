@@ -28,6 +28,8 @@ This is a proof of concept with synthetic data. Before real use it needs at leas
 
 Text from the PDFs is sent to your own Azure OpenAI resource to create embeddings, and so is every question in semantic and hybrid search.
 
+If a user asks for an online search, a short query goes to Serper, an outside company. Names, contact details and our own numbers are removed first, but no filter finds every private detail.
+
 ## If you published a key by mistake
 
 1. Create a new key in the Azure portal straight away. This makes the old one useless.

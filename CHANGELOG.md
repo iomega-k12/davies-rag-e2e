@@ -5,6 +5,10 @@ The project has no numbered releases yet. Each entry is one slice, newest first.
 ## Unreleased
 
 ### Added
+- Phase 7: one question can use documents, the customer database and the internet. If something is missing, it is searched again, at most 3 rounds in total
+- Online search with Serper, only if the user asks for it and without private details. `--no-web` switches it off
+- If a source is down, the others still answer, and the answer names the gap
+- `evaluate federation`
 - Phase 6: executives can ask about customers, policies and claims in SQL Server, with seven fixed functions or generated SQL that is checked and shown
 - `scripts\database\initialize.ps1`, `evaluate sql`, and a read-only login that can't see dates of birth
 - Phase 5: a semantic cache in Redis. A repeated question is answered in 0.1 seconds, and one in other words in about 3

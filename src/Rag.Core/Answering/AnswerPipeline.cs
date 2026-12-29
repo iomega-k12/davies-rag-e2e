@@ -3,12 +3,14 @@ using Microsoft.Extensions.AI;
 using Rag.Core.Access;
 using Rag.Core.Caching;
 using Rag.Core.Context;
+using Rag.Core.Federation;
 using Rag.Core.Guardrails;
 using Rag.Core.Prompts;
 using Rag.Core.Reranking;
 using Rag.Core.Routing;
 using Rag.Core.Search;
 using Rag.Core.StructuredData;
+using Rag.Core.WebSearch;
 
 namespace Rag.Core.Answering;
 
@@ -20,26 +22,20 @@ namespace Rag.Core.Answering;
 /// <param name="grounding">Without one, only the source numbers and the old edition are checked.</param>
 /// <param name="outputGuard">Without one, private or harmful text isn't found.</param>
 /// <param name="cache">Without one, every answer is written anew.</param>
-/// <param name="database">Without one, only documents are searched.</param>
+/// <param name="database">Without one, no customer records are read.</param>
+/// <param name="web">Without one, nothing is searched online.</param>
+/// <param name="sufficiency">Without one, there is a single search.</param>
 public sealed class AnswerPipeline(
     IDocumentSearch search, QueryPlanner? planner = null, IReranker? reranker = null, ContextCompressor? compressor = null,
     InputGuard? inputGuard = null, GroundingChecker? grounding = null, OutputGuard? outputGuard = null,
-    AnswerCache? cache = null, StructuredDataSource? database = null)
+    AnswerCache? cache = null, StructuredDataSource? database = null, WebSource? web = null, SufficiencyChecker? sufficiency = null)
 {
     /// <summary>What search hands over. Reranking and the token limit decide how much of it is used.</summary>
     public const int Candidates = 20;
 
-    /// <summary>For the prompt, beside the question.</summary>
-    private const string DatabaseNote =
-        "\nNOTE: [1] is the result of a query in the customer database, made for this question. \"Asked\" says which rows it selected. "
-        + "Give every row and value that the question asks for, as a list if there are several, even if it gets long. "
-        + "Leave out what wasn't asked, and values that are (none). Use plain words instead of column names. Give the numbers of customers, policies and claims. "
-        + "Write amounts from [1] with £ and a comma for thousands, such as £1,250. Copy values, and never count or calculate yourself. "
-        + "If another source gives a different value for the same question, give both, and say which one is from the customer database and which one from which report. "
-        + "If [1] has 0 rows, that is an answer too: set \"answered\" to true, answer in the words of the question, such as \"No customer has ...\" or \"There is no claim ...\", and cite [1].\n";
+    private const string WebOnly = "This comes from websites, not from company documents.";
 
-    private readonly PlannedSearch _search = new(search, planner, database);
-    private readonly ContextBuilder _context = new(compressor);
+    private readonly ResearchLoop _research = new(new PlannedSearch(search, planner, database, web), new ContextBuilder(compressor), reranker, sufficiency);
     private readonly PromptTemplate _template = PromptTemplate.Load("answer");
 
     /// <summary>Checks the question, finds the sources and fills the prompt. The number of results in the request isn't used.</summary>
@@ -60,10 +56,13 @@ public sealed class AnswerPipeline(
 
         // A stored question already passed the guard, so exactly the same text needs no second look.
         // A follow-up has to wait for the plan: "What about travel?" can mean anything.
+        // Whoever asks for an online search wants a new one, not a stored answer.
+        var isOnline = web is not null && WebSearchRequest.IsAsked(request.Question);
+        var usesCache = cache is not null && !isOnline;
         CacheSlot? slot = null;
-        if (cache is not null && history.Count == 0)
+        if (usesCache && history.Count == 0)
         {
-            var same = await LookUpAsync(() => cache.FindSameAsync(user, request, request.Question, cancel), progress, isLast: false);
+            var same = await LookUpAsync(() => cache!.FindSameAsync(user, request, request.Question, cancel), progress, isLast: false);
             if (same.Answer is { } known)
                 return new PreparedAnswer([], [], known);
             slot = same.Slot;
@@ -71,7 +70,7 @@ public sealed class AnswerPipeline(
 
         // The plan and the cache don't wait for the guard's model. If it says no, their results are thrown away.
         using var early = CancellationTokenSource.CreateLinkedTokenSource(cancel);
-        var planning = _search.PlanAsync(user, request, history, progress, early.Token);
+        var planning = _research.Search.PlanAsync(user, request, history, progress, early.Token);
         var similar = slot is null ? null : LookUpAsync(() => cache!.FindSimilarAsync(slot, early.Token), progress);
         var background = similar is null ? planning : Task.WhenAll(planning, similar);
         if (inputGuard is not null
@@ -90,60 +89,46 @@ public sealed class AnswerPipeline(
         }
 
         var plan = await planning;
-        if (cache is not null && history.Count > 0 && plan is { IsComplete: true })
+        if (usesCache && history.Count > 0 && plan is { IsComplete: true })
         {
-            var lookup = await LookUpAsync(() => cache.FindSameAsync(user, request, plan.Question, cancel), progress, isLast: false);
+            var lookup = await LookUpAsync(() => cache!.FindSameAsync(user, request, plan.Question, cancel), progress, isLast: false);
             if (lookup is { Answer: null, Slot: { } next })
-                lookup = await LookUpAsync(() => cache.FindSimilarAsync(next, cancel), progress);
+                lookup = await LookUpAsync(() => cache!.FindSimilarAsync(next, cancel), progress);
             if (lookup.Answer is { } known)
                 return new PreparedAnswer([], [], known);
             slot = lookup.Slot;
         }
 
-        var (question, found, records) = await _search.SearchAsync(user, request, plan, progress, cancel);
-        if (records is { Outcome: DatabaseOutcome.ChangeRefused })
+        var found = await _research.RunAsync(user, request, plan, progress, cancel);
+        if (found.ChangeRefused)
             return new PreparedAnswer([], [], Answer.ReadOnly);
 
-        var results = QuestionScope.Narrow(question, found);
-        var rows = records?.Rows;
+        // Whoever got an online search doesn't need to hear about it.
+        var declined = web is { IsAvailable: true } && !isOnline ? Answer.DeclinedWithHint : Answer.Declined;
 
         // Without sources, the model could only guess. So it isn't asked.
-        if (results.Count == 0 && rows is null)
-            return new PreparedAnswer([], [], Answer.Declined);
+        if (found.Sources.Count == 0)
+            return new PreparedAnswer([], [], WithNotes(declined, found.Notes));
 
-        IReadOnlyList<RankedChunk> ranking = [];
-        if (reranker is not null && results.Count > 0)
-        {
-            var clock = Stopwatch.StartNew();
-            var ranked = await Task.Run(() => reranker.Rerank(question, results, cancel), cancel);
-            ranking = [.. ranked.Select(chunk => new RankedChunk(PositionOf(chunk, results), chunk))];
-            progress?.Report(new PipelineStep("Rerank", $"{ranked.Count} sources, the best one was number {ranking[0].Before}", clock.Elapsed));
-            results = ranked;
-        }
-
-        var fitting = Stopwatch.StartNew();
-        var context = await _context.BuildAsync(question, results, isRanked: reranker is not null, cancel);
-        if (results.Count > 0)
-            progress?.Report(new PipelineStep("Fit", Describe(context), fitting.Elapsed));
-
-        // Rows are right or wrong, not more or less relevant. So they aren't reranked, never shortened, and come first.
-        IReadOnlyList<SearchResult> all = rows is null ? context.Chunks : [rows, .. context.Chunks];
-        IReadOnlyList<Source> sources = [.. all.Select((chunk, index) => new Source(index + 1, chunk))];
-        var editions = PolicyEditions.Find(sources);
+        var sources = ResearchLoop.Number(found.Sources);
+        var editions = PolicyEditions.Find([.. sources.Where(source => source.Chunk is { IsFromDatabase: false, IsFromWeb: false })]);
         var prompt = _template.Fill(new Dictionary<string, string>
         {
             ["sources"] = SourceFormatter.Format(sources),
-            ["question"] = question,
+            ["question"] = found.Question,
             ["editions"] = editions?.Note ?? "",
-            ["database"] = rows is null ? "" : DatabaseNote,
+            ["notes"] = SourceNotes.For(sources, isIncomplete: found.Notes.Count > 0),
         });
         return new PreparedAnswer(sources, prompt)
         {
-            Question = question,
+            Question = found.Question,
             Editions = editions,
-            Ranking = ranking,
-            // Records change at any time, and they are personal. Also not stored if the database should have been part of the answer.
-            CacheSlot = plan is { UsesDatabase: true } ? null : slot,
+            Ranking = found.Ranking,
+            Declined = declined,
+            Notes = found.Notes,
+            Rounds = found.Rounds,
+            // Records and websites change at any time, and records are personal. An answer with a gap would hide the full one later.
+            CacheSlot = found.UsedLiveData || found.Notes.Count > 0 ? null : slot,
         };
     }
 
@@ -183,21 +168,25 @@ public sealed class AnswerPipeline(
         }
     }
 
-    private static int PositionOf(SearchResult chunk, IReadOnlyList<SearchResult> results) =>
-        1 + results.Index().First(result => result.Item with { Score = chunk.Score } == chunk).Index;
-
-    private static string Describe(BuiltContext context) =>
-        $"{context.Chunks.Count} sources, {context.Tokens:N0} tokens"
-        + (context.Shortened > 0 ? $"; {context.Shortened} shortened, {context.TokensBefore:N0} tokens before" : "");
-
     /// <summary>Decides whether a draft may be shown, and stores it if it may.</summary>
     public async Task<CheckResult> CheckAsync(PreparedAnswer prepared, AnswerDraft draft, CancellationToken cancel = default)
     {
         var result = await JudgeAsync(prepared, draft, cancel);
+        if (result.Answer is { IsStopped: false } checkedAnswer)
+            result = result with { Answer = WithNotes(FromWebOnly(checkedAnswer), prepared.Notes) };
         if (cache is not null && prepared.CacheSlot is { } slot && result.Answer is { Answered: true } answer)
             await cache.StoreAsync(slot, answer, cancel);
         return result;
     }
+
+    /// <summary>A user must not take a website for the company's own word.</summary>
+    private static Answer FromWebOnly(Answer answer) =>
+        answer.Answered && answer.Sources.Count > 0 && answer.Sources.All(source => source.Chunk.IsFromWeb)
+            ? answer with { Text = $"{WebOnly} {answer.Text}" } : answer;
+
+    /// <summary>Code adds these after the checks, because no source can support them.</summary>
+    internal static Answer WithNotes(Answer answer, IReadOnlyList<string> notes) =>
+        notes.Count == 0 ? answer : answer with { Text = $"{answer.Text}\n\n{string.Join(' ', notes)}" };
 
     private async Task<CheckResult> JudgeAsync(PreparedAnswer prepared, AnswerDraft draft, CancellationToken cancel)
     {
@@ -229,7 +218,7 @@ public sealed class AnswerPipeline(
         {
             if (old is not null)
                 return Accept(prepared, $"I found this only in the {editions!.Year} edition: {old}");
-            return draft.Answered ? CheckResult.Reject("empty answer", "The answer is empty.") : CheckResult.Accept(Answer.Declined);
+            return draft.Answered ? CheckResult.Reject("empty answer", "The answer is empty.") : CheckResult.Accept(prepared.Declined);
         }
 
         var cited = Citations.Find(draft.Answer);

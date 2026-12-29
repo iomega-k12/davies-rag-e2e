@@ -18,6 +18,7 @@ public class QuestionScopeTests
     [InlineData("Is hail covered by EU insurance?", "3,4")]
     [InlineData("How much will US car insurance prices go up?", "1,2,4")]
     [InlineData("Compare the US policy with the EU policy", "1,2,3,4")]
+    [InlineData("Compare theft in the US and the EU home policy", "1,2,3,4")]
     [InlineData("Does my policy cover a trip to the US?", "1,2,3,4")]           // a place
     [InlineData("Can you tell us which policy applies?", "1,2,3,4")]            // a pronoun
     [InlineData("What was the dwelling limit in the 2009 edition?", "2,3,4")]

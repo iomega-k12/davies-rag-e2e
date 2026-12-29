@@ -64,9 +64,10 @@ services:
     environment:
       QDRANT_HOST: qdrant
       QDRANT_PORT: "6334"
-      # The pipeline never uses the customer database, so it doesn't get the passwords from .env.
+      # The pipeline never uses the customer database or online search, so it doesn't get these values from .env.
       SQL_SA_PASSWORD: ""
       SQL_READER_PASSWORD: ""
+      SERPER_API_KEY: ""
     # Read only: the pipeline can never change or delete a document.
     volumes:
       - ./data:/rag/data:ro

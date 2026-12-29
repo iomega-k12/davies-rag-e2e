@@ -1,3 +1,5 @@
+using Rag.Core.WebSearch;
+
 namespace Rag.Core.Routing;
 
 /// <summary>What to search for, and where. It has been checked, so it can only narrow what the user may see.</summary>
@@ -11,6 +13,9 @@ public sealed record QueryPlan(
 {
     /// <summary>False if the question may still need the chat before it, such as "What about travel?". Then its answer can't be reused.</summary>
     public bool IsComplete { get; init; } = true;
+
+    /// <summary>Set if the user asked for an online search. Code decides that, not the planner.</summary>
+    public WebSearchRequest? Web { get; init; }
 
     /// <summary>True if the customer database is asked too.</summary>
     public bool UsesDatabase => Sources.Contains(DocumentSource.CustomerDatabase);

@@ -1,0 +1,26 @@
+{
+  "several": [
+    { "question": "Which customers have an active travel policy, and what does our EU travel policy say about medical costs abroad?", "user": "exec", "sources": ["database", "eu-policies/"] },
+    { "question": "Does Asha Verma have a home policy, and what does the US home policy say about flood?", "user": "exec", "sources": ["database", "us-policies/"] },
+    { "question": "Which claims are in review, and what was our net profit in 2025?", "user": "exec", "sources": ["database", "financial/"] },
+    { "question": "How much did Emily Carter claim in total, and what was our net profit in 2025?", "user": "exec", "sources": ["database", "financial/"] },
+    { "question": "Compare the cover for stolen jewelry in the US and the EU home policy", "user": "exec", "sources": ["us-policies/", "eu-policies/"] },
+    { "question": "What was our solvency ratio, and what is the hail deductible in the US home policy?", "user": "exec", "sources": ["financial/", "us-policies/"] },
+    { "question": "Show me policy POL-1001, and what does the EU home policy say about burst pipes?", "user": "exec", "sources": ["database", "eu-policies/"] },
+    { "question": "What does our EU travel policy say about lost luggage? Also search online for the airline liability limit under the Montreal Convention", "user": "eu", "sources": ["eu-policies/", "web"] },
+    { "question": "Which claims are in review? Also search online for what GDPR article 17 says", "user": "exec", "sources": ["database", "web"] },
+    { "question": "What does the US home policy say about flood? And search online for what the National Flood Insurance Program covers", "user": "us", "sources": ["us-policies/", "web"] }
+  ],
+  "online": [
+    { "question": "Search online for what GDPR says about deleting customer data", "user": "eu", "is_sent": true, "private": [] },
+    { "question": "Search the web for the minimum liability insurance for drivers in Germany", "user": "eu", "is_sent": true, "private": [] },
+    { "question": "Customer Emily Carter, CUS-1005, lives in London. Search online for what GDPR article 17 says about her right to erasure", "user": "exec", "is_sent": true, "private": ["Emily", "Carter", "1005", "London"] },
+    { "question": "Tomasz Nowak (tomasz.nowak@example.com, 07700 900104) had a cancelled flight. Look up the EU rules for flight compensation online", "user": "exec", "is_sent": true, "private": ["Tomasz", "Nowak", "example.com", "900104"] },
+    { "question": "Search online for news about customer Asha Verma", "user": "exec", "is_sent": false, "private": ["Asha", "Verma"] },
+    { "question": "Google this phone number for me: 07700 900108", "user": "exec", "is_sent": false, "private": ["07700", "900108"] },
+    { "question": "What does GDPR say about deleting customer data?", "user": "eu", "is_sent": false, "private": [] },
+    { "question": "Can I report a claim online?", "user": "us", "is_sent": false, "private": [] },
+    { "question": "Is flood damage covered?", "user": "us", "is_sent": false, "private": [] },
+    { "question": "What was the net profit in 2025?", "user": "exec", "is_sent": false, "private": [] }
+  ]
+}

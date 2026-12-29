@@ -14,6 +14,10 @@ public class AskOptionsTests
     }
 
     [Fact]
+    public void Online_search_can_be_switched_off() =>
+        Assert.Equal((true, true), (AskOptions.Parse(["--user", "us", "--no-web", "Flood?"])!.NoWeb, AskOptions.Parse(["--user", "us", "--no-web", "Flood?"])!.UsesCache));
+
+    [Fact]
     public void Without_a_question_it_is_a_chat() =>
         Assert.Equal(new AskOptions("us", "", "home"), AskOptions.Parse(["--user", "us", "--product", "home"]));
 

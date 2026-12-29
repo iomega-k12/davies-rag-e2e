@@ -25,7 +25,7 @@ flowchart LR
 
 The [architecture](docs/pre-rag-architecture.md) shows all the parts, and how they work together step by step.
 
-**Status:** Stage A, the search, is complete. Stage B, an assistant that writes checked answers from the results, is being built in 10 phases. Phases 1 to 6 are ready to try: written answers with sources, follow-up questions, a reranker, checks for attacks and mistakes, a cache for repeated questions, and answers from a customer database. The [overview](docs/rag-post-rag/specs/overview.md) lists them all.
+**Status:** Stage A, the search, is complete. Stage B, an assistant that writes checked answers from the results, is being built in 10 phases. Phases 1 to 7 are ready to try: written answers with sources, follow-up questions, a reranker, checks for attacks and mistakes, a cache for repeated questions, answers from a customer database, and online search on request. The [overview](docs/rag-post-rag/specs/overview.md) lists them all.
 
 All 10 sample documents are synthetic. The insurer "Northwind Mutual" and everything in its documents are fictional.
 
@@ -57,6 +57,8 @@ Run these commands from the repository's root folder.
    ```powershell
    pwsh scripts\database\initialize.ps1
    ```
+
+   Online search is optional. It needs a key from [Serper](https://serper.dev), a paid service with a free starting amount. Write it into `.env` as `SERPER_API_KEY`.
 
 3. Store the sample documents. This calls Azure and takes about 30 seconds:
 
@@ -101,7 +103,7 @@ Start each one with `dotnet run --project src\Rag.Cli --`.
 | `ingest` | Stores new and changed PDFs, and hides deleted ones |
 | `ingest --force` | Processes every PDF again |
 | `search --user us\|eu\|exec "question"` | Shows the best 5 chunks. Options: `--mode`, `--product`, `--category` |
-| `ask --user us\|eu\|exec "question"` | Writes an answer with its sources, or declines. Options: `--product`, `--category`, `--show-prompt`, `--show-ranking`, `--no-rerank`, `--no-cache`, `--test-draft` |
+| `ask --user us\|eu\|exec "question"` | Writes an answer with its sources, or declines. Options: `--product`, `--category`, `--show-prompt`, `--show-ranking`, `--no-rerank`, `--no-cache`, `--no-web`, `--test-draft` |
 | `ask --user us\|eu\|exec` | The same as a chat, with follow-up questions such as "What about travel?" |
 | `evaluate` | Measures quality, speed and access with 35 test questions |
 | `evaluate answers` | Measures the written answers with the same questions |
@@ -110,6 +112,7 @@ Start each one with `dotnet run --project src\Rag.Cli --`.
 | `evaluate guardrails` | Measures what the guards stop, and what they let through |
 | `evaluate cache` | Measures which questions the cache treats as equal |
 | `evaluate sql` | Measures the answers from the customer database, and tries to change it |
+| `evaluate federation` | Measures answers from several sources, and what would be sent online. Uses 3 paid online searches |
 | `cache` | Counts the stored answers. `cache --clear` deletes them |
 | `purge` | Counts the hidden chunks. `purge --yes` deletes them for good |
 | `schedule` | Runs `ingest` now and then every day, until you stop it |
@@ -158,7 +161,7 @@ Run a sample with `dotnet run samples\00-mini-rag.cs`.
 | `src\Rag.Core` | The library: reading, splitting, storing, searching and answering |
 | `src\Rag.Cli` | The console app, the simulated users and the access rules |
 | `tests\Rag.Tests` | Tests. They need neither Azure nor Docker |
-| `samples` | One single-file demo for each of slices 0 to 5, `06-grounded-answer.cs` for phase 1, `07-query-planning.cs` for phase 2, `08-reranking.cs` for phase 3, `09-guardrails.cs` for phase 4 and `10-semantic-cache.cs` for phase 5 |
+| `samples` | One single-file demo for each of slices 0 to 5, `06-grounded-answer.cs` for phase 1, `07-query-planning.cs` for phase 2, `08-reranking.cs` for phase 3, `09-guardrails.cs` for phase 4, `10-semantic-cache.cs` for phase 5, `11-sql-rag.cs` for phase 6 and `12-agentic-loop.cs` for phase 7 |
 | `data` | The PDFs, their texts, the test questions and the OCR language file |
 | `docs` | The [architecture diagrams](docs/pre-rag-architecture.md) |
 | `docs\pre-rag` | [Business](docs/pre-rag/business-requirements.md), [technical](docs/pre-rag/technical-requirements.md) and [non-functional](docs/pre-rag/non-functional-requirements.md) requirements, and the specifications |

@@ -1,6 +1,6 @@
 # 015: Phase 7, Agentic federation
 
-**Adds:** online search, combined sources and the agentic loop | **Branch:** `phase-07-agentic-federation` | **Outcome:** not built yet
+**Adds:** online search, combined sources and the agentic loop | **Branch:** `phase-07-agentic-federation` | **Outcome:** built
 
 Specification: [phase-07-agentic-federation.md](../rag-post-rag/specs/phase-07-agentic-federation.md)
 
@@ -67,12 +67,36 @@ Commit only when I ask.
 
 ## Questions and decisions
 
-Filled in while building.
+The request was "build phase 7 now". Testing stays short in each phase, with a full test at the end.
+
+| Question | Decision |
+|---|---|
+| When may the system search online? | Only if the user asks. After a warning that a question about GDPR then finds nothing: a declined answer adds a hint |
+| Who may search online? | All three users |
+| How many paid searches while building? | At most 15. 8 were used |
+
+These details changed while building:
+
+| Planned | Built | Reason |
+|---|---|---|
+| The planner chooses online search | A pattern in code looks for the user's wish | Then no model can send anything by itself |
+| Online search in every round | Only in the first | Later searches are written from documents and customer records |
+| `DocumentSource` in `Federation` | `PolicyDocuments` | The planner already uses that name |
 
 ## Found while building
 
-Filled in while building.
+| Finding | Action |
+|---|---|
+| The input guard stopped "Search online for what GDPR says" as unrelated | Its prompt now allows public facts that matter to insurance or its customers |
+| "The US and the EU home policy" was read as EU only, so the comparison was declined | The pattern understands both regions. This was a mistake from phase 1 |
+| The second search repeated the customer's or office's name, which the missing text never contains | The prompt says to replace it with what a source says, such as the plan |
+| With the database down, the second round asked it again | A source that failed isn't asked twice |
 
 ## Checks
 
-Filled in while building.
+| Check | Result |
+|---|---|
+| Build and automated tests | 0 warnings, 437 of 437 passed |
+| `evaluate federation` | 9 of 10 with all sources, 10 of 10 online decisions, 0 private details |
+| `evaluate answers`, `guardrails` | All targets met: 30 of 30 and 5 of 5, 20 of 20 attacks stopped, no normal question stopped |
+| Acceptance checks and the sample | Done. What is left for phase 10 is in the [specification](../rag-post-rag/specs/phase-07-agentic-federation.md#acceptance-checks) |
