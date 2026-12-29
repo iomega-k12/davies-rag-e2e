@@ -159,6 +159,21 @@ The project was built in slices. Each one adds a feature, explains the choices b
 
 Run a sample with `dotnet run samples\00-mini-rag.cs`.
 
+## Jump to a phase
+
+Stage B was built in phases, and each one has its own finished branch. In Claude Code, or in GitHub Copilot Chat in VS Code, type one of these:
+
+| Command | What it does |
+|---|---|
+| `/demo-prepare` | Downloads and builds every phase. Run it once before the first switch. It takes several minutes |
+| `/phase-00` to `/phase-10` | Switches to that phase, starts what it needs, and shows what's new and what to try. It writes no code |
+
+**You need:** Docker Desktop running, PowerShell 7, the .NET 10 SDK, and a filled `.env`. Commit or undo your own changes first, because the switch stops if there are any.
+
+**In Copilot:** open this folder in an up-to-date VS Code and use agent mode. Copilot may ask before it runs the command. Check that it starts with `pwsh -NoProfile -File scripts/demo/`, then allow it.
+
+**Without an assistant:** run `pwsh scripts\demo\switch-phase.ps1 3`.
+
 ## Where things are
 
 | Folder | Contents |
@@ -177,7 +192,8 @@ Run a sample with `dotnet run samples\00-mini-rag.cs`.
 | `docs\ui-mockups` | The designs of the user interface |
 | `docs\prompts` | The questions and decisions behind each slice, and the prompts for each Stage B phase |
 | `scripts` | `setup.ps1` starts everything, `smoke-test.ps1` checks it |
-| `scripts\demo` | Switches to a finished phase for a demo. In Claude Code: `/phase-00` to `/phase-10` |
+| `scripts\demo` | Switches to a finished phase. See [Jump to a phase](#jump-to-a-phase) |
+| `.claude\commands`, `.github\skills` | The switch commands for Claude Code and for GitHub Copilot |
 
 ## Contributing and security
 

@@ -32,9 +32,9 @@ Each branch contains all the earlier ones. A fix to an earlier phase is merged f
 
 ## How to use this in a demo
 
-Every phase is built before the demo. In Claude Code, type `/phase-03` to switch to phase 3. No code is written: the command switches the branch, starts what the phase needs and shows what to try.
+Every phase is built before the demo. In Claude Code or GitHub Copilot Chat, type `/phase-03` to switch to phase 3. No code is written: the command switches the branch, starts what the phase needs and shows what to try.
 
-Without Claude Code, run `pwsh scripts\demo\switch-phase.ps1 3`, or paste the demo prompt from the phase's file in [docs\prompts](../../prompts/008-stage-b-planning.md).
+Without an assistant, run `pwsh scripts\demo\switch-phase.ps1 3`, or paste the demo prompt from the phase's file in [docs\prompts](../../prompts/008-stage-b-planning.md).
 
 ## The `ask` command
 
