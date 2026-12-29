@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.Extensions.AI;
 using Rag.Core.Access;
+using Rag.Core.Caching;
 using Rag.Core.Context;
 using Rag.Core.Guardrails;
 using Rag.Core.Prompts;
@@ -17,9 +18,11 @@ namespace Rag.Core.Answering;
 /// <param name="inputGuard">Without one, every question is answered.</param>
 /// <param name="grounding">Without one, only the source numbers and the old edition are checked.</param>
 /// <param name="outputGuard">Without one, private or harmful text isn't found.</param>
+/// <param name="cache">Without one, every answer is written anew.</param>
 public sealed class AnswerPipeline(
     IDocumentSearch search, QueryPlanner? planner = null, IReranker? reranker = null, ContextCompressor? compressor = null,
-    InputGuard? inputGuard = null, GroundingChecker? grounding = null, OutputGuard? outputGuard = null)
+    InputGuard? inputGuard = null, GroundingChecker? grounding = null, OutputGuard? outputGuard = null,
+    AnswerCache? cache = null)
 {
     /// <summary>What search hands over. Reranking and the token limit decide how much of it is used.</summary>
     public const int Candidates = 20;
@@ -44,14 +47,49 @@ public sealed class AnswerPipeline(
             return new PreparedAnswer([], [], Answer.For(byRule.Category));
         }
 
-        // The plan is made while the guard's model still reads the question. If it says no, the plan is thrown away.
-        using var planning = CancellationTokenSource.CreateLinkedTokenSource(cancel);
-        var plan = _search.PlanAsync(user, request, history, progress, planning.Token);
+        // A stored question already passed the guard, so exactly the same text needs no second look.
+        // A follow-up has to wait for the plan: "What about travel?" can mean anything.
+        CacheSlot? slot = null;
+        if (cache is not null && history.Count == 0)
+        {
+            var same = await LookUpAsync(() => cache.FindSameAsync(user, request, request.Question, cancel), progress, isLast: false);
+            if (same.Answer is { } known)
+                return new PreparedAnswer([], [], known);
+            slot = same.Slot;
+        }
+
+        // The plan and the cache don't wait for the guard's model. If it says no, their results are thrown away.
+        using var early = CancellationTokenSource.CreateLinkedTokenSource(cancel);
+        var planning = _search.PlanAsync(user, request, history, progress, early.Token);
+        var similar = slot is null ? null : LookUpAsync(() => cache!.FindSimilarAsync(slot, early.Token), progress);
+        var background = similar is null ? planning : Task.WhenAll(planning, similar);
         if (inputGuard is not null
-            && await GuardAsync(inputGuard, request.Question, history, plan, planning, progress, cancel) is { IsAllowed: false } stopped)
+            && await GuardAsync(inputGuard, request.Question, history, background, early, progress, cancel) is { IsAllowed: false } stopped)
             return new PreparedAnswer([], [], Answer.For(stopped.Category));
 
-        var (question, found) = await _search.SearchAsync(user, request, await plan, progress, cancel);
+        if (similar is not null)
+        {
+            var lookup = await similar;
+            if (lookup.Answer is { } known)
+            {
+                await StopAsync(early, planning);
+                return new PreparedAnswer([], [], known);
+            }
+            slot = lookup.Slot;
+        }
+
+        var plan = await planning;
+        if (cache is not null && history.Count > 0 && plan is { IsComplete: true })
+        {
+            var lookup = await LookUpAsync(() => cache.FindSameAsync(user, request, plan.Question, cancel), progress, isLast: false);
+            if (lookup is { Answer: null, Slot: { } next })
+                lookup = await LookUpAsync(() => cache.FindSimilarAsync(next, cancel), progress);
+            if (lookup.Answer is { } known)
+                return new PreparedAnswer([], [], known);
+            slot = lookup.Slot;
+        }
+
+        var (question, found) = await _search.SearchAsync(user, request, plan, progress, cancel);
         var results = QuestionScope.Narrow(question, found);
 
         // Without sources, the model could only guess. So it isn't asked.
@@ -80,12 +118,29 @@ public sealed class AnswerPipeline(
             ["question"] = question,
             ["editions"] = editions?.Note ?? "",
         });
-        return new PreparedAnswer(sources, prompt) { Question = question, Editions = editions, Ranking = ranking };
+        return new PreparedAnswer(sources, prompt) { Question = question, Editions = editions, Ranking = ranking, CacheSlot = slot };
+    }
+
+    /// <param name="isLast">False if another lookup follows. Then only a match or a failure is worth a line.</param>
+    private static async Task<CacheLookup> LookUpAsync(Func<Task<CacheLookup>> find, IProgress<PipelineStep>? progress, bool isLast = true)
+    {
+        var clock = Stopwatch.StartNew();
+        var lookup = await find();
+        if (isLast || lookup.Answer is not null || lookup.Slot is null)
+            progress?.Report(new PipelineStep("Cache", lookup.Detail, clock.Elapsed));
+        return lookup;
+    }
+
+    /// <summary>Stops work whose result isn't needed, and waits until it has ended.</summary>
+    private static async Task StopAsync(CancellationTokenSource early, Task work)
+    {
+        await early.CancelAsync();
+        await work.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
     }
 
     private static async Task<GuardResult> GuardAsync(
         InputGuard guard, string question, IReadOnlyList<ChatMessage> history,
-        Task plan, CancellationTokenSource planning, IProgress<PipelineStep>? progress, CancellationToken cancel)
+        Task background, CancellationTokenSource early, IProgress<PipelineStep>? progress, CancellationToken cancel)
     {
         var clock = Stopwatch.StartNew();
         GuardResult? result = null;
@@ -98,10 +153,7 @@ public sealed class AnswerPipeline(
         finally
         {
             if (result is not { IsAllowed: true })
-            {
-                await planning.CancelAsync();
-                await plan.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
-            }
+                await StopAsync(early, background);
         }
     }
 
@@ -112,8 +164,16 @@ public sealed class AnswerPipeline(
         $"{context.Chunks.Count} sources, {context.Tokens:N0} tokens"
         + (context.Shortened > 0 ? $"; {context.Shortened} shortened, {context.TokensBefore:N0} tokens before" : "");
 
-    /// <summary>Decides whether a draft may be shown.</summary>
+    /// <summary>Decides whether a draft may be shown, and stores it if it may.</summary>
     public async Task<CheckResult> CheckAsync(PreparedAnswer prepared, AnswerDraft draft, CancellationToken cancel = default)
+    {
+        var result = await JudgeAsync(prepared, draft, cancel);
+        if (cache is not null && prepared.CacheSlot is { } slot && result.Answer is { Answered: true } answer)
+            await cache.StoreAsync(slot, answer, cancel);
+        return result;
+    }
+
+    private async Task<CheckResult> JudgeAsync(PreparedAnswer prepared, AnswerDraft draft, CancellationToken cancel)
     {
         cancel.ThrowIfCancellationRequested();
         var result = CheckForm(prepared, draft);

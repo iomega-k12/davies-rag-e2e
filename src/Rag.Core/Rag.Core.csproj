@@ -6,6 +6,7 @@
     <PackageReference Include="Microsoft.ML.OnnxRuntime" />
     <PackageReference Include="Microsoft.ML.Tokenizers" />
     <PackageReference Include="Microsoft.ML.Tokenizers.Data.O200kBase" />
+    <PackageReference Include="NRedisStack" />
     <PackageReference Include="OpenAI" />
     <PackageReference Include="PdfPig" />
     <PackageReference Include="PDFsharp-MigraDoc" />

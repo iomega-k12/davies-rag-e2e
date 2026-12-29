@@ -65,9 +65,9 @@ flowchart TB
 | Before writing | Guard, rewrite, cache, plan, search, rerank, fit | `PrepareAsync` |
 | After writing | Hallucination check, output guard, cache | `CheckAsync` |
 
-Some steps run at the same time to save seconds: the guard's model with rewriting and planning, and the hallucination check with the output guard. The result is the same as in the diagram. If the guard says no, the plan is thrown away.
+Some steps run at the same time to save seconds: the guard's model with rewriting, planning and the cache lookup, and the hallucination check with the output guard. The result is the same as in the diagram. If the guard says no, the other results are thrown away.
 
-A first question is looked up in the cache without rewriting, because there is no history to add.
+A first question is looked up in the cache without rewriting, because there is no history to add. If exactly the same text was answered before, for the same access group, the guard's model is skipped too: only questions that passed it are stored.
 
 `PrepareAsync` can also end early with a finished reply: a refusal, a decline or a cached answer. Then no answer is written.
 
@@ -125,7 +125,7 @@ No layer is perfect, so none is trusted alone.
 |---|---|---|---|
 | `qdrant` | Qdrant v1.21.0 | 6333, 6334 | Stage A |
 | `pipeline` | Built from the root `Dockerfile` | None | Stage A |
-| `redis` | Redis 8.12.2 | 6379 | 5 |
+| `redis` | Redis 8.12.2, in memory only | 6379 | 5 |
 | `sqlserver` | SQL Server 2025 CU9 | 14330 | 6 |
 | `api` | Built from `src\api` | 5080 | 8 |
 | `ui` | Built from `src\ui`, with nginx | 3000 | 9 |

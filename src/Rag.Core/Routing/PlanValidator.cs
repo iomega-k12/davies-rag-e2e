@@ -15,10 +15,12 @@ internal static class PlanValidator
 
         // A first question is already complete, so nobody rewrites it.
         var rewritten = draft.Question?.Trim() ?? "";
-        var complete = history.Count > 0 && rewritten.Length > 0
-            && ExactValues.Find(question).IsSubsetOf(ExactValues.Find(rewritten)) && ExactValues.Find(rewritten).All(IsKnown)
-                ? rewritten
-                : question;
+        var isUsable = history.Count > 0 && rewritten.Length > 0
+            && ExactValues.Find(question).IsSubsetOf(ExactValues.Find(rewritten)) && ExactValues.Find(rewritten).All(IsKnown);
+        var complete = isUsable ? rewritten : question;
+
+        // The model can say that the chat is needed, and still copy the question.
+        var isComplete = history.Count == 0 || (isUsable && !(draft.NeedsChat && rewritten.Equals(question, StringComparison.OrdinalIgnoreCase)));
 
         var searches = (draft.Searches ?? [])
             .Select(search => search?.Trim() ?? "")
@@ -37,7 +39,7 @@ internal static class PlanValidator
 
         return new QueryPlan(
             complete, [.. searches], [.. chosen.Select(source => source.Name)], product,
-            IsNarrowed: product is not null || chosen.Count < allowed.Count);
+            IsNarrowed: product is not null || chosen.Count < allowed.Count) { IsComplete = isComplete };
 
         // "And the year before?" after a question about 2025 rightly becomes 2024.
         bool IsKnown(string value) => known.Contains(value)

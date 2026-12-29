@@ -5,6 +5,9 @@ The project has no numbered releases yet. Each entry is one slice, newest first.
 ## Unreleased
 
 ### Added
+- Phase 5: a semantic cache in Redis. A repeated question is answered in 0.1 seconds, and one in other words in about 3
+- Answers are kept apart by access group, and become unusable when a document changes
+- `evaluate cache`, the `cache` command and `--no-cache`
 - Phase 4: guards that stop attacks, unrelated questions and private data, first with rules and then with a small model
 - A check of every figure and claim against the cited sources. A wrong answer is written once more, then declined with the closest sources
 - `evaluate guardrails`, and `--test-draft` to try a wrong answer

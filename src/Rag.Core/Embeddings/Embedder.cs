@@ -6,7 +6,7 @@ using Rag.Core.Models;
 namespace Rag.Core.Embeddings;
 
 /// <summary>Turns text into vectors. Chunks and questions must use the same model, or their vectors can't be compared.</summary>
-public sealed class Embedder(Settings settings)
+public sealed class Embedder(Settings settings) : IEmbedder
 {
     private readonly EmbeddingClient _client = new(
         settings.EmbeddingDeployment,

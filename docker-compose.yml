@@ -13,6 +13,22 @@ services:
     volumes:
       - qdrant_data:/qdrant/storage
 
+  # The semantic cache. It is only for speed, so nothing is written to disk: a new start means an empty cache.
+  redis:
+    image: redis:8.12.2
+    restart: unless-stopped
+    # When the memory is full, the entries that expire first are removed.
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "100mb", "--maxmemory-policy", "volatile-ttl"]
+    # Reachable from this machine only, because the local server has no password.
+    ports:
+      - "127.0.0.1:6379:6379"
+    tmpfs: [/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
   # Starts only when asked, because it calls Azure: docker compose --profile pipeline up -d --build
   pipeline:
     profiles: [pipeline]

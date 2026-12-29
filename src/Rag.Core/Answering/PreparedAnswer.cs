@@ -1,4 +1,5 @@
 using Microsoft.Extensions.AI;
+using Rag.Core.Caching;
 using Rag.Core.Reranking;
 
 namespace Rag.Core.Answering;
@@ -12,6 +13,9 @@ public sealed record PreparedAnswer(IReadOnlyList<Source> Sources, IReadOnlyList
 
     /// <summary>All candidates in their new order, to show what reranking changed. Empty without it.</summary>
     public IReadOnlyList<RankedChunk> Ranking { get; init; } = [];
+
+    /// <summary>Where to store the answer once it passed all checks. Null if it isn't stored.</summary>
+    internal CacheSlot? CacheSlot { get; init; }
 
     /// <summary>Set if the sources hold two editions of a policy and the question names neither.</summary>
     internal PolicyEditions? Editions { get; init; }

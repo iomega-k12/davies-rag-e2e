@@ -1,5 +1,6 @@
 using Qdrant.Client;
 using Rag.Core.Answering;
+using Rag.Core.Caching;
 using Rag.Core.Configuration;
 using Rag.Core.Context;
 using Rag.Core.Models;
@@ -14,7 +15,8 @@ internal static class AskCommand
         var user = SimulatedUsers.Get(options.User);
         await qdrant.HealthAsync();
         var model = ChatClientFactory.Create(settings);
-        var service = AnswerServiceFactory.Create(paths, settings, rules, qdrant, model, rerank: !options.NoRerank, options.TestDraft);
+        await using var cache = options.UsesCache ? await RedisSemanticCache.ConnectAsync(settings) : null;
+        var service = AnswerServiceFactory.Create(paths, settings, rules, qdrant, model, rerank: !options.NoRerank, options.TestDraft, cache);
         var runner = new QuestionRunner(service, user, options);
 
         Console.WriteLine($"User:     {user.Name}");

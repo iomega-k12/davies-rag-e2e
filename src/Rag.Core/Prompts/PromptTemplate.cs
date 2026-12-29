@@ -12,6 +12,13 @@ public sealed partial class PromptTemplate
     /// <summary>Changes whenever the text does, so that an answer from an old prompt can be recognised.</summary>
     public int Version { get; }
 
+    /// <summary>All templates with their versions. If one changes, answers from before it are no longer reused.</summary>
+    public static string Versions { get; } = string.Join(", ", typeof(PromptTemplate).Assembly.GetManifestResourceNames()
+        .Where(resource => resource.StartsWith($"{typeof(PromptTemplate).Namespace}.", StringComparison.Ordinal) && resource.EndsWith(".md", StringComparison.Ordinal))
+        .Select(resource => resource[(typeof(PromptTemplate).Namespace!.Length + 1)..^".md".Length])
+        .Order(StringComparer.Ordinal)
+        .Select(name => $"{name} {Load(name).Version}"));
+
     internal PromptTemplate(string text)
     {
         var match = Layout.Match(text.ReplaceLineEndings("\n"));

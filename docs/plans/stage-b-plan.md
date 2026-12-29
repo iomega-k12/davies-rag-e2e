@@ -77,7 +77,7 @@ The pipeline has two halves, `PrepareAsync` (steps 1 to 7) and `CheckAsync` (9 a
 | Key includes access group, filters, answer style, language, prompt version and document version | An executive answer can't reach a US user, and new documents make old answers unusable |
 | Only checked answers based on documents are stored | SQL and online results change, and customer data shouldn't be copied |
 | Numbers, dates and codes in both questions must be equal | "HO-100" and "HO-120" are close in meaning but not the same |
-| Similarity limit is measured, not guessed. Entries expire after 24 hours | A wrong match is worse than a missed one |
+| Similarity only finds candidates. `gpt-5.4-mini` confirms that both questions ask the same. Entries expire after 24 hours | Measured in phase 5: no similarity limit separates right from wrong matches |
 | If Redis is down, the question is answered without it | The cache is only for speed |
 
 ## Phases

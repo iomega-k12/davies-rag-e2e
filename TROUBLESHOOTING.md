@@ -15,13 +15,14 @@ Find the message you see, or the closest one.
 | `Azure is receiving too many requests` | Wait a minute. If it happens often, raise the limit of the deployment in Azure |
 | `Can't reach Azure` | Check your connection, VPN or proxy, and the endpoint |
 
-## Docker and Qdrant
+## Docker, Qdrant and Redis
 
 | Message | What to do |
 |---|---|
 | `Can't reach Qdrant` | Run `docker compose up -d`. Then check `QDRANT_HOST` and `QDRANT_PORT`, if you set them |
+| `Can't reach Redis` | Run `docker compose up -d`. Then check `REDIS_HOST` and `REDIS_PORT`, if you set them. `ask` also works without Redis |
 | Docker can't connect, or mentions a missing pipe or daemon | Start Docker Desktop and wait until it is ready |
-| `port is already allocated` | Another program uses port 6333 or 6334. `docker ps` shows whether it is another Qdrant |
+| `port is already allocated` | Another program uses port 6333, 6334 or 6379. `docker ps` shows whether it is another Qdrant or Redis |
 | Compose can't find `.env` | Create it first. The pipeline container needs it |
 
 ## Storing documents
@@ -45,6 +46,14 @@ Find the message you see, or the closest one.
 | A code such as `HO-120` isn't first | Add `--mode keyword`, or ask a full question |
 | Old amounts appear | Read the title. The 2009 edition of the home policy is stored on purpose |
 | The help appears instead of results | Put the options before the question, and the question in quotes. `--user` is required |
+
+## Asking
+
+| Message or problem | What to do |
+|---|---|
+| `Cache ... not available, so not used` | Redis isn't running. The answer is still right, only slower. Run `docker compose up -d` |
+| You want a new answer, not a stored one | Add `--no-cache`, or run `cache --clear` to delete all of them |
+| The same question isn't answered from the cache | Another user or filter, a changed document or prompt, or a restart of Redis. All of these are intended |
 
 ## The container
 

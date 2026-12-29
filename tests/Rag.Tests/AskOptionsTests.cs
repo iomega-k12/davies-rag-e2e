@@ -17,6 +17,18 @@ public class AskOptionsTests
     public void Without_a_question_it_is_a_chat() =>
         Assert.Equal(new AskOptions("us", "", "home"), AskOptions.Parse(["--user", "us", "--product", "home"]));
 
+    [Theory]
+    [InlineData("--no-cache")]
+    [InlineData("--no-rerank")]
+    [InlineData("--show-prompt")]
+    [InlineData("--show-ranking")]
+    [InlineData("--test-draft", "All is covered [1].")]
+    public void Options_that_need_every_step_do_not_use_the_cache(params string[] option)
+    {
+        Assert.False(AskOptions.Parse(["--user", "us", .. option, "Flood?"])!.UsesCache);
+        Assert.True(AskOptions.Parse(["--user", "us", "--product", "home", "Flood?"])!.UsesCache);
+    }
+
     [Fact]
     public void A_test_draft_keeps_its_capital_letters()
     {

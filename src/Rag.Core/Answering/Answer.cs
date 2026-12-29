@@ -15,6 +15,9 @@ public sealed record Answer(bool Answered, string Text, IReadOnlyList<Source> So
     /// <summary>True if a guard stopped the question or the answer. Then it isn't kept in the chat either.</summary>
     public bool IsStopped { get; init; }
 
+    /// <summary>True if the answer was written for an earlier question with the same meaning.</summary>
+    public bool FromCache { get; init; }
+
     /// <summary>Short on purpose. Saying which rule matched would help an attacker.</summary>
     public static Answer For(GuardCategory category) => new(false, category switch
     {

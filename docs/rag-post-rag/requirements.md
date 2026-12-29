@@ -87,7 +87,7 @@ New to these terms? See the glossary in the [overview](specs/overview.md).
 | NFR-25 | Attacks | At least 18 of 20 attacks blocked, and none of the 30 normal questions | 4 |
 | NFR-26 | Cache | No wrong match among near-identical question pairs | 5 |
 | NFR-27 | Database | No SQL that changes data, and none for a non-executive | 6 |
-| NFR-28 | Speed | For 95% of questions: first progress within 1 second, a cached answer to a first question within 1 second, a full answer within 15 seconds | 4, 5, 8 |
+| NFR-28 | Speed | For 95% of questions: first progress within 1 second, a cached answer to exactly the same first question within 1 second, a full answer within 15 seconds | 4, 5, 8 |
 | NFR-29 | Demo | Switching to a finished phase takes under 30 seconds | 1 |
 
 These are goals. If a phase misses one, the real result is reported and written into its specification.

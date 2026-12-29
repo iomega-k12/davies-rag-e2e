@@ -15,21 +15,23 @@ public sealed class SettingsTests : IDisposable
     private readonly string _file = Path.GetTempFileName();
 
     [Fact]
-    public void Qdrant_settings_are_optional()
+    public void Qdrant_and_Redis_settings_are_optional()
     {
         var settings = Load(Azure);
 
         Assert.Equal("127.0.0.1", settings.QdrantHost);
         Assert.Equal(6334, settings.QdrantPort);
+        Assert.Equal(("127.0.0.1", 6379), (settings.RedisHost, settings.RedisPort));
     }
 
     [Fact]
-    public void Qdrant_settings_can_be_changed()
+    public void Qdrant_and_Redis_settings_can_be_changed()
     {
-        var settings = Load($"{Azure}\nQDRANT_HOST=qdrant\nQDRANT_PORT=7000");
+        var settings = Load($"{Azure}\nQDRANT_HOST=qdrant\nQDRANT_PORT=7000\nREDIS_HOST=redis\nREDIS_PORT=7001");
 
         Assert.Equal("qdrant", settings.QdrantHost);
         Assert.Equal(7000, settings.QdrantPort);
+        Assert.Equal(("redis", 7001), (settings.RedisHost, settings.RedisPort));
     }
 
     [Fact]

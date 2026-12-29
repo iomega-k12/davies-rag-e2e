@@ -11,6 +11,7 @@
     <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
     <PackageVersion Include="Microsoft.ML.Tokenizers" Version="3.0.0" />
     <PackageVersion Include="Microsoft.ML.Tokenizers.Data.O200kBase" Version="3.0.0" />
+    <PackageVersion Include="NRedisStack" Version="1.9.0" />
     <PackageVersion Include="OpenAI" Version="2.15.0" />
     <!-- 0.1.14 is the version Tabula 1.0.1 was built against. Upgrade them together. -->
     <PackageVersion Include="PdfPig" Version="0.1.14" />

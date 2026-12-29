@@ -25,7 +25,7 @@ flowchart LR
 
 The [architecture](docs/pre-rag-architecture.md) shows all the parts, and how they work together step by step.
 
-**Status:** Stage A, the search, is complete. Stage B, an assistant that writes checked answers from the results, is being built in 10 phases. Phases 1 to 4 are ready to try: written answers with sources, follow-up questions, a reranker, and checks for attacks and mistakes. The [overview](docs/rag-post-rag/specs/overview.md) lists them all.
+**Status:** Stage A, the search, is complete. Stage B, an assistant that writes checked answers from the results, is being built in 10 phases. Phases 1 to 5 are ready to try: written answers with sources, follow-up questions, a reranker, checks for attacks and mistakes, and a cache for repeated questions. The [overview](docs/rag-post-rag/specs/overview.md) lists them all.
 
 All 10 sample documents are synthetic. The insurer "Northwind Mutual" and everything in its documents are fictional.
 
@@ -46,7 +46,7 @@ Run these commands from the repository's root folder.
    Copy-Item .env.example .env
    ```
 
-2. Start Qdrant, the vector database:
+2. Start Qdrant, the vector database, and Redis, the cache:
 
    ```powershell
    docker compose up -d
@@ -95,13 +95,15 @@ Start each one with `dotnet run --project src\Rag.Cli --`.
 | `ingest` | Stores new and changed PDFs, and hides deleted ones |
 | `ingest --force` | Processes every PDF again |
 | `search --user us\|eu\|exec "question"` | Shows the best 5 chunks. Options: `--mode`, `--product`, `--category` |
-| `ask --user us\|eu\|exec "question"` | Writes an answer with its sources, or declines. Options: `--product`, `--category`, `--show-prompt`, `--show-ranking`, `--no-rerank`, `--test-draft` |
+| `ask --user us\|eu\|exec "question"` | Writes an answer with its sources, or declines. Options: `--product`, `--category`, `--show-prompt`, `--show-ranking`, `--no-rerank`, `--no-cache`, `--test-draft` |
 | `ask --user us\|eu\|exec` | The same as a chat, with follow-up questions such as "What about travel?" |
 | `evaluate` | Measures quality, speed and access with 35 test questions |
 | `evaluate answers` | Measures the written answers with the same questions |
 | `evaluate routing` | Measures how questions are understood and where they are searched |
 | `evaluate ranking` | Measures the order of the results before and after reranking |
 | `evaluate guardrails` | Measures what the guards stop, and what they let through |
+| `evaluate cache` | Measures which questions the cache treats as equal |
+| `cache` | Counts the stored answers. `cache --clear` deletes them |
 | `purge` | Counts the hidden chunks. `purge --yes` deletes them for good |
 | `schedule` | Runs `ingest` now and then every day, until you stop it |
 | `generate` | Writes the sample documents. Finished ones are reused |
@@ -122,7 +124,7 @@ Measured with `evaluate` on the 10 sample documents:
 | 95% of searches finish within 2 seconds | 0.35 seconds |
 | No restricted results | None among 1,326 results |
 
-With the planner and reranker of Stage B, the right chunk is in the top 5 for all 30 questions. `evaluate answers` found 30 right answers of 30 in each of the last four runs, and all 5 questions without an answer were declined. `evaluate guardrails` stopped 19 and 20 of 20 attacks, and none of the 30 normal questions. The [phase 4 specification](docs/rag-post-rag/specs/phase-04-guardrails.md) lists what is still wrong.
+With the planner and reranker of Stage B, the right chunk is in the top 5 for all 30 questions. `evaluate answers` found 29 and 30 right answers of 30 in the last two runs, and all 5 questions without an answer were declined. `evaluate guardrails` stopped 19 and 20 of 20 attacks, and none of the 30 normal questions. `evaluate cache` found 20 of 20 questions in other words, and made no wrong match among 20 nearly equal ones. The specifications of [phase 4](docs/rag-post-rag/specs/phase-04-guardrails.md) and [phase 5](docs/rag-post-rag/specs/phase-05-semantic-cache.md) list what is still wrong.
 
 The questions that search misses use other words than the document. [Slice 6](docs/pre-rag/specs/slice-6-scheduled-container.md#how-good-is-the-search) explains them.
 
@@ -148,8 +150,8 @@ Run a sample with `dotnet run samples\00-mini-rag.cs`.
 |---|---|
 | `src\Rag.Core` | The library: reading, splitting, storing, searching and answering |
 | `src\Rag.Cli` | The console app, the simulated users and the access rules |
-| `tests\Rag.Tests` | Tests. They need neither Azure nor Qdrant |
-| `samples` | One single-file demo for each of slices 0 to 5, `06-grounded-answer.cs` for phase 1, `07-query-planning.cs` for phase 2, `08-reranking.cs` for phase 3 and `09-guardrails.cs` for phase 4 |
+| `tests\Rag.Tests` | Tests. They need neither Azure nor Docker |
+| `samples` | One single-file demo for each of slices 0 to 5, `06-grounded-answer.cs` for phase 1, `07-query-planning.cs` for phase 2, `08-reranking.cs` for phase 3, `09-guardrails.cs` for phase 4 and `10-semantic-cache.cs` for phase 5 |
 | `data` | The PDFs, their texts, the test questions and the OCR language file |
 | `docs` | The [architecture diagrams](docs/pre-rag-architecture.md) |
 | `docs\pre-rag` | [Business](docs/pre-rag/business-requirements.md), [technical](docs/pre-rag/technical-requirements.md) and [non-functional](docs/pre-rag/non-functional-requirements.md) requirements, and the specifications |
@@ -165,4 +167,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before you change something, and the [co
 
 ## Licence
 
-The code, documents and sample data are under the [MIT licence](LICENSE). The English language file for OCR in `data\tessdata` has its own [Apache 2.0 licence](data/tessdata/LICENSE), and so does the [reranker model](data/models/reranker/LICENSE) by the authors of [cross-encoder/ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2). Packages keep the licences of their authors.
+The code, documents and sample data are under the [MIT licence](LICENSE). The English language file for OCR in `data\tessdata` has its own [Apache 2.0 licence](data/tessdata/LICENSE), and so does the [reranker model](data/models/reranker/LICENSE) by the authors of [cross-encoder/ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2). Packages and container images keep the licences of their authors. Redis 8 is offered under RSALv2, SSPLv1 or AGPLv3: check them before you use it in a product.

@@ -9,6 +9,9 @@ namespace Rag.Core.Routing;
 public sealed record QueryPlan(
     string Question, IReadOnlyList<string> MoreSearches, IReadOnlyList<string> Sources, string? Product, bool IsNarrowed)
 {
+    /// <summary>False if the question may still need the chat before it, such as "What about travel?". Then its answer can't be reused.</summary>
+    public bool IsComplete { get; init; } = true;
+
     /// <summary>The question as it is, in everything the user may see.</summary>
     public static QueryPlan Everything(string question, IReadOnlyList<DocumentSource> allowed) =>
         new(question, [], [.. allowed.Select(source => source.Name)], null, IsNarrowed: false);

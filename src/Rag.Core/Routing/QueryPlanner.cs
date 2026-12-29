@@ -21,7 +21,7 @@ public sealed class QueryPlanner(IChatClient model, FolderRules rules)
         UserAccess user, SearchRequest request, IReadOnlyList<ChatMessage> history, CancellationToken cancel = default)
     {
         var allowed = SourceCatalog.For(user, request, rules);
-        var everything = QueryPlan.Everything(request.Question, allowed);
+        var everything = QueryPlan.Everything(request.Question, allowed) with { IsComplete = history.Count == 0 };
         if (allowed.Count == 0)
             return everything;
 

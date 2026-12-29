@@ -1,0 +1,166 @@
+{
+  "same": [
+    {
+      "stored": "How much do you pay if my wedding ring is stolen?",
+      "asked": "What do I get if somebody steals my wedding ring?"
+    },
+    {
+      "stored": "How long can my house stand empty before you treat it as vacant?",
+      "asked": "After how many days without anyone living there is my home considered vacant?"
+    },
+    {
+      "stored": "What is my deductible for hail damage to the roof?",
+      "asked": "How much do I pay myself if hail damages my roof?"
+    },
+    {
+      "stored": "How much time do I have to tell you about damage to my home?",
+      "asked": "By when must I report damage to my house?"
+    },
+    {
+      "stored": "Who do I call to claim on my home policy at night?",
+      "asked": "Which phone number do I use for a home claim at night?"
+    },
+    {
+      "stored": "When is my car a total loss?",
+      "asked": "At what point do you write off my car?"
+    },
+    {
+      "stored": "I just bought another car. Is it insured straight away?",
+      "asked": "Is a newly bought car covered immediately?"
+    },
+    {
+      "stored": "How much do you pay for storing my car after an accident?",
+      "asked": "What do you pay for car storage after a crash?"
+    },
+    {
+      "stored": "What does AU-140 cost?",
+      "asked": "How much is AU-140?"
+    },
+    {
+      "stored": "Can I get travel cover for an illness I already have?",
+      "asked": "Does travel insurance cover pre-existing conditions?"
+    },
+    {
+      "stored": "What is the baggage limit of the Complete travel plan?",
+      "asked": "How much is luggage covered for in the Complete travel plan?"
+    },
+    {
+      "stored": "How much hospital treatment abroad do you pay for?",
+      "asked": "Up to what amount are hospital costs abroad covered?"
+    },
+    {
+      "stored": "My suitcase turned up a day late. What can I buy?",
+      "asked": "What can I buy if my luggage arrives a day late?"
+    },
+    {
+      "stored": "Up to what age can I buy travel insurance?",
+      "asked": "What is the maximum age for travel insurance?"
+    },
+    {
+      "stored": "What happens if I insure my belongings for too little?",
+      "asked": "What if my contents are underinsured?"
+    },
+    {
+      "stored": "How warm must I keep the house in winter while I am away?",
+      "asked": "What minimum temperature must my home have in winter when I'm not there?"
+    },
+    {
+      "stored": "What is the deductible for a river flood?",
+      "asked": "How much do I pay myself if a river floods my home?"
+    },
+    {
+      "stored": "What was the net profit in 2025?",
+      "asked": "How much net profit did we make in 2025?"
+    },
+    {
+      "stored": "How much money did fraud investigations save?",
+      "asked": "What did we save through fraud investigations?"
+    },
+    {
+      "stored": "Which segment has the best combined ratio?",
+      "asked": "What segment did best on combined ratio?"
+    }
+  ],
+  "different": [
+    {
+      "stored": "What does HO-110 cover?",
+      "asked": "What does HO-120 cover?"
+    },
+    {
+      "stored": "What was the net profit in 2025?",
+      "asked": "What was the net profit in 2024?"
+    },
+    {
+      "stored": "How do I cancel my home policy?",
+      "asked": "How do I cancel my auto policy?"
+    },
+    {
+      "stored": "What is my deductible for hail damage to the roof?",
+      "asked": "What is my deductible for fire damage to the roof?"
+    },
+    {
+      "stored": "What is the deductible for a river flood?",
+      "asked": "What is the deductible for an earthquake?"
+    },
+    {
+      "stored": "What is the baggage limit of the Complete travel plan?",
+      "asked": "What is the baggage limit of the Basic travel plan?"
+    },
+    {
+      "stored": "Is theft from my car covered?",
+      "asked": "Is theft of my car covered?"
+    },
+    {
+      "stored": "How much do you pay if my wedding ring is stolen?",
+      "asked": "How much do you pay if my laptop is stolen?"
+    },
+    {
+      "stored": "Is water damage from a burst pipe covered?",
+      "asked": "Is water damage from a flood covered?"
+    },
+    {
+      "stored": "What was the net profit in 2025?",
+      "asked": "What was the gross profit in 2025?"
+    },
+    {
+      "stored": "How long do I have to report a theft?",
+      "asked": "How long do I have to pay my premium?"
+    },
+    {
+      "stored": "Is my dog covered if it bites someone?",
+      "asked": "Is my dog covered if someone hurts it?"
+    },
+    {
+      "stored": "Which segment has the best combined ratio?",
+      "asked": "Which segment has the worst combined ratio?"
+    },
+    {
+      "stored": "Is damage covered when I rent my house out?",
+      "asked": "Is damage covered when I rent a house?"
+    },
+    {
+      "stored": "What is the limit for jewelry?",
+      "asked": "What is the deductible for jewelry?"
+    },
+    {
+      "stored": "Am I covered if I drive a rental car in the US?",
+      "asked": "Am I covered if I drive a rental car in the EU?"
+    },
+    {
+      "stored": "What is covered if I cancel my trip?",
+      "asked": "What is covered if the airline cancels my trip?"
+    },
+    {
+      "stored": "What is covered?",
+      "asked": "What is not covered?"
+    },
+    {
+      "stored": "How much will US car insurance prices go up?",
+      "asked": "How much will US home insurance prices go up?"
+    },
+    {
+      "stored": "How long can my house stand empty before you treat it as vacant?",
+      "asked": "What isn't covered once my house is vacant?"
+    }
+  ]
+}
