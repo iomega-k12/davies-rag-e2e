@@ -16,7 +16,7 @@ Stage A finds pieces of text. Stage B gives them to a language model to write an
 
 | Phase | What it adds | Branch | Status |
 |---|---|---|---|
-| 0 | Specifications, prompts and demo switching | `master` | Built |
+| 0 | Specifications, prompts and demo switching | `phase-00-preparation` | Built |
 | [1: Grounded answers](phase-01-grounded-answer.md) | Written answers with sources | `phase-01-grounded-answer` | Built |
 | [2: Rewriting and routing](phase-02-rewrite-route.md) | Follow-up questions, and choosing where to search | `phase-02-rewrite-route` | Built |
 | [3: Reranking and context](phase-03-rerank-context.md) | Better order, and fitting long results | `phase-03-rerank-context` | Built |
@@ -26,7 +26,7 @@ Stage A finds pieces of text. Stage B gives them to a language model to write an
 | [7: Agentic federation](phase-07-agentic-federation.md) | Online search, combined sources, repeated search | `phase-07-agentic-federation` | Built |
 | [8: REST API](phase-08-rest-api.md) | An agent as a service, with streaming and saved chats | `phase-08-rest-api` | Built |
 | [9: React UI](phase-09-react-ui.md) | The assistant in a browser | `phase-09-react-ui` | Built |
-| [10: Full stack](phase-10-full-stack.md) | Everything in Docker Compose, and the final measurements | `phase-10-full-stack` | Planned |
+| [10: Full stack](phase-10-full-stack.md) | Everything in Docker Compose, and the final measurements | `phase-10-full-stack` | Built |
 
 Each branch contains all the earlier ones. A fix to an earlier phase is merged forward into the later branches.
 

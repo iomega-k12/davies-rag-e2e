@@ -5,6 +5,9 @@ The project has no numbered releases yet. Each entry is one slice, newest first.
 ## Unreleased
 
 ### Added
+- Phase 10: `scripts\setup.ps1` starts the whole system on a computer that has only Docker. After that, `docker compose up -d` is enough
+- The databases and the first documents are stored by two jobs that run once. Each service waits until the ones it needs are ready, and has a memory limit
+- `scripts\smoke-test.ps1` checks the running system, and `evaluate all` shows every target in one table
 - Phase 9: a user interface in the browser, with React. It shows live steps, sources that open to their text, and cards for customers, claims and weather
 - Light and dark, layouts for desktop, tablet and phone, and a container with nginx that also forwards requests to the API
 - Phase 8: a REST API with an agent (Microsoft Agent Framework). Replies come as JSON or as a stream, and chats are saved in SQL Server

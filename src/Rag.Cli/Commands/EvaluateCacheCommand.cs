@@ -14,7 +14,7 @@ internal static class EvaluateCacheCommand
     /// <summary>The questions of the measurement delete themselves soon.</summary>
     private static readonly TimeSpan Lifetime = TimeSpan.FromMinutes(5);
 
-    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant)
+    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant, ScoreCard card)
     {
         var pairs = CachePairs.Load(paths.CachePairs);
         await using var redis = await RedisSemanticCache.ConnectAsync(settings, Lifetime);
@@ -33,7 +33,7 @@ internal static class EvaluateCacheCommand
 
         var times = report.Same.Concat(report.Different).Select(pair => pair.Time.TotalSeconds).Order().ToList();
         Console.WriteLine("\nTargets");
-        Console.WriteLine($"  {(report.MeetsSafety ? "Met" : "MISSED"),-8}Safety:   {report.Wrong.Count} wrong matches among {report.Different.Count} nearly equal and {report.Same.Count} equal pairs (target 0)");
+        card.Show(report.MeetsSafety, $"Safety:   {report.Wrong.Count} wrong matches among {report.Different.Count} nearly equal and {report.Same.Count} equal pairs (target 0)");
         Console.WriteLine($"  {"",-8}Found:    {report.Found} of {report.Same.Count} questions in other words");
         Console.WriteLine($"  {"",-8}Lookup:   half within {times[times.Count / 2]:0.0} s, 95% within {times[(int)(times.Count * 0.95)]:0.0} s");
 

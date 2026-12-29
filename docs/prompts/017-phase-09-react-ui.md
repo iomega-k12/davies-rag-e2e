@@ -73,6 +73,7 @@ The request was "lets complete the next phase", right after phase 8 was committe
 |---|---|
 | How should the UI credit Open-Meteo for the weather data? | A small line on the weather card, with a link |
 | Always show the complete planning and status before the answer, with streaming on or off (request during the review) | Steps stay open above the answer. A new switch "Stream answers", on by default |
+| Sample users and regions as chips, so nobody has to type (request after the review) | Three chips on the sign-in screen. A click signs in |
 | The services had been shut down meanwhile. Start them for the check? | Yes |
 
 These details were decided while building:
@@ -97,7 +98,7 @@ These details were decided while building:
 
 | Check | Result |
 |---|---|
-| Automated tests of the UI | 30 of 30 passed |
+| Automated tests of the UI | 31 of 31 passed |
 | Tests of the library and the API | Not repeated, because their code didn't change |
 | Real questions in Microsoft Edge, by three users | All as expected, 5 to 10 seconds |
 | Requests to other websites | None |

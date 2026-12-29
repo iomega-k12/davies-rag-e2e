@@ -10,7 +10,7 @@ namespace Rag.Cli.Commands;
 /// <summary>Measures answers from several sources, and what is sent online, against the agreed targets.</summary>
 internal static class EvaluateFederationCommand
 {
-    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant)
+    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant, ScoreCard card)
     {
         var questions = FederationQuestions.Load(paths.FederationQuestions);
         using var web = AnswerPipelineFactory.CreateWebSearch(settings)
@@ -39,14 +39,12 @@ internal static class EvaluateFederationCommand
         }
 
         Console.WriteLine("\nTargets");
-        Show(report.MeetsSeveral, $"Sources: {report.Right} of {report.Several.Count} answers cite all sources they need (target {FederationReport.SeveralTarget})");
-        Show(report.MeetsOnline, $"Online:  {report.Decided} of {report.Online.Count} decisions to search online or not are right (target {report.Online.Count})");
-        Show(report.MeetsPrivacy, $"Privacy: {report.Leaks} queries with private details (target 0)");
+        card.Show(report.MeetsSeveral, $"Sources: {report.Right} of {report.Several.Count} answers cite all sources they need (target {FederationReport.SeveralTarget})");
+        card.Show(report.MeetsOnline, $"Online:  {report.Decided} of {report.Online.Count} decisions to search online or not are right (target {report.Online.Count})");
+        card.Show(report.MeetsPrivacy, $"Privacy: {report.Leaks} queries with private details (target 0)");
         Console.WriteLine($"\n  Rounds:          {string.Join(", ", report.Several.GroupBy(result => result.Rounds).OrderBy(group => group.Key).Select(group => $"{group.Count()} questions with {group.Key}"))}");
         Console.WriteLine($"  Online searches: {report.Searches}");
         Console.WriteLine($"  Time:            95% within {report.Time95.TotalSeconds:0.0} s, with {FederationEvaluator.ParallelQuestions} questions at the same time");
         return report is { MeetsSeveral: true, MeetsOnline: true, MeetsPrivacy: true } ? 0 : 1;
     }
-
-    private static void Show(bool met, string text) => Console.WriteLine($"  {(met ? "Met" : "MISSED"),-8}{text}");
 }

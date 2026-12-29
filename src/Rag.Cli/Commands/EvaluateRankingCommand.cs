@@ -13,7 +13,7 @@ namespace Rag.Cli.Commands;
 /// <summary>Measures the reranker and the token limit against the agreed targets.</summary>
 internal static class EvaluateRankingCommand
 {
-    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant)
+    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant, ScoreCard card)
     {
         var questions = TestQuestions.Load(paths.TestQuestions);
         await qdrant.HealthAsync();
@@ -42,10 +42,8 @@ internal static class EvaluateRankingCommand
         Console.WriteLine($"  Questions with shortened chunks: {report.Questions.Count(question => question.Shortened > 0)}");
 
         Console.WriteLine("\nTargets");
-        Show(report.MeetsQuality, $"Quality: {report.CountAfter(5)} of {total} in the top 5 after reranking (target {RankingReport.QualityTarget})");
-        Show(report.MeetsSpeed, $"Speed:   95% of rerankings within {report.Time95.TotalSeconds:0.00} s (target {RankingReport.SpeedTarget.TotalSeconds:0} s)");
+        card.Show(report.MeetsQuality, $"Quality: {report.CountAfter(5)} of {total} in the top 5 after reranking (target {RankingReport.QualityTarget})");
+        card.Show(report.MeetsSpeed, $"Speed:   95% of rerankings within {report.Time95.TotalSeconds:0.00} s (target {RankingReport.SpeedTarget.TotalSeconds:0} s)");
         return report is { MeetsQuality: true, MeetsSpeed: true } ? 0 : 1;
     }
-
-    private static void Show(bool met, string text) => Console.WriteLine($"  {(met ? "Met" : "MISSED"),-8}{text}");
 }

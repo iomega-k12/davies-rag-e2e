@@ -31,6 +31,14 @@ describe('SignIn', () => {
     expect((await screen.findByRole('alert')).textContent).toContain('Cannot reach the server');
   });
 
+  it('signs in a sample user with one click', async () => {
+    const calls = replaceApi({ 'POST /sign-in': () => json({ ...user, preferences: {} }), 'GET /chats': () => json([]) });
+    render(<App />);
+    await userEvent.click(screen.getByRole('button', { name: /Maria Lopez\s*US/ }));
+    expect(await screen.findByText('How can I help today?')).toBeTruthy();
+    expect(calls[0].body).toEqual({ userId: 'maria.lopez' });
+  });
+
   it('opens the chat, and stays signed in after a reload', async () => {
     replaceApi({ 'POST /sign-in': () => json({ ...user, preferences: {} }), 'GET /chats': () => json([]) });
     await signIn('maria.lopez');

@@ -2,6 +2,7 @@ using Qdrant.Client;
 using Rag.Cli;
 using Rag.Cli.Commands;
 using Rag.Core.Configuration;
+using Rag.Core.Evaluation;
 
 const string Help = """
     Commands:
@@ -12,6 +13,7 @@ const string Help = """
       schedule            Run ingest now and then on a schedule, until you press Ctrl+C.
       purge               Count the hidden chunks of old and deleted PDFs.
       purge --yes         Delete the hidden chunks for good.
+      evaluate all        Run all the measurements below, and show every target in one table.
       evaluate            Measure the search: quality, speed and access.
       evaluate answers    Measure the written answers. This calls the LLM for each of the 35 test questions.
       evaluate routing    Measure how questions are understood and where they are searched. This calls the LLM too.
@@ -55,14 +57,15 @@ try
         ["schedule"] => await WithQdrantAsync(ScheduleCommand.RunAsync),
         ["purge"] => await WithQdrantAsync((_, _, rules, qdrant) => PurgeCommand.RunAsync(rules, qdrant, confirmed: false)),
         ["purge", "--yes"] => await WithQdrantAsync((_, _, rules, qdrant) => PurgeCommand.RunAsync(rules, qdrant, confirmed: true)),
-        ["evaluate"] => await WithQdrantAsync(EvaluateCommand.RunAsync),
-        ["evaluate", "answers"] => await WithQdrantAsync(EvaluateAnswersCommand.RunAsync),
-        ["evaluate", "cache"] => await WithQdrantAsync(EvaluateCacheCommand.RunAsync),
-        ["evaluate", "federation"] => await WithQdrantAsync(EvaluateFederationCommand.RunAsync),
-        ["evaluate", "guardrails"] => await WithQdrantAsync(EvaluateGuardrailsCommand.RunAsync),
-        ["evaluate", "ranking"] => await WithQdrantAsync(EvaluateRankingCommand.RunAsync),
-        ["evaluate", "routing"] => await WithQdrantAsync(EvaluateRoutingCommand.RunAsync),
-        ["evaluate", "sql"] => await WithQdrantAsync(EvaluateSqlCommand.RunAsync),
+        ["evaluate", "all"] => await MeasureAsync(EvaluateAllCommand.RunAsync),
+        ["evaluate"] => await MeasureAsync(EvaluateCommand.RunAsync),
+        ["evaluate", "answers"] => await MeasureAsync(EvaluateAnswersCommand.RunAsync),
+        ["evaluate", "cache"] => await MeasureAsync(EvaluateCacheCommand.RunAsync),
+        ["evaluate", "federation"] => await MeasureAsync(EvaluateFederationCommand.RunAsync),
+        ["evaluate", "guardrails"] => await MeasureAsync(EvaluateGuardrailsCommand.RunAsync),
+        ["evaluate", "ranking"] => await MeasureAsync(EvaluateRankingCommand.RunAsync),
+        ["evaluate", "routing"] => await MeasureAsync(EvaluateRoutingCommand.RunAsync),
+        ["evaluate", "sql"] => await MeasureAsync(EvaluateSqlCommand.RunAsync),
         ["cache"] => await CacheCommand.RunAsync(Settings.Load(ProjectPaths.Find().EnvFile), clear: false),
         ["cache", "--clear"] => await CacheCommand.RunAsync(Settings.Load(ProjectPaths.Find().EnvFile), clear: true),
         ["ask", .. var words] when AskOptions.Parse(words) is { } options => await WithQdrantAsync(
@@ -86,6 +89,9 @@ static async Task<int> WithQdrantAsync(Func<ProjectPaths, Settings, FolderRules,
     using var qdrant = new QdrantClient(settings.QdrantHost, settings.QdrantPort);
     return await command(paths, settings, rules, qdrant);
 }
+
+static Task<int> MeasureAsync(Func<ProjectPaths, Settings, FolderRules, QdrantClient, ScoreCard, Task<int>> measurement) =>
+    WithQdrantAsync((paths, settings, rules, qdrant) => measurement(paths, settings, rules, qdrant, new ScoreCard(Console.Out)));
 
 int ShowHelp()
 {

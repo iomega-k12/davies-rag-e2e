@@ -25,9 +25,9 @@ try {
         $null = Invoke-Checked "$name, building" dotnet @('build', 'EnterpriseRag.slnx', '--verbosity', 'quiet')
 
         Set-PhaseTag $phase
-        $null = Invoke-Checked "$name, downloading images" docker (@('compose', 'pull', '--ignore-buildable', '--policy', 'missing') + $phase.services)
+        $null = Invoke-Checked "$name, downloading images" docker (@('compose', 'pull', '--ignore-buildable', '--include-deps', '--policy', 'missing') + $phase.services)
         $own = @($phase.services | Where-Object { $_ -in 'api', 'ui' })
-        if ($own) { $null = Invoke-Checked "$name, building images" docker (@('compose', 'build') + $own) }
+        if ($own) { $null = Invoke-Checked "$name, building images" docker (@('compose', 'build', '--with-dependencies') + $own) }
         Write-Host "$name - ready"
     }
 }

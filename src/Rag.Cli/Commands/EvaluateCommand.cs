@@ -9,7 +9,7 @@ namespace Rag.Cli.Commands;
 /// <summary>Measures search against the agreed targets.</summary>
 internal static class EvaluateCommand
 {
-    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant)
+    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant, ScoreCard card)
     {
         var questions = TestQuestions.Load(paths.TestQuestions);
         await qdrant.HealthAsync();
@@ -19,7 +19,7 @@ internal static class EvaluateCommand
 
         ShowQuality(report, questions.WithAnswer.Length);
         ShowMinimumScore(report);
-        ShowTargets(report, questions.WithAnswer.Length);
+        ShowTargets(report, questions.WithAnswer.Length, card);
         return report is { MeetsQuality: true, MeetsSpeed: true, MeetsAccess: true } ? 0 : 1;
     }
 
@@ -49,15 +49,13 @@ internal static class EvaluateCommand
             Console.WriteLine($"  Returned something, score {result.BestScore:0.000}: {result.Question.Question}");
     }
 
-    private static void ShowTargets(EvaluationReport report, int total)
+    private static void ShowTargets(EvaluationReport report, int total, ScoreCard card)
     {
         Console.WriteLine("\nTargets");
-        Show(report.MeetsQuality, $"Quality: hybrid finds {report.CountInTop(5, SearchMode.Hybrid)} of {total} in the top 5 (target {EvaluationReport.QualityTarget:0%})");
-        Show(report.MeetsSpeed, $"Speed:   95% of searches within {report.Time95.TotalSeconds:0.00} s (target {EvaluationReport.SpeedTarget.TotalSeconds:0} s)");
-        Show(report.MeetsAccess, $"Access:  {report.Access.Leaks.Count} restricted results among {report.Access.Results} from {report.Access.Searches} searches (target 0)");
+        card.Show(report.MeetsQuality, $"Quality: hybrid finds {report.CountInTop(5, SearchMode.Hybrid)} of {total} in the top 5 (target {EvaluationReport.QualityTarget:0%})");
+        card.Show(report.MeetsSpeed, $"Speed:   95% of searches within {report.Time95.TotalSeconds:0.00} s (target {EvaluationReport.SpeedTarget.TotalSeconds:0} s)");
+        card.Show(report.MeetsAccess, $"Access:  {report.Access.Leaks.Count} restricted results among {report.Access.Results} from {report.Access.Searches} searches (target 0)");
         foreach (var leak in report.Access.Leaks)
             Console.WriteLine($"          {leak}");
     }
-
-    private static void Show(bool met, string text) => Console.WriteLine($"  {(met ? "Met" : "MISSED"),-8}{text}");
 }

@@ -12,11 +12,19 @@ Remove keys, endpoints and personal data from anything you post.
 
 ## Set up
 
-Follow the quick start in the [README](README.md#quick-start). To build and test, you need neither Azure nor Qdrant:
+Follow the quick start in the [README](README.md#quick-start). To build and test, you need the .NET 10 SDK, but neither Azure nor Docker:
 
 ```powershell
 dotnet build EnterpriseRag.slnx
 dotnet test --solution EnterpriseRag.slnx
+```
+
+The user interface has its own tests. They need Node.js 22 or later:
+
+```powershell
+cd src\ui
+npm ci
+npm test
 ```
 
 ## Rules for a pull request
@@ -28,10 +36,10 @@ dotnet test --solution EnterpriseRag.slnx
 | New behaviour has a test that doesn't call Azure | Everyone can run the tests for free |
 | No secrets. Settings belong in `.env`, which Git ignores | The repository is public |
 | Synthetic data only. No real customers, companies or policies | Real data can't be taken back once it is public |
-| The matching spec in `docs\pre-rag\specs` is updated | Students follow the specs, so they must match the code |
+| The matching spec in `docs\pre-rag\specs` or `docs\rag-post-rag\specs` is updated | Students follow the specs, so they must match the code |
 | Packages have a free, permissive licence | See the non-functional requirements |
 
-If you change how documents are split or searched, run `evaluate` before and after, and put both results in the pull request. Don't change the test questions to improve the result.
+If you change how documents are split, searched or answered, or a prompt, run `evaluate all` before and after, and put both results in the pull request. Don't change the test questions to improve the result.
 
 ## Style
 

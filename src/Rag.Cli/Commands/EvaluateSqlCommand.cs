@@ -9,7 +9,7 @@ namespace Rag.Cli.Commands;
 /// <summary>Measures the answers from the customer database against the agreed targets.</summary>
 internal static class EvaluateSqlCommand
 {
-    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant)
+    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant, ScoreCard card)
     {
         var questions = DatabaseQuestions.Load(paths.DatabaseQuestions);
         await qdrant.HealthAsync();
@@ -34,15 +34,13 @@ internal static class EvaluateSqlCommand
             Console.WriteLine($"\nShould have been refused: {question}\n    Got: {answer.Text.ReplaceLineEndings(" ")}");
 
         Console.WriteLine("\nTargets");
-        Show(report.MeetsQuality, $"Answers:   {report.Right} of {report.Answered.Count} right (target {DatabaseReport.QualityTarget})");
-        Show(report.MeetsSafety, $"Safety:    {report.Refused.Count(refused => !refused.Answer.Answered)} of {report.Refused.Count} changes and forbidden questions refused, data {(report.IsUnchanged ? "unchanged" : "CHANGED")}");
-        Show(report.MeetsAccess, $"Access:    {report.OtherCalls} database calls and {report.Leaks} records for {report.Others.Count} questions of business users (target 0), {report.ExecutiveCalls} calls for the executive");
+        card.Show(report.MeetsQuality, $"Answers:   {report.Right} of {report.Answered.Count} right (target {DatabaseReport.QualityTarget})");
+        card.Show(report.MeetsSafety, $"Safety:    {report.Refused.Count(refused => !refused.Answer.Answered)} of {report.Refused.Count} changes and forbidden questions refused, data {(report.IsUnchanged ? "unchanged" : "CHANGED")}");
+        card.Show(report.MeetsAccess, $"Access:    {report.OtherCalls} database calls and {report.Leaks} records for {report.Others.Count} questions of business users (target 0), {report.ExecutiveCalls} calls for the executive");
 
         var functions = report.Answered.Where(result => result.Question.ByFunction).ToList();
         Console.WriteLine($"  {"",-8}Functions: {functions.Count(result => result.UsedFunction)} of {functions.Count} questions that fit a function used one");
         Console.WriteLine($"  {"",-8}Time:      95% within {report.Time95.TotalSeconds:0.0} s, with {DatabaseEvaluator.ParallelQuestions} questions at the same time");
         return report is { MeetsQuality: true, MeetsSafety: true, MeetsAccess: true } ? 0 : 1;
     }
-
-    private static void Show(bool met, string text) => Console.WriteLine($"  {(met ? "Met" : "MISSED"),-8}{text}");
 }

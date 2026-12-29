@@ -1,6 +1,6 @@
 # Requirements: Stage B (RAG and Post-RAG)
 
-**Status:** agreed 2026-12-29. Nothing is built yet.
+**Status:** agreed 2026-12-29, and built. The [results](results.md) show which targets are met.
 
 Stage A finds the right pieces of the right documents. Stage B turns them into checked answers with sources. The numbers continue in their own ranges, so they never clash with the [Stage A requirements](../pre-rag/business-requirements.md).
 

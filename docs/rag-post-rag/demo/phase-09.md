@@ -14,7 +14,7 @@
 
 ## Try it
 
-Open <http://127.0.0.1:3000> in two tabs, side by side. Sign in as `maria.lopez` in one and as `ananya.rao` in the other.
+Open <http://127.0.0.1:3000> in two tabs, side by side. Click **Maria Lopez** in one and **Ananya Rao** in the other.
 
 1. In both tabs: `What was the net profit in 2025?`
 2. As Maria: `What is the deductible for windstorm damage in the home policy?` Read the plan while it works, then click a number in the answer.

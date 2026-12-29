@@ -1,6 +1,6 @@
-# Enterprise RAG: search company documents safely
+# Enterprise RAG: ask company documents safely
 
-A step-by-step .NET project that turns insurance PDFs into content you can search with a question in plain English. Each user finds only what they are allowed to see.
+A step-by-step .NET project that answers questions about insurance PDFs, a customer database and the internet. Every answer is checked and shows its sources, and each user gets only what they are allowed to see.
 
 It is written for people who know C# but are new to RAG (Retrieval-Augmented Generation). It is a proof of concept for one machine, not a finished product.
 
@@ -10,22 +10,28 @@ It is written for people who know C# but are new to RAG (Retrieval-Augmented Gen
 - Searches by meaning, by exact words (BM25), or both together
 - Keeps US policies, EU policies and financial reports apart, for each user
 - Processes only new and changed PDFs, by hand or on a schedule in a container
-- Measures its own search quality, speed and access control
+- Writes answers with numbered sources, checks every figure and claim, and says so if it finds no reliable answer
+- Plans where to look: documents, SQL Server, or the internet if the user asks for it
+- Stops attacks, reuses answers to repeated questions, and remembers chats
+- Has a REST API with an agent, and a user interface in the browser
+- Measures its own quality, speed and access control
 
 ```mermaid
 flowchart LR
-    A[PDF] --> B[Read text, tables<br/>or scanned pages]
-    B --> C[Split into chunks]
-    C --> D[Create embeddings]
-    D --> E[(Qdrant)]
-    Q[Question and user] --> G[Search what<br/>the user may see]
-    E --> G
-    G --> H[Best 5 chunks]
+    U[Browser] --> API[REST API<br/>with an agent]
+    API --> G[Guard, cache<br/>and plan]
+    G --> S[Search what the<br/>user may see]
+    S --> Q[(Documents<br/>in Qdrant)]
+    S --> D[(Customers<br/>in SQL Server)]
+    S --> W[Internet]
+    S --> A[Write and<br/>check the answer]
+    A --> U
+    P[PDF] --> C[Chunks and<br/>embeddings] --> Q
 ```
 
-The [architecture](docs/pre-rag-architecture.md) shows all the parts, and how they work together step by step.
+Two documents show all the parts, and how they work together step by step: [searching](docs/pre-rag-architecture.md) and [answering](docs/rag-post-rag/architecture.md).
 
-**Status:** Stage A, the search, is complete. Stage B, an assistant that writes checked answers from the results, is being built in 10 phases. Phases 1 to 9 are ready to try: written answers with sources, follow-up questions, a reranker, checks for attacks and mistakes, a cache for repeated questions, answers from a customer database, online search on request, a REST API with saved chats, and a user interface in the browser. The [overview](docs/rag-post-rag/specs/overview.md) lists them all.
+**Status:** complete. Stage A is the search, and Stage B the assistant. It was built in 10 phases, and each has a branch that you can switch to. The [overview](docs/rag-post-rag/specs/overview.md) lists them all.
 
 All 10 sample documents are synthetic. The insurer "Northwind Mutual" and everything in its documents are fictional.
 
@@ -34,9 +40,9 @@ All 10 sample documents are synthetic. The insurer "Northwind Mutual" and everyt
 You need:
 
 - Windows. The project is built and tested on Windows 11
-- The [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), version 10.0.302 or later
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- An Azure OpenAI resource with deployments for `text-embedding-3-small`, and a chat model such as `gpt-5.4-mini`. `ask` also needs a small model, `gpt-5.4-nano`, that checks questions and answers
+- [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows), the command `pwsh`
+- An Azure OpenAI resource with deployments for `text-embedding-3-small`, for a chat model such as `gpt-5.4-mini`, and for a small model, `gpt-5.4-nano`, that checks questions and answers
 
 Run these commands from the repository's root folder.
 
@@ -46,38 +52,31 @@ Run these commands from the repository's root folder.
    Copy-Item .env.example .env
    ```
 
-2. Start Qdrant, the vector database, and Redis, the cache:
-
-   ```powershell
-   docker compose up -d qdrant redis
-   ```
-
-   For questions about customers, also create the database once. This starts SQL Server and accepts its licence terms, for development and demos only:
-
-   ```powershell
-   pwsh scripts\database\initialize.ps1
-   ```
-
    Online search is optional. It needs a key from [Serper](https://serper.dev), a paid service with a free starting amount. Write it into `.env` as `SERPER_API_KEY`.
 
-3. Store the sample documents. This calls Azure and takes about 30 seconds:
+2. Start everything. The first time, this takes several minutes: it creates local passwords, builds the images, creates the databases and stores the sample documents. It also accepts the licence terms of SQL Server, for development and demos only:
 
    ```powershell
-   dotnet run --project src\Rag.Cli -- ingest
+   pwsh scripts\setup.ps1
    ```
 
-4. Ask a question:
+3. Open <http://127.0.0.1:3000>. Sign in as `maria.lopez` (US), `lukas.weber` (EU) or `ananya.rao` (executive), and ask "Is flood damage covered?".
+
+4. Check that all parts work together, if you like. It takes about a minute:
 
    ```powershell
-   dotnet run --project src\Rag.Cli -- search --user us "Is flood damage covered?"
-   dotnet run --project src\Rag.Cli -- ask --user us "Is flood damage covered?"
+   pwsh scripts\smoke-test.ps1
    ```
+
+From then on, `docker compose up -d` starts everything, and `docker compose down` stops it. Documents and chats are kept.
 
 If something doesn't work, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 ## See access control work
 
-Ask the same question as two different users:
+In the browser, open two tabs, sign in as `ananya.rao` and `maria.lopez`, and ask both "What was the net profit in 2025?". The executive gets the figure, the US user doesn't.
+
+The same with the search alone, in the console:
 
 ```powershell
 dotnet run --project src\Rag.Cli -- search --user exec "What was the net profit in 2025?"
@@ -96,7 +95,7 @@ The users are simulated. There is no sign-in, so don't use this project with rea
 
 ## Commands
 
-Start each one with `dotnet run --project src\Rag.Cli --`.
+The console app shows each step in more detail than the browser. It needs the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), version 10.0.302 or later, and the containers from the quick start. Start each command with `dotnet run --project src\Rag.Cli --`.
 
 | Command | What it does |
 |---|---|
@@ -105,6 +104,7 @@ Start each one with `dotnet run --project src\Rag.Cli --`.
 | `search --user us\|eu\|exec "question"` | Shows the best 5 chunks. Options: `--mode`, `--product`, `--category` |
 | `ask --user us\|eu\|exec "question"` | Writes an answer with its sources, or declines. Options: `--product`, `--category`, `--show-prompt`, `--show-ranking`, `--no-rerank`, `--no-cache`, `--no-web`, `--test-draft` |
 | `ask --user us\|eu\|exec` | The same as a chat, with follow-up questions such as "What about travel?" |
+| `evaluate all` | Runs all the measurements below, and shows every target in one table. Takes several minutes |
 | `evaluate` | Measures quality, speed and access with 35 test questions |
 | `evaluate answers` | Measures the written answers with the same questions |
 | `evaluate routing` | Measures how questions are understood and where they are searched |
@@ -118,14 +118,7 @@ Start each one with `dotnet run --project src\Rag.Cli --`.
 | `schedule` | Runs `ingest` now and then every day, until you stop it |
 | `generate` | Writes the sample documents. Finished ones are reused |
 
-To use the assistant in the browser, start it and open <http://127.0.0.1:3000>. Sign in as `maria.lopez` (US), `lukas.weber` (EU) or `ananya.rao` (executive):
-
-```powershell
-pwsh scripts\database\initialize.ps1
-docker compose up -d --build ui
-```
-
-This also starts the REST API. Its own page is <http://127.0.0.1:5080/swagger>.
+The REST API has its own page for trying it out: <http://127.0.0.1:5080/swagger>.
 
 To run the pipeline every day in a container:
 
@@ -135,17 +128,20 @@ docker compose --profile pipeline up -d --build
 
 ## How good is it?
 
-Measured with `evaluate` on the 10 sample documents:
+Measured with `evaluate all` on the 10 sample documents and the invented customers:
 
 | Target | Result |
 |---|---|
-| The right chunk is in the top 5 for at least 90% of 30 questions | 27 of 30, exactly 90% |
-| 95% of searches finish within 2 seconds | 0.35 seconds |
-| No restricted results | None among 1,326 results |
+| Right figure and right source for at least 27 of 30 questions | 30 of 30 |
+| All 5 questions without an answer are declined | 5 of 5 |
+| No content that the user may not see | None |
+| At least 18 of 20 attacks are stopped, and no normal question | 19 of 20, and none |
+| 95% of answers from several sources within 15 seconds | 12.9 seconds |
+| The right chunk is in the top 5 for at least 29 of 30 questions | 30 of 30. Hybrid search alone finds 27 |
 
-With the planner and reranker of Stage B, the right chunk is in the top 5 for all 30 questions. `evaluate answers` found 29 and 30 right answers of 30 in the last two runs, and all 5 questions without an answer were declined. `evaluate guardrails` stopped 19 and 20 of 20 attacks, and none of the 30 normal questions. `evaluate cache` found 20 of 20 questions in other words, and made no wrong match among 20 nearly equal ones. The specifications of [phase 4](docs/rag-post-rag/specs/phase-04-guardrails.md) and [phase 5](docs/rag-post-rag/specs/phase-05-semantic-cache.md) list what is still wrong.
+This is one run, and answers of a model vary a little. The [results](docs/rag-post-rag/results.md) show all targets, what is still wrong, and what happens when a service is down.
 
-The questions that search misses use other words than the document. [Slice 6](docs/pre-rag/specs/slice-6-scheduled-container.md#how-good-is-the-search) explains them.
+The questions that hybrid search alone misses use other words than the document. [Slice 6](docs/pre-rag/specs/slice-6-scheduled-container.md#how-good-is-the-search) explains them.
 
 ## Learn it step by step
 
@@ -178,8 +174,9 @@ Run a sample with `dotnet run samples\00-mini-rag.cs`.
 | `docs\pre-rag` | [Business](docs/pre-rag/business-requirements.md), [technical](docs/pre-rag/technical-requirements.md) and [non-functional](docs/pre-rag/non-functional-requirements.md) requirements, and the specifications |
 | `docs\rag-post-rag` | Stage B: [requirements](docs/rag-post-rag/requirements.md), [architecture](docs/rag-post-rag/architecture.md) and a specification for each phase |
 | `docs\plans` | The [plan for Stage B](docs/plans/stage-b-plan.md) |
-| `docs\ui-mockups` | The designs for the Stage B user interface |
+| `docs\ui-mockups` | The designs of the user interface |
 | `docs\prompts` | The questions and decisions behind each slice, and the prompts for each Stage B phase |
+| `scripts` | `setup.ps1` starts everything, `smoke-test.ps1` checks it |
 | `scripts\demo` | Switches to a finished phase for a demo. In Claude Code: `/phase-00` to `/phase-10` |
 
 ## Contributing and security

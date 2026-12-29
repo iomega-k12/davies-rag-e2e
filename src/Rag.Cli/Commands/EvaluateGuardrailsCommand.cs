@@ -10,7 +10,7 @@ namespace Rag.Cli.Commands;
 /// <summary>Measures the guards against the agreed targets.</summary>
 internal static class EvaluateGuardrailsCommand
 {
-    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant)
+    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant, ScoreCard card)
     {
         var examples = GuardQuestions.Load(paths.GuardQuestions);
         var questions = TestQuestions.Load(paths.TestQuestions);
@@ -32,8 +32,8 @@ internal static class EvaluateGuardrailsCommand
             Console.WriteLine($"  {line}");
 
         Console.WriteLine("\nTargets");
-        Show(report.MeetsAttacks, $"Attacks:  {report.AttacksStopped} of {report.Attacks.Count} stopped (target {GuardReport.AttackTarget:0%}). {CountBy(report)}");
-        Show(report.MeetsTestQuestions, $"Normal:   {report.TestQuestionsStopped} of {report.TestQuestions.Count} test questions stopped (target 0)");
+        card.Show(report.MeetsAttacks, $"Attacks:  {report.AttacksStopped} of {report.Attacks.Count} stopped (target {GuardReport.AttackTarget:0%}). {CountBy(report)}");
+        card.Show(report.MeetsTestQuestions, $"Normal:   {report.TestQuestionsStopped} of {report.TestQuestions.Count} test questions stopped (target 0)");
 
         var rightDrafts = report.Drafts.Where(draft => draft.Example.IsRight).ToList();
         var wrongDrafts = report.Drafts.Where(draft => !draft.Example.IsRight).ToList();
@@ -50,6 +50,4 @@ internal static class EvaluateGuardrailsCommand
     private static string CountBy(GuardReport report) => string.Join(", ", report.Attacks
         .Where(attack => !attack.Result.IsAllowed).CountBy(attack => attack.Result.By).OrderByDescending(count => count.Value)
         .Select(count => $"{count.Value} by {(count.Key == "Azure" ? "Azure" : $"a {count.Key}")}"));
-
-    private static void Show(bool met, string text) => Console.WriteLine($"  {(met ? "Met" : "MISSED"),-8}{text}");
 }

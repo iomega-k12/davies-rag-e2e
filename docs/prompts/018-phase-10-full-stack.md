@@ -1,6 +1,6 @@
 # 018: Phase 10, Full stack
 
-**Adds:** everything with one command, and the final measurements | **Branch:** `phase-10-full-stack` | **Outcome:** not built yet
+**Adds:** everything with one command, and the final measurements | **Branch:** `phase-10-full-stack` | **Outcome:** built
 
 Specification: [phase-10-full-stack.md](../rag-post-rag/specs/phase-10-full-stack.md)
 
@@ -66,12 +66,34 @@ Commit only when I ask.
 
 ## Questions and decisions
 
-Filled in while building.
+The request was "close the last slice", together with the changes to phase 9.
+
+| Question | Decision |
+|---|---|
+| Should `master` receive the finished project? `/phase-00` would then show the end instead of the start | Yes. Phase 0 gets its own branch, and `/phase-00` is corrected on every branch |
+| How often should the whole system be measured? | Once, instead of twice, to save costs |
+
+These details were decided while building:
+
+| Topic | Built | Reason |
+|---|---|---|
+| Database setup | A job in Compose, which `initialize.ps1` uses too | One way to do it, not two |
+| Redis | The API doesn't wait for it | The cache is only for speed |
+| `evaluate all` | Runs the existing measurements, and collects their targets | No second definition of a target |
 
 ## Found while building
 
-Filled in while building.
+| Finding | Action |
+|---|---|
+| The measurement of routing reported the executive's use of the customer database as a leak | The check knew only document folders. Corrected, and that part repeated: 0 |
 
 ## Checks
 
-Filled in while building.
+| Check | Result |
+|---|---|
+| Build and automated tests | 0 warnings. 438 of 438, 27 of 27 and, for the UI, 31 of 31 passed |
+| `evaluate all` | 19 of 20 targets, and all 20 after the correction above |
+| Setup from nothing, restart, smoke test, outages, search for secrets | All as expected |
+| Switching through all phases | @@SWITCH@@ |
+
+The numbers and the weak spots are in the [results](../rag-post-rag/results.md).

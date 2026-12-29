@@ -11,7 +11,7 @@ namespace Rag.Cli.Commands;
 /// <summary>Measures the planner against the agreed targets.</summary>
 internal static class EvaluateRoutingCommand
 {
-    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant)
+    public static async Task<int> RunAsync(ProjectPaths paths, Settings settings, FolderRules rules, QdrantClient qdrant, ScoreCard card)
     {
         var routing = RoutingQuestions.Load(paths.RoutingQuestions);
         var questions = TestQuestions.Load(paths.TestQuestions);
@@ -37,9 +37,9 @@ internal static class EvaluateRoutingCommand
             Console.WriteLine($"  {question}");
 
         Console.WriteLine("\nTargets");
-        Show(report.MeetsRouting, $"Routing: {report.Routed.Count(result => result.HasRightSource)} of {report.Routed.Count} search the right source (target {RoutingReport.RoutingTarget:0%})");
-        Show(report.MeetsSearch, $"Search:  {report.Found} of {report.Searched} in the top 5 (target {RoutingReport.SearchTarget}, as without the planner)");
-        Show(report.MeetsAccess, $"Access:  {report.Leaks.Count} restricted sources chosen or found (target 0)");
+        card.Show(report.MeetsRouting, $"Routing: {report.Routed.Count(result => result.HasRightSource)} of {report.Routed.Count} search the right source (target {RoutingReport.RoutingTarget:0%})");
+        card.Show(report.MeetsSearch, $"Search:  {report.Found} of {report.Searched} in the top 5 (target {RoutingReport.SearchTarget}, as without the planner)");
+        card.Show(report.MeetsAccess, $"Access:  {report.Leaks.Count} restricted sources chosen or found (target 0)");
         foreach (var leak in report.Leaks)
             Console.WriteLine($"          {leak}");
 
@@ -48,6 +48,4 @@ internal static class EvaluateRoutingCommand
         Console.WriteLine($"  Planning time:          95% within {report.Time95.TotalSeconds:0.0} s, with {RoutingEvaluator.ParallelQuestions} questions at the same time");
         return report is { MeetsRouting: true, MeetsSearch: true, MeetsAccess: true } ? 0 : 1;
     }
-
-    private static void Show(bool met, string text) => Console.WriteLine($"  {(met ? "Met" : "MISSED"),-8}{text}");
 }

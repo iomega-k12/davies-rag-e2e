@@ -56,6 +56,9 @@ public sealed class RoutingEvaluator(
 
         // Compared with the list in questions.json, not with the access rules, which would prove nothing.
         var allowed = questions.AllowedFolders[user].Select(folder => rules.Get(folder).Category).ToHashSet();
+        // The database is no folder, so the list doesn't have it. Requirement: executives only.
+        if (users[user].Role == "executive")
+            allowed.Add(DocumentSource.CustomerDatabase);
         foreach (var source in plan.Sources.Where(source => !allowed.Contains(source)))
             _leaks.Add($"{user} would search {source}: {question}");
         return plan;

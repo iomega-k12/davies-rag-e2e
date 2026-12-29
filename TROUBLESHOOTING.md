@@ -17,8 +17,12 @@ Find the message you see, or the closest one.
 
 ## Docker, Qdrant and Redis
 
+First look at `docker compose ps --all`. `database-setup` and `first-ingest` are jobs: "Exited (0)" is right for them, and any other number is a problem.
+
 | Message | What to do |
 |---|---|
+| `service "first-ingest" didn't complete successfully` | `docker compose logs first-ingest` says why. Often it is the Azure key, the endpoint or the name of a deployment |
+| `service "database-setup" didn't complete successfully` | The passwords are missing or don't fit the stored database. Run `pwsh scripts\setup.ps1`, and see "SQL Server never becomes ready" below |
 | `Can't reach Qdrant` | Run `docker compose up -d`. Then check `QDRANT_HOST` and `QDRANT_PORT`, if you set them |
 | `Can't reach Redis` | Run `docker compose up -d`. Then check `REDIS_HOST` and `REDIS_PORT`, if you set them. `ask` also works without Redis |
 | `Can't use the customer database` | Run `docker compose up -d`. The first time, run `pwsh scripts\database\initialize.ps1`. Only questions about customers need it |
@@ -29,7 +33,7 @@ Find the message you see, or the closest one.
 | "Online search is switched off" in an answer | Write your key into `.env` as `SERPER_API_KEY`, and don't use `--no-web` |
 | The step "Online" says "not available" | Check the key, your connection, and whether your free searches at Serper are used up. The other sources still answer |
 | Docker can't connect, or mentions a missing pipe or daemon | Start Docker Desktop and wait until it is ready |
-| `port is already allocated` | Another program uses port 6333, 6334, 6379 or 14330. `docker ps` shows whether it is another Qdrant or Redis |
+| `port is already allocated` | Another program uses port 3000, 5080, 6333, 6334, 6379 or 14330. `docker ps` shows whether it is another Qdrant or Redis |
 | Compose can't find `.env` | Create it first. The pipeline container needs it |
 
 ## Storing documents
@@ -88,13 +92,11 @@ docker compose logs -f pipeline
 
 ## Start again from nothing
 
-This deletes everything stored in Qdrant and the customer database. Your PDFs stay, and `ingest` stores them again:
+This deletes everything stored in Qdrant, the customer database, and all chats and preferences. Your PDFs stay, and are stored again:
 
 ```powershell
 docker compose --profile pipeline down -v
-docker compose up -d qdrant redis
-pwsh scripts\database\initialize.ps1
-dotnet run --project src\Rag.Cli -- ingest
+pwsh scripts\setup.ps1
 ```
 
 ## Still stuck?

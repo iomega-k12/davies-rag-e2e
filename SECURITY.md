@@ -21,6 +21,7 @@ Only the latest version on `master` gets fixes.
 | A user finds a document they may not see | The users are simulated. Anyone who can run the app can choose any user |
 | A key or endpoint appears in a log, an error message or the image | The local Qdrant has no password. It accepts connections from the same machine only |
 | A user reads or continues the chat of someone else | The API has no password. It accepts connections from the same machine only |
+| A question makes the assistant ignore its rules, change data or show another user's data | The guards aren't perfect. The [results](docs/rag-post-rag/results.md) say how many attacks they stop |
 | A PDF makes the app run code or write files | Everyone who can open Qdrant's dashboard sees all documents |
 
 ## Not ready for real documents

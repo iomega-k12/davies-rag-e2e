@@ -129,5 +129,7 @@ No layer is perfect, so none is trusted alone.
 | `sqlserver` | SQL Server 2025 CU9 | 14330 | 6 |
 | `api` | Built from `src\api` | 5080 | 8 |
 | `ui` | Built from `src\ui`, with nginx | 3000 | 9 |
+| `database-setup` | The same as `sqlserver`. A job that runs once | None | 10 |
+| `first-ingest` | The same as `pipeline`. A job that runs once | None | 10 |
 
 SQL Server uses 14330, because other projects often use the normal port 1433.
